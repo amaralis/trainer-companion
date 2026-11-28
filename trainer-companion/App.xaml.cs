@@ -30,7 +30,7 @@ namespace trainer_companion
                 var mvm = new MainViewModel(navigator);
                 var window = new MainWindow { DataContext = mvm };
 
-                navigator.GoTo(new MainScreenViewModel()); // Don't go to MainViewModel, go to MainScreenViewModel instead
+                navigator.GoTo(new DashboardViewModel()); // Don't go to MainViewModel, go to DashboardViewModel instead
                 window.Show();
             }
             catch (Exception ex)

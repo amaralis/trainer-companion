@@ -4,15 +4,15 @@
              xmlns:local="clr-namespace:trainer_companion"
              xmlns:vstudents="clr-namespace:trainer_companion.Views.Students"
              xmlns:vmain="clr-namespace:trainer_companion.Views"
-             xmlns:vmmain="clr-namespace:trainer_companion.ViewModels"
+             xmlns:vmdashboard="clr-namespace:trainer_companion.ViewModels"
              xmlns:vmstudents="clr-namespace:trainer_companion.ViewModels.Students">
     <Application.Resources>
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>
                 <ResourceDictionary Source="pack://application:,,,/PresentationFramework.Fluent;component/Themes/Fluent.Dark.xaml"/>
             </ResourceDictionary.MergedDictionaries>
-            <DataTemplate DataType="{x:Type vmmain:MainScreenViewModel}">
-                <vmain:MainScreen />
+            <DataTemplate DataType="{x:Type vmdashboard:DashboardViewModel}">
+                <vmain:DashboardView />
             </DataTemplate>
         </ResourceDictionary>
 

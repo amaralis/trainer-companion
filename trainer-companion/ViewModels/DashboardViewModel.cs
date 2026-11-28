@@ -5,7 +5,7 @@ using trainer_companion.MVVM;
 
 namespace trainer_companion.ViewModels
 {
-    class MainScreenViewModel : ObservableObjectBase
+    class DashboardViewModel : ObservableObjectBase
     {
         public string Title { get; } = "Main Screen test  1234";
     }
