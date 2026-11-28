@@ -8,10 +8,13 @@
         xmlns:vm="clr-namespace:trainer_companion.ViewModels"
         mc:Ignorable="d"
         Title="MainWindow" Height="450" Width="800"
-        d:DataContext="{d:DesignInstance Type=vm:MainViewModel}">
+        d:DataContext="{d:DesignInstance Type=vm:MainWindowViewModel}">
     <Grid>
-        <!--<students:AllStudentsView/>-->
-        <ContentControl Content="{Binding Navigator.Current}"/>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="200"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
         
+        <ContentControl Grid.Column="1" Content="{Binding Navigator.Current}"/>        
     </Grid>
 </Window>

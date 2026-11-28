@@ -1,6 +1,5 @@
-﻿using System.Windows.Controls;
+﻿using trainer_companion.Interfaces;
 using trainer_companion.MVVM;
-using trainer_companion.Views.Students;
 
 namespace trainer_companion.Navigation
 {
@@ -15,10 +14,11 @@ namespace trainer_companion.Navigation
             private set { _current = value; OnPropertyChanged(); }
         }
 
-        public void GoTo(ObservableObjectBase next)
+        public async Task GoToAsync(ObservableObjectBase next)
         {
             if (Current is not null) _history.Push(Current);
             Current = next;
+            if (Current is IAsyncInitializable initializable) await initializable.InitializeAsync();
         }
 
         public void Back()

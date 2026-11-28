@@ -27,11 +27,11 @@ namespace trainer_companion
 
                 // Only show the application after the database is ready.
                 var navigator = new Navigator();
-                var mvm = new MainViewModel(navigator);
+                var mvm = new MainWindowViewModel(navigator);
                 var window = new MainWindow { DataContext = mvm };
-
-                navigator.GoTo(new DashboardViewModel()); // Don't go to MainViewModel, go to DashboardViewModel instead
                 window.Show();
+
+                await navigator.GoToAsync(new DashboardViewModel()); // Don't go to MainWindowViewModel, go to DashboardViewModel instead
             }
             catch (Exception ex)
             {

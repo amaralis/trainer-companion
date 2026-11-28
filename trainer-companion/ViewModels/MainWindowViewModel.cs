@@ -6,10 +6,10 @@ using trainer_companion.Navigation;
 
 namespace trainer_companion.ViewModels
 {
-    class MainViewModel : ObservableObjectBase
+    class MainWindowViewModel : ObservableObjectBase
     {
         public Navigator Navigator { get; }
-        public MainViewModel(Navigator navigator)
+        public MainWindowViewModel(Navigator navigator)
         {
             this.Navigator = navigator;
         }

@@ -3,16 +3,20 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:local="clr-namespace:trainer_companion"
              xmlns:vstudents="clr-namespace:trainer_companion.Views.Students"
-             xmlns:vmain="clr-namespace:trainer_companion.Views"
+             xmlns:vdashboard="clr-namespace:trainer_companion.Views"
              xmlns:vmdashboard="clr-namespace:trainer_companion.ViewModels"
-             xmlns:vmstudents="clr-namespace:trainer_companion.ViewModels.Students">
+             xmlns:vallstudents="clr-namespace:trainer_companion.Views.Students"
+             xmlns:vmallstudents="clr-namespace:trainer_companion.ViewModels.Students">
     <Application.Resources>
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>
                 <ResourceDictionary Source="pack://application:,,,/PresentationFramework.Fluent;component/Themes/Fluent.Dark.xaml"/>
             </ResourceDictionary.MergedDictionaries>
             <DataTemplate DataType="{x:Type vmdashboard:DashboardViewModel}">
-                <vmain:DashboardView />
+                <vdashboard:DashboardView />
+            </DataTemplate>
+            <DataTemplate DataType="{x:Type vmallstudents:AllStudentsViewModel}">
+                <vallstudents:AllStudentsView />
             </DataTemplate>
         </ResourceDictionary>
 
