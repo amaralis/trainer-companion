@@ -11,6 +11,7 @@ namespace trainer_companion.ViewModels.Institutions
     {
         private InstitutionRepository _institutionRepository = new InstitutionRepository();
         public ObservableCollection<Institution> Institutions { get; } = new();
+
         public async Task InitializeAsync()
         {
             Institutions.Clear();

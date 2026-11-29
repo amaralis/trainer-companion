@@ -9,7 +9,7 @@ namespace trainer_companion.ViewModels.Students
 {
     internal class AllStudentsViewModel : ObservableObjectBase, IAsyncInitializable
     {
-        private StudentRepository _studentRepository = new StudentRepository();
+        private StudentRepository _studentRepository = new();
         public ObservableCollection<Student> Students { get; } = new();
 
         public async Task InitializeAsync()

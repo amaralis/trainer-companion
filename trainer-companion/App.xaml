@@ -6,7 +6,9 @@
              xmlns:vdashboard="clr-namespace:trainer_companion.Views"
              xmlns:vmdashboard="clr-namespace:trainer_companion.ViewModels"
              xmlns:vallstudents="clr-namespace:trainer_companion.Views.Students"
-             xmlns:vmallstudents="clr-namespace:trainer_companion.ViewModels.Students">
+             xmlns:vmallstudents="clr-namespace:trainer_companion.ViewModels.Students"
+             xmlns:vinstitutions="clr-namespace:trainer_companion.Views.Institutions"
+             xmlns:vminstitutions="clr-namespace:trainer_companion.ViewModels.Institutions">
     <Application.Resources>
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>
@@ -20,6 +22,9 @@
             </DataTemplate>
             <DataTemplate DataType="{x:Type vmallstudents:AllStudentsViewModel}">
                 <vallstudents:AllStudentsView />
+            </DataTemplate>
+            <DataTemplate DataType="{x:Type vminstitutions:AllInstitutionsViewModel}">
+                <vinstitutions:AllInstitutionsView />
             </DataTemplate>
         </ResourceDictionary>
     </Application.Resources>

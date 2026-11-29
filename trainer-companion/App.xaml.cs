@@ -11,7 +11,7 @@ using trainer_companion.Navigation;
 using trainer_companion.Resources.Strings;
 using trainer_companion.ViewModels;
 using trainer_companion.Configuration;
-using trainer_companion.ViewModels.Students;
+using trainer_companion.ViewModels.Institutions;
 
 namespace trainer_companion
 {
@@ -42,7 +42,7 @@ namespace trainer_companion
                 var window = new MainWindow { DataContext = mvm };
                 window.Show();
 
-                await navigator.GoToAsync(new AllStudentsViewModel());
+                await navigator.GoToAsync(new AllInstitutionsViewModel());
             }
             catch (Exception ex)
             {
