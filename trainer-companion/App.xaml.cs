@@ -1,10 +1,16 @@
 ﻿using Microsoft.EntityFrameworkCore;
+using System.Configuration;
 using System.Diagnostics;
+using System.Globalization;
+using System.IO;
+using System.Text.Json;
+using System.Text.Json.Nodes;
 using System.Windows;
 using trainer_companion.Database;
 using trainer_companion.Navigation;
 using trainer_companion.Resources.Strings;
 using trainer_companion.ViewModels;
+using trainer_companion.Configuration;
 
 namespace trainer_companion
 {
@@ -16,6 +22,8 @@ namespace trainer_companion
         protected override async void OnStartup(StartupEventArgs e)
         {
             base.OnStartup(e);
+
+            Config.Load();
 
             try
             {
