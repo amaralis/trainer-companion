@@ -2,6 +2,10 @@
 
 namespace trainer_companion.Configuration
 {
+    /// <summary>
+    /// Provides application configuration settings.
+    /// </summary>
+    /// <remarks>Loads settings from appsettings.json and provides the current AppSettings instance.</remarks>
 	public static class Config
 	{
         public static AppSettings Current

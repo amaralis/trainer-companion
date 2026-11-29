@@ -23,6 +23,8 @@ namespace trainer_companion
         {
             base.OnStartup(e);
 
+            /// <see cref="AppSettings"/> is instantiated by <see cref="Config"/> at application startup and is used to store the application's configuration settings, reflecting appsettings.json.
+            /// Use Config.Appsettings to access the configuration settings throughout the application.
             Config.Load();
 
             try
