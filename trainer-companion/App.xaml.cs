@@ -1,10 +1,10 @@
 ﻿using Microsoft.EntityFrameworkCore;
+using System.Diagnostics;
 using System.Windows;
 using trainer_companion.Database;
 using trainer_companion.Navigation;
+using trainer_companion.Resources.Strings;
 using trainer_companion.ViewModels;
-using trainer_companion.ViewModels.Students;
-using trainer_companion.Views.Students;
 
 namespace trainer_companion
 {
@@ -31,13 +31,13 @@ namespace trainer_companion
                 var window = new MainWindow { DataContext = mvm };
                 window.Show();
 
-                await navigator.GoToAsync(new DashboardViewModel()); // Don't go to MainWindowViewModel, go to DashboardViewModel instead
+                await navigator.GoToAsync(new DashboardViewModel());
             }
             catch (Exception ex)
             {
                 MessageBox.Show(
-                    $"Failed to initialize the database:\n\n{ex.Message}",
-                    "Database Error",
+                    $"{Strings.Errors_Database_FailedApplyMigrations_MessageBox}:\n\n{ex.Message}",
+                    $"{Strings.Errors_Database_FailedApplyMigrations_Caption}",
                     MessageBoxButton.OK,
                     MessageBoxImage.Error);
 
