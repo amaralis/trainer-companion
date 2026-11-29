@@ -12,6 +12,9 @@
             <ResourceDictionary.MergedDictionaries>
                 <ResourceDictionary Source="pack://application:,,,/PresentationFramework.Fluent;component/Themes/Fluent.Dark.xaml"/>
             </ResourceDictionary.MergedDictionaries>
+            
+            <!-- Move what's below into their own template files once this grows to an obnoxious degree -->
+            
             <DataTemplate DataType="{x:Type vmdashboard:DashboardViewModel}">
                 <vdashboard:DashboardView />
             </DataTemplate>
@@ -19,6 +22,5 @@
                 <vallstudents:AllStudentsView />
             </DataTemplate>
         </ResourceDictionary>
-
     </Application.Resources>
 </Application>
