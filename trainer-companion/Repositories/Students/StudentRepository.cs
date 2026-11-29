@@ -5,7 +5,6 @@ namespace trainer_companion.Repositories.Students
 {
     internal class StudentRepository
     {
-
         public async Task<List<Student>> GetAllStudentsAsync()
         {
             // Implementation for fetching students

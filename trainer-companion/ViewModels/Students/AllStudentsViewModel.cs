@@ -1,4 +1,5 @@
 ﻿using System.Collections.ObjectModel;
+using System.Diagnostics;
 using trainer_companion.Interfaces;
 using trainer_companion.Models;
 using trainer_companion.MVVM;
@@ -10,11 +11,6 @@ namespace trainer_companion.ViewModels.Students
     {
         private StudentRepository _studentRepository = new StudentRepository();
         public ObservableCollection<Student> Students { get; } = new();
-
-        public AllStudentsViewModel()
-        {
-            
-        }
 
         public async Task InitializeAsync()
         {
@@ -33,7 +29,7 @@ namespace trainer_companion.ViewModels.Students
             }
             catch (Exception ex)
             {
-                Console.Out.WriteLine($"Error occurred while fetching students: {ex.Message}");
+                Trace.WriteLine($"Error occurred while fetching students: {ex.Message}");
             }
             finally
             {
