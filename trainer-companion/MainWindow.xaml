@@ -4,7 +4,7 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:trainer_companion"
-        xmlns:students="clr-namespace:trainer_companion.Views.Students"
+        xmlns:trainees="clr-namespace:trainer_companion.Views.Trainees"
         xmlns:vm="clr-namespace:trainer_companion.ViewModels"
         mc:Ignorable="d"
         Title="MainWindow" Height="450" Width="800"

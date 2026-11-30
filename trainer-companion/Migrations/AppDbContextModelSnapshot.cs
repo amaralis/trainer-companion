@@ -14,26 +14,26 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261130134910_InitialCreate";
+    public override string LastMigrationId => "20261130142743_InitialCreate";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
 #pragma warning disable 612, 618
         modelBuilder.HasAnnotation("ProductVersion", "11.0.0");
 
-        modelBuilder.Entity("CourseStudent", b =>
+        modelBuilder.Entity("CourseTrainee", b =>
             {
                 b.Property<int>("CoursesId")
                     .HasColumnType("INTEGER");
 
-                b.Property<int>("StudentsId")
+                b.Property<int>("TraineesId")
                     .HasColumnType("INTEGER");
 
-                b.HasKey("CoursesId", "StudentsId");
+                b.HasKey("CoursesId", "TraineesId");
 
-                b.HasIndex("StudentsId");
+                b.HasIndex("TraineesId");
 
-                b.ToTable("CourseStudent");
+                b.ToTable("CourseTrainee");
             });
 
         modelBuilder.Entity("trainer_companion.Models.Course", b =>
@@ -92,17 +92,17 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                     .HasMaxLength(2000)
                     .HasColumnType("TEXT");
 
-                b.Property<int>("StudentId")
+                b.Property<int>("TraineeId")
                     .HasColumnType("INTEGER");
 
                 b.HasKey("Id");
 
-                b.HasIndex("StudentId");
+                b.HasIndex("TraineeId");
 
                 b.ToTable("Notes");
             });
 
-        modelBuilder.Entity("trainer_companion.Models.Student", b =>
+        modelBuilder.Entity("trainer_companion.Models.Trainee", b =>
             {
                 b.Property<int>("Id")
                     .ValueGeneratedOnAdd()
@@ -114,10 +114,10 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
 
                 b.HasKey("Id");
 
-                b.ToTable("Students");
+                b.ToTable("Trainees");
             });
 
-        modelBuilder.Entity("CourseStudent", b =>
+        modelBuilder.Entity("CourseTrainee", b =>
             {
                 b.HasOne("trainer_companion.Models.Course", null)
                     .WithMany()
@@ -125,9 +125,9 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                     .OnDelete(DeleteBehavior.Cascade)
                     .IsRequired();
 
-                b.HasOne("trainer_companion.Models.Student", null)
+                b.HasOne("trainer_companion.Models.Trainee", null)
                     .WithMany()
-                    .HasForeignKey("StudentsId")
+                    .HasForeignKey("TraineesId")
                     .OnDelete(DeleteBehavior.Cascade)
                     .IsRequired();
             });
@@ -141,13 +141,13 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
 
         modelBuilder.Entity("trainer_companion.Models.Note", b =>
             {
-                b.HasOne("trainer_companion.Models.Student", "Student")
+                b.HasOne("trainer_companion.Models.Trainee", "Trainee")
                     .WithMany("Notes")
-                    .HasForeignKey("StudentId")
+                    .HasForeignKey("TraineeId")
                     .OnDelete(DeleteBehavior.Cascade)
                     .IsRequired();
 
-                b.Navigation("Student");
+                b.Navigation("Trainee");
             });
 
         modelBuilder.Entity("trainer_companion.Models.Institution", b =>
@@ -155,7 +155,7 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                 b.Navigation("Courses");
             });
 
-        modelBuilder.Entity("trainer_companion.Models.Student", b =>
+        modelBuilder.Entity("trainer_companion.Models.Trainee", b =>
             {
                 b.Navigation("Notes");
             });

@@ -3,7 +3,7 @@
 namespace trainer_companion.Models
 {
     /// <summary>
-    /// Represents an institution, such as a school or training center, that may have students and other related entities.
+    /// Represents an institution, such as a school or training center, that may have trainees and other related entities.
     /// </summary>
     internal class Institution
     {

@@ -5,7 +5,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace trainer_companion.Migrations;
 
 /// <inheritdoc />
-public partial class _20261130134910_InitialCreate : Migration
+public partial class _20261130142743_InitialCreate : Migration
 {
     /// <inheritdoc />
     protected override void Up(MigrationBuilder migrationBuilder)
@@ -26,7 +26,7 @@ public partial class _20261130134910_InitialCreate : Migration
             });
 
         migrationBuilder.CreateTable(
-            name: "Students",
+            name: "Trainees",
             columns: table => new
             {
                 Id = table.Column<int>(type: "INTEGER", nullable: false)
@@ -35,7 +35,7 @@ public partial class _20261130134910_InitialCreate : Migration
             },
             constraints: table =>
             {
-                table.PrimaryKey("PK_Students", x => x.Id);
+                table.PrimaryKey("PK_Trainees", x => x.Id);
             });
 
         migrationBuilder.CreateTable(
@@ -64,40 +64,40 @@ public partial class _20261130134910_InitialCreate : Migration
             {
                 Id = table.Column<int>(type: "INTEGER", nullable: false)
                     .Annotation("Sqlite:Autoincrement", true),
-                StudentId = table.Column<int>(type: "INTEGER", nullable: false),
+                TraineeId = table.Column<int>(type: "INTEGER", nullable: false),
                 NoteContent = table.Column<string>(type: "TEXT", maxLength: 2000, nullable: false)
             },
             constraints: table =>
             {
                 table.PrimaryKey("PK_Notes", x => x.Id);
                 table.ForeignKey(
-                    name: "FK_Notes_Students_StudentId",
-                    column: x => x.StudentId,
-                    principalTable: "Students",
+                    name: "FK_Notes_Trainees_TraineeId",
+                    column: x => x.TraineeId,
+                    principalTable: "Trainees",
                     principalColumn: "Id",
                     onDelete: ReferentialAction.Cascade);
             });
 
         migrationBuilder.CreateTable(
-            name: "CourseStudent",
+            name: "CourseTrainee",
             columns: table => new
             {
                 CoursesId = table.Column<int>(type: "INTEGER", nullable: false),
-                StudentsId = table.Column<int>(type: "INTEGER", nullable: false)
+                TraineesId = table.Column<int>(type: "INTEGER", nullable: false)
             },
             constraints: table =>
             {
-                table.PrimaryKey("PK_CourseStudent", x => new { x.CoursesId, x.StudentsId });
+                table.PrimaryKey("PK_CourseTrainee", x => new { x.CoursesId, x.TraineesId });
                 table.ForeignKey(
-                    name: "FK_CourseStudent_Courses_CoursesId",
+                    name: "FK_CourseTrainee_Courses_CoursesId",
                     column: x => x.CoursesId,
                     principalTable: "Courses",
                     principalColumn: "Id",
                     onDelete: ReferentialAction.Cascade);
                 table.ForeignKey(
-                    name: "FK_CourseStudent_Students_StudentsId",
-                    column: x => x.StudentsId,
-                    principalTable: "Students",
+                    name: "FK_CourseTrainee_Trainees_TraineesId",
+                    column: x => x.TraineesId,
+                    principalTable: "Trainees",
                     principalColumn: "Id",
                     onDelete: ReferentialAction.Cascade);
             });
@@ -108,21 +108,21 @@ public partial class _20261130134910_InitialCreate : Migration
             column: "InstitutionId");
 
         migrationBuilder.CreateIndex(
-            name: "IX_CourseStudent_StudentsId",
-            table: "CourseStudent",
-            column: "StudentsId");
+            name: "IX_CourseTrainee_TraineesId",
+            table: "CourseTrainee",
+            column: "TraineesId");
 
         migrationBuilder.CreateIndex(
-            name: "IX_Notes_StudentId",
+            name: "IX_Notes_TraineeId",
             table: "Notes",
-            column: "StudentId");
+            column: "TraineeId");
     }
 
     /// <inheritdoc />
     protected override void Down(MigrationBuilder migrationBuilder)
     {
         migrationBuilder.DropTable(
-            name: "CourseStudent");
+            name: "CourseTrainee");
 
         migrationBuilder.DropTable(
             name: "Notes");
@@ -131,7 +131,7 @@ public partial class _20261130134910_InitialCreate : Migration
             name: "Courses");
 
         migrationBuilder.DropTable(
-            name: "Students");
+            name: "Trainees");
 
         migrationBuilder.DropTable(
             name: "Institutions");

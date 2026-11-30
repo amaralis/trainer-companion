@@ -29,7 +29,7 @@ Instead, the application selects a ViewModel, and WPF automatically locates the 
 Example:
 
 ```csharp
-public class AllStudentsViewModel
+public class AllTraineesViewModel
     : ObservableObjectBase,
       IAsyncInitializable
 {
@@ -57,8 +57,8 @@ Example:
 
 ```text
 Views/
-└── Students/
-    └── AllStudentsView.xaml
+└── Trainees/
+    └── AllTraineesView.xaml
 ```
 
 The View is responsible only for presentation.
@@ -74,8 +74,8 @@ Add a DataTemplate to App.xaml.
 ```xml
 <Application.Resources>
     <ResourceDictionary>
-        <DataTemplate DataType="{x:Type vmallstudents:AllStudentsViewModel}">
-            <vallstudents:AllStudentsView />
+        <DataTemplate DataType="{x:Type vmalltrainees:AllTraineesViewModel}">
+            <valltrainees:AllTraineesView />
         </DataTemplate>
     </ResourceDictionary>
 </Application.Resources>
@@ -83,7 +83,7 @@ Add a DataTemplate to App.xaml.
 
 This tells WPF:
 
-> Whenever a ContentControl receives an AllStudentsViewModel, render an AllStudentsView.
+> Whenever a ContentControl receives an AllTraineesViewModel, render an AllTraineesView.
 
 The ViewModel acts as the key.
 
@@ -99,7 +99,7 @@ Example:
 
 ```csharp
 await Navigator.GoToAsync(
-    new AllStudentsViewModel());
+    new AllTraineesViewModel());
 ```
 
 The navigator updates:
@@ -138,13 +138,13 @@ The ContentPresenter:
 Conceptually:
 
 ```text
-AllStudentsViewModel
+AllTraineesViewModel
 ↓
 DataTemplate
 ↓
-AllStudentsView
+AllTraineesView
 ↓
-DataContext = AllStudentsViewModel
+DataContext = AllTraineesViewModel
 ```
 
 No manual assignment is necessary.
@@ -158,7 +158,7 @@ Inside the View, bind directly to ViewModel properties.
 Example:
 
 ```xml
-<ListBox ItemsSource="{Binding Students}" />
+<ListBox ItemsSource="{Binding Trainees}" />
 ```
 
 ```xml
@@ -178,7 +178,7 @@ These bindings work because the ViewModel has already been assigned as the View'
 If a ViewModel requires data loading:
 
 ```csharp
-public class AllStudentsViewModel
+public class AllTraineesViewModel
     : ObservableObjectBase,
       IAsyncInitializable
 {
@@ -251,7 +251,7 @@ This keeps presentation concerns separate from application logic and allows navi
 When a screen displays the ViewModel type name instead of the View:
 
 ```text
-trainer_companion.ViewModels.AllStudentsViewModel
+trainer_companion.ViewModels.AllTraineesViewModel
 ```
 
 check:
