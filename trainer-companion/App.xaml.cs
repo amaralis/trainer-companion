@@ -38,7 +38,7 @@ namespace trainer_companion
                 var window = new MainWindow { DataContext = mvm };
                 window.Show();
 
-                await navigator.GoToAsync(new AllCoursesViewModel());
+                await navigator.GoToAsync(new AllInstitutionsViewModel());
             }
             catch (Exception ex)
             {

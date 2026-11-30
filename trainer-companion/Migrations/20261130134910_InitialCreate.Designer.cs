@@ -10,29 +10,14 @@ using trainer_companion.Database;
 namespace trainer_companion.Migrations;
 
 [DbContext(typeof(AppDbContext))]
-[Migration("20261130134603_InitialCreate")]
-partial class _20261130134603_InitialCreate
+[Migration("20261130134910_InitialCreate")]
+partial class _20261130134910_InitialCreate
 {
     /// <inheritdoc />
     protected override void BuildTargetModel(ModelBuilder modelBuilder)
     {
 #pragma warning disable 612, 618
         modelBuilder.HasAnnotation("ProductVersion", "11.0.0");
-
-        modelBuilder.Entity("CourseInstitution", b =>
-            {
-                b.Property<int>("CoursesId")
-                    .HasColumnType("INTEGER");
-
-                b.Property<int>("InstitutionsId")
-                    .HasColumnType("INTEGER");
-
-                b.HasKey("CoursesId", "InstitutionsId");
-
-                b.HasIndex("InstitutionsId");
-
-                b.ToTable("CourseInstitution");
-            });
 
         modelBuilder.Entity("CourseStudent", b =>
             {
@@ -55,6 +40,9 @@ partial class _20261130134603_InitialCreate
                     .ValueGeneratedOnAdd()
                     .HasColumnType("INTEGER");
 
+                b.Property<int?>("InstitutionId")
+                    .HasColumnType("INTEGER");
+
                 b.Property<string>("Name")
                     .IsRequired()
                     .HasColumnType("TEXT");
@@ -63,6 +51,8 @@ partial class _20261130134603_InitialCreate
                     .HasColumnType("INTEGER");
 
                 b.HasKey("Id");
+
+                b.HasIndex("InstitutionId");
 
                 b.ToTable("Courses");
             });
@@ -125,21 +115,6 @@ partial class _20261130134603_InitialCreate
                 b.ToTable("Students");
             });
 
-        modelBuilder.Entity("CourseInstitution", b =>
-            {
-                b.HasOne("trainer_companion.Models.Course", null)
-                    .WithMany()
-                    .HasForeignKey("CoursesId")
-                    .OnDelete(DeleteBehavior.Cascade)
-                    .IsRequired();
-
-                b.HasOne("trainer_companion.Models.Institution", null)
-                    .WithMany()
-                    .HasForeignKey("InstitutionsId")
-                    .OnDelete(DeleteBehavior.Cascade)
-                    .IsRequired();
-            });
-
         modelBuilder.Entity("CourseStudent", b =>
             {
                 b.HasOne("trainer_companion.Models.Course", null)
@@ -155,6 +130,13 @@ partial class _20261130134603_InitialCreate
                     .IsRequired();
             });
 
+        modelBuilder.Entity("trainer_companion.Models.Course", b =>
+            {
+                b.HasOne("trainer_companion.Models.Institution", null)
+                    .WithMany("Courses")
+                    .HasForeignKey("InstitutionId");
+            });
+
         modelBuilder.Entity("trainer_companion.Models.Note", b =>
             {
                 b.HasOne("trainer_companion.Models.Student", "Student")
@@ -164,6 +146,11 @@ partial class _20261130134603_InitialCreate
                     .IsRequired();
 
                 b.Navigation("Student");
+            });
+
+        modelBuilder.Entity("trainer_companion.Models.Institution", b =>
+            {
+                b.Navigation("Courses");
             });
 
         modelBuilder.Entity("trainer_companion.Models.Student", b =>
