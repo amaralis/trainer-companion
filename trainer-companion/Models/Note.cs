@@ -1,14 +1,13 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-
-namespace trainer_companion.Models
+﻿namespace trainer_companion.Models
 {
+    /// <summary>
+    /// Represents a student's note.
+    /// </summary>
+    /// <remarks>Associates note content with a specific student.</remarks>
     internal class Note
     {
-        public int NoteId { get; set; } // <TypeName>Id is a common convention for primary keys in EF Core
-        public int StudentId { get; set; } // Foreign key to the Student entity
-        public virtual required Student Student { get; set; }
-        public required string NoteContent { get; set; }
+        public int Id { get; set; } // Primary key for the Note entity
+        public virtual required Student Student { get; set; } // Navigation property to the associated Student entity
+        public required string NoteContent { get; set; } // The content of the note, with a maximum length of 2000 characters
     }
 }

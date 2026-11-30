@@ -25,6 +25,7 @@ namespace trainer_companion
 
             try
             {
+
                 await using (var db = new AppDbContext())
                 {
                     // Apply all pending migrations.

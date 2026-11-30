@@ -14,20 +14,47 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261130120514_AddAllCoursesView";
+    public override string LastMigrationId => "20261130134603_InitialCreate";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
 #pragma warning disable 612, 618
         modelBuilder.HasAnnotation("ProductVersion", "11.0.0");
 
+        modelBuilder.Entity("CourseInstitution", b =>
+            {
+                b.Property<int>("CoursesId")
+                    .HasColumnType("INTEGER");
+
+                b.Property<int>("InstitutionsId")
+                    .HasColumnType("INTEGER");
+
+                b.HasKey("CoursesId", "InstitutionsId");
+
+                b.HasIndex("InstitutionsId");
+
+                b.ToTable("CourseInstitution");
+            });
+
+        modelBuilder.Entity("CourseStudent", b =>
+            {
+                b.Property<int>("CoursesId")
+                    .HasColumnType("INTEGER");
+
+                b.Property<int>("StudentsId")
+                    .HasColumnType("INTEGER");
+
+                b.HasKey("CoursesId", "StudentsId");
+
+                b.HasIndex("StudentsId");
+
+                b.ToTable("CourseStudent");
+            });
+
         modelBuilder.Entity("trainer_companion.Models.Course", b =>
             {
                 b.Property<int>("Id")
                     .ValueGeneratedOnAdd()
-                    .HasColumnType("INTEGER");
-
-                b.Property<int?>("InstitutionId")
                     .HasColumnType("INTEGER");
 
                 b.Property<string>("Name")
@@ -38,8 +65,6 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                     .HasColumnType("INTEGER");
 
                 b.HasKey("Id");
-
-                b.HasIndex("InstitutionId");
 
                 b.ToTable("Courses");
             });
@@ -68,7 +93,7 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
 
         modelBuilder.Entity("trainer_companion.Models.Note", b =>
             {
-                b.Property<int>("NoteId")
+                b.Property<int>("Id")
                     .ValueGeneratedOnAdd()
                     .HasColumnType("INTEGER");
 
@@ -80,7 +105,7 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                 b.Property<int>("StudentId")
                     .HasColumnType("INTEGER");
 
-                b.HasKey("NoteId");
+                b.HasKey("Id");
 
                 b.HasIndex("StudentId");
 
@@ -93,25 +118,43 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                     .ValueGeneratedOnAdd()
                     .HasColumnType("INTEGER");
 
-                b.Property<int?>("CourseId")
-                    .HasColumnType("INTEGER");
-
                 b.Property<string>("Name")
                     .IsRequired()
                     .HasColumnType("TEXT");
 
                 b.HasKey("Id");
 
-                b.HasIndex("CourseId");
-
                 b.ToTable("Students");
             });
 
-        modelBuilder.Entity("trainer_companion.Models.Course", b =>
+        modelBuilder.Entity("CourseInstitution", b =>
             {
+                b.HasOne("trainer_companion.Models.Course", null)
+                    .WithMany()
+                    .HasForeignKey("CoursesId")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired();
+
                 b.HasOne("trainer_companion.Models.Institution", null)
-                    .WithMany("Courses")
-                    .HasForeignKey("InstitutionId");
+                    .WithMany()
+                    .HasForeignKey("InstitutionsId")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired();
+            });
+
+        modelBuilder.Entity("CourseStudent", b =>
+            {
+                b.HasOne("trainer_companion.Models.Course", null)
+                    .WithMany()
+                    .HasForeignKey("CoursesId")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired();
+
+                b.HasOne("trainer_companion.Models.Student", null)
+                    .WithMany()
+                    .HasForeignKey("StudentsId")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired();
             });
 
         modelBuilder.Entity("trainer_companion.Models.Note", b =>
@@ -123,23 +166,6 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                     .IsRequired();
 
                 b.Navigation("Student");
-            });
-
-        modelBuilder.Entity("trainer_companion.Models.Student", b =>
-            {
-                b.HasOne("trainer_companion.Models.Course", null)
-                    .WithMany("Students")
-                    .HasForeignKey("CourseId");
-            });
-
-        modelBuilder.Entity("trainer_companion.Models.Course", b =>
-            {
-                b.Navigation("Students");
-            });
-
-        modelBuilder.Entity("trainer_companion.Models.Institution", b =>
-            {
-                b.Navigation("Courses");
             });
 
         modelBuilder.Entity("trainer_companion.Models.Student", b =>

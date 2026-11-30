@@ -12,6 +12,5 @@ namespace trainer_companion.Models
         public string? Address { get; set; } // Optional address of the institution
         public required string Email { get; set; } // Contact email for the institution
         public ObservableCollection<Course> Courses { get; private set; } = new ObservableCollection<Course>(); // Courses the user is teaching at the institution
-
     }
 }
