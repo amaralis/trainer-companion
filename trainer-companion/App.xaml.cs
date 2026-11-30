@@ -1,10 +1,4 @@
 ﻿using Microsoft.EntityFrameworkCore;
-using System.Configuration;
-using System.Diagnostics;
-using System.Globalization;
-using System.IO;
-using System.Text.Json;
-using System.Text.Json.Nodes;
 using System.Windows;
 using trainer_companion.Database;
 using trainer_companion.Navigation;
@@ -12,6 +6,7 @@ using trainer_companion.Resources.Strings;
 using trainer_companion.ViewModels;
 using trainer_companion.Configuration;
 using trainer_companion.ViewModels.Institutions;
+using trainer_companion.ViewModels.Courses;
 
 namespace trainer_companion
 {
@@ -42,7 +37,7 @@ namespace trainer_companion
                 var window = new MainWindow { DataContext = mvm };
                 window.Show();
 
-                await navigator.GoToAsync(new AllInstitutionsViewModel());
+                await navigator.GoToAsync(new AllCoursesViewModel());
             }
             catch (Exception ex)
             {

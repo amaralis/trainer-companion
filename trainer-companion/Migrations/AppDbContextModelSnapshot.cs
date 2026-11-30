@@ -14,7 +14,7 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261129223612_AddInstitutionsAndCourses";
+    public override string LastMigrationId => "20261130120514_AddAllCoursesView";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -93,11 +93,16 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                     .ValueGeneratedOnAdd()
                     .HasColumnType("INTEGER");
 
+                b.Property<int?>("CourseId")
+                    .HasColumnType("INTEGER");
+
                 b.Property<string>("Name")
                     .IsRequired()
                     .HasColumnType("TEXT");
 
                 b.HasKey("Id");
+
+                b.HasIndex("CourseId");
 
                 b.ToTable("Students");
             });
@@ -118,6 +123,18 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                     .IsRequired();
 
                 b.Navigation("Student");
+            });
+
+        modelBuilder.Entity("trainer_companion.Models.Student", b =>
+            {
+                b.HasOne("trainer_companion.Models.Course", null)
+                    .WithMany("Students")
+                    .HasForeignKey("CourseId");
+            });
+
+        modelBuilder.Entity("trainer_companion.Models.Course", b =>
+            {
+                b.Navigation("Students");
             });
 
         modelBuilder.Entity("trainer_companion.Models.Institution", b =>

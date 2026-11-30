@@ -1,4 +1,6 @@
-﻿namespace trainer_companion.Models
+﻿using System.Collections.ObjectModel;
+
+namespace trainer_companion.Models
 {
     public enum Type
     {
@@ -12,5 +14,6 @@
         public int Id { get; set; } // Primary key for the Course entity
         public required string Name { get; set; } // Name of the course
         public required Type Type { get; set; } // Type of the course, e.g., online or in-person
+        public ObservableCollection<Student> Students { get; private set; } = new(); // Collection of students enrolled in the course
     }
 }

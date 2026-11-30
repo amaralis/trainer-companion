@@ -2,13 +2,14 @@
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:local="clr-namespace:trainer_companion"
-             xmlns:vstudents="clr-namespace:trainer_companion.Views.Students"
              xmlns:vdashboard="clr-namespace:trainer_companion.Views"
              xmlns:vmdashboard="clr-namespace:trainer_companion.ViewModels"
              xmlns:vallstudents="clr-namespace:trainer_companion.Views.Students"
              xmlns:vmallstudents="clr-namespace:trainer_companion.ViewModels.Students"
              xmlns:vinstitutions="clr-namespace:trainer_companion.Views.Institutions"
-             xmlns:vminstitutions="clr-namespace:trainer_companion.ViewModels.Institutions">
+             xmlns:vminstitutions="clr-namespace:trainer_companion.ViewModels.Institutions"
+             xmlns:vallcourses="clr-namespace:trainer_companion.Views.Courses"
+             xmlns:vmallcourses="clr-namespace:trainer_companion.ViewModels.Courses">
     <Application.Resources>
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>
@@ -25,6 +26,9 @@
             </DataTemplate>
             <DataTemplate DataType="{x:Type vminstitutions:AllInstitutionsViewModel}">
                 <vinstitutions:AllInstitutionsView />
+            </DataTemplate>
+            <DataTemplate DataType="{x:Type vmallcourses:AllCoursesViewModel}">
+                <vallcourses:AllCoursesView />
             </DataTemplate>
         </ResourceDictionary>
     </Application.Resources>

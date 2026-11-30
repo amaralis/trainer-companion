@@ -29,7 +29,7 @@ namespace trainer_companion.ViewModels.Institutions
             }
             catch (Exception ex)
             {
-                Trace.WriteLine($"Error occurred while fetching institutions: {ex.Message}");
+                Trace.WriteLine($"Error occurred while fetching institutions: {ex}");
             }
             finally
             {
