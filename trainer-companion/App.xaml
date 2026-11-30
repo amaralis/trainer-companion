@@ -9,7 +9,9 @@
              xmlns:vinstitutions="clr-namespace:trainer_companion.Views.Institutions"
              xmlns:vminstitutions="clr-namespace:trainer_companion.ViewModels.Institutions"
              xmlns:vallcourses="clr-namespace:trainer_companion.Views.Courses"
-             xmlns:vmallcourses="clr-namespace:trainer_companion.ViewModels.Courses">
+             xmlns:vmallcourses="clr-namespace:trainer_companion.ViewModels.Courses"
+             xmlns:vcreateinstitution="clr-namespace:trainer_companion.Views.Institutions"
+             xmlns:vmcreateinstitution="clr-namespace:trainer_companion.ViewModels.Institutions">
     <Application.Resources>
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>
@@ -29,6 +31,9 @@
             </DataTemplate>
             <DataTemplate DataType="{x:Type vmallcourses:AllCoursesViewModel}">
                 <vallcourses:AllCoursesView />
+            </DataTemplate>
+            <DataTemplate DataType="{x:Type vmcreateinstitution:CreateInstitutionViewModel}">
+                <vcreateinstitution:CreateInstitutionView />
             </DataTemplate>
         </ResourceDictionary>
     </Application.Resources>

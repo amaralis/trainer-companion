@@ -22,7 +22,7 @@ namespace trainer_companion.Resources.Strings {
     [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "18.0.0.0")]
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
     [global::System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
-    internal class Strings {
+    public class Strings {
         
         private static global::System.Resources.ResourceManager resourceMan;
         
@@ -36,7 +36,7 @@ namespace trainer_companion.Resources.Strings {
         ///   Returns the cached ResourceManager instance used by this class.
         /// </summary>
         [global::System.ComponentModel.EditorBrowsableAttribute(global::System.ComponentModel.EditorBrowsableState.Advanced)]
-        internal static global::System.Resources.ResourceManager ResourceManager {
+        public static global::System.Resources.ResourceManager ResourceManager {
             get {
                 if (object.ReferenceEquals(resourceMan, null)) {
                     global::System.Resources.ResourceManager temp = new global::System.Resources.ResourceManager("trainer_companion.Resources.Strings.Strings", typeof(Strings).Assembly);
@@ -51,7 +51,7 @@ namespace trainer_companion.Resources.Strings {
         ///   resource lookups using this strongly typed resource class.
         /// </summary>
         [global::System.ComponentModel.EditorBrowsableAttribute(global::System.ComponentModel.EditorBrowsableState.Advanced)]
-        internal static global::System.Globalization.CultureInfo Culture {
+        public static global::System.Globalization.CultureInfo Culture {
             get {
                 return resourceCulture;
             }
@@ -63,7 +63,7 @@ namespace trainer_companion.Resources.Strings {
         /// <summary>
         ///   Looks up a localized string similar to Failed to apply migrations. Could not initialize database..
         /// </summary>
-        internal static string Errors_Database_FailedApplyMigrations_Caption {
+        public static string Errors_Database_FailedApplyMigrations_Caption {
             get {
                 return ResourceManager.GetString("Errors_Database_FailedApplyMigrations_Caption", resourceCulture);
             }
@@ -72,9 +72,18 @@ namespace trainer_companion.Resources.Strings {
         /// <summary>
         ///   Looks up a localized string similar to Failed to apply migrations. Could not initialize database..
         /// </summary>
-        internal static string Errors_Database_FailedApplyMigrations_MessageBox {
+        public static string Errors_Database_FailedApplyMigrations_MessageBox {
             get {
                 return ResourceManager.GetString("Errors_Database_FailedApplyMigrations_MessageBox", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Name.
+        /// </summary>
+        public static string InputPrompt_Name {
+            get {
+                return ResourceManager.GetString("InputPrompt_Name", resourceCulture);
             }
         }
     }

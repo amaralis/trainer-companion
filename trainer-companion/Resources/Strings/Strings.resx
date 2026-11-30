@@ -123,4 +123,7 @@
   <data name="Errors_Database_FailedApplyMigrations_MessageBox" xml:space="preserve">
     <value>Failed to apply migrations. Could not initialize database.</value>
   </data>
+  <data name="InputPrompt_Name" xml:space="preserve">
+    <value>Name</value>
+  </data>
 </root>
