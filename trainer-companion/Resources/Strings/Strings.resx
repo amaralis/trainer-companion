@@ -123,7 +123,22 @@
   <data name="Errors_Database_FailedApplyMigrations_MessageBox" xml:space="preserve">
     <value>Failed to apply migrations. Could not initialize database.</value>
   </data>
+  <data name="InputPrompt_Address" xml:space="preserve">
+    <value>Address:</value>
+  </data>
+  <data name="InputPrompt_Address_Required" xml:space="preserve">
+    <value>Address (required):</value>
+  </data>
+  <data name="InputPrompt_Email" xml:space="preserve">
+    <value>Email:</value>
+  </data>
+  <data name="InputPrompt_Email_Required" xml:space="preserve">
+    <value>Email (required):</value>
+  </data>
   <data name="InputPrompt_Name" xml:space="preserve">
-    <value>Name</value>
+    <value>Name:</value>
+  </data>
+  <data name="InputPrompt_Name_Required" xml:space="preserve">
+    <value>Name (required):</value>
   </data>
 </root>

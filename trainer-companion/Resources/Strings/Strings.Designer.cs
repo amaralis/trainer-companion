@@ -79,11 +79,56 @@ namespace trainer_companion.Resources.Strings {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Name.
+        ///   Looks up a localized string similar to Address:.
+        /// </summary>
+        public static string InputPrompt_Address {
+            get {
+                return ResourceManager.GetString("InputPrompt_Address", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Address (required):.
+        /// </summary>
+        public static string InputPrompt_Address_Required {
+            get {
+                return ResourceManager.GetString("InputPrompt_Address_Required", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Email:.
+        /// </summary>
+        public static string InputPrompt_Email {
+            get {
+                return ResourceManager.GetString("InputPrompt_Email", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Email (required):.
+        /// </summary>
+        public static string InputPrompt_Email_Required {
+            get {
+                return ResourceManager.GetString("InputPrompt_Email_Required", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Name:.
         /// </summary>
         public static string InputPrompt_Name {
             get {
                 return ResourceManager.GetString("InputPrompt_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Name (required):.
+        /// </summary>
+        public static string InputPrompt_Name_Required {
+            get {
+                return ResourceManager.GetString("InputPrompt_Name_Required", resourceCulture);
             }
         }
     }
