@@ -10,8 +10,8 @@ using trainer_companion.Database;
 namespace trainer_companion.Migrations;
 
 [DbContext(typeof(AppDbContext))]
-[Migration("20261130142743_InitialCreate")]
-partial class _20261130142743_InitialCreate
+[Migration("20261201233046_InitialCreate")]
+partial class _20261201233046_InitialCreate
 {
     /// <inheritdoc />
     protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -40,14 +40,14 @@ partial class _20261130142743_InitialCreate
                     .ValueGeneratedOnAdd()
                     .HasColumnType("INTEGER");
 
-                b.Property<int?>("InstitutionId")
+                b.Property<int>("InstitutionId")
                     .HasColumnType("INTEGER");
 
                 b.Property<string>("Name")
                     .IsRequired()
                     .HasColumnType("TEXT");
 
-                b.Property<int>("Types")
+                b.Property<int>("Type")
                     .HasColumnType("INTEGER");
 
                 b.HasKey("Id");
@@ -132,9 +132,13 @@ partial class _20261130142743_InitialCreate
 
         modelBuilder.Entity("trainer_companion.Models.Course", b =>
             {
-                b.HasOne("trainer_companion.Models.Institution", null)
+                b.HasOne("trainer_companion.Models.Institution", "Institution")
                     .WithMany("Courses")
-                    .HasForeignKey("InstitutionId");
+                    .HasForeignKey("InstitutionId")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired();
+
+                b.Navigation("Institution");
             });
 
         modelBuilder.Entity("trainer_companion.Models.Note", b =>

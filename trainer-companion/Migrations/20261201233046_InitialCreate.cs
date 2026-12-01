@@ -5,7 +5,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace trainer_companion.Migrations;
 
 /// <inheritdoc />
-public partial class _20261130142743_InitialCreate : Migration
+public partial class _20261201233046_InitialCreate : Migration
 {
     /// <inheritdoc />
     protected override void Up(MigrationBuilder migrationBuilder)
@@ -44,9 +44,9 @@ public partial class _20261130142743_InitialCreate : Migration
             {
                 Id = table.Column<int>(type: "INTEGER", nullable: false)
                     .Annotation("Sqlite:Autoincrement", true),
+                InstitutionId = table.Column<int>(type: "INTEGER", nullable: false),
                 Name = table.Column<string>(type: "TEXT", nullable: false),
-                Type = table.Column<int>(type: "INTEGER", nullable: false),
-                InstitutionId = table.Column<int>(type: "INTEGER", nullable: true)
+                Type = table.Column<int>(type: "INTEGER", nullable: false)
             },
             constraints: table =>
             {
@@ -55,7 +55,8 @@ public partial class _20261130142743_InitialCreate : Migration
                     name: "FK_Courses_Institutions_InstitutionId",
                     column: x => x.InstitutionId,
                     principalTable: "Institutions",
-                    principalColumn: "Id");
+                    principalColumn: "Id",
+                    onDelete: ReferentialAction.Cascade);
             });
 
         migrationBuilder.CreateTable(

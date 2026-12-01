@@ -15,7 +15,7 @@ namespace trainer_companion.ViewModels.Courses
         private readonly CourseRepository _courseRepository = new(); // Repository for managing course data.
         private readonly InstitutionRepository _institutionRepository = new(); // Repository for managing institution data.
         public string Name { get; set; } = String.Empty; // The name of the course to be created.
-        public Institution Institution { get; private set; }
+        public required Institution Institution { get; set; }
         public ICommand AddCourseCommand { get; } // Command to add a new course.
         public Course.Types Type { get; set; } = Course.Types.Online; // The type of the course to be created (e.g., online, in-person, mixed).
         public IEnumerable<ComboboxItem<Course.Types>> PossibleCourseTypes { get; } = new List<ComboboxItem<Course.Types>>
@@ -37,7 +37,7 @@ namespace trainer_companion.ViewModels.Courses
         
         private async Task AddCourseAsync()
         {
-            Course c = new() { Name = Name, Type = Type };
+            Course c = new() { Name = Name, Type = Type, InstitutionId = Institution.Id };
 
             try
             {
@@ -45,7 +45,7 @@ namespace trainer_companion.ViewModels.Courses
             }
             catch (Exception ex)
             {
-                Trace.WriteLine($"Error saving course: {ex.Message}");
+                Trace.WriteLine($"Error saving course: {ex}");
             }
         }
     }

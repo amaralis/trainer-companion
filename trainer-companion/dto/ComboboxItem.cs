@@ -11,6 +11,14 @@
     ///        new(Course.Types.Hybrid, Strings.InputPrompt_CourseType_Hybrid)
     ///    };
     /// </code>
+    /// Then, in the view:
+    /// <code>
+    /// <ComboBox
+    ///     ItemsSource="{Binding PossibleCourseTypes}"
+    ///     DisplayMemberPath="DisplayText"
+    ///     SelectedValuePath="Value"
+    ///     SelectedValue="{Binding Type, Mode=TwoWay}" />
+    /// </code>
     /// </summary>
     /// <typeparam name="T">The type of the item value.</typeparam>
     class ComboboxItem<T>
