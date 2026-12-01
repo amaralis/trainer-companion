@@ -1,4 +1,5 @@
 ﻿using Microsoft.EntityFrameworkCore;
+using trainer_companion.Database;
 using trainer_companion.Models;
 
 namespace trainer_companion.Repositories.Institutions
@@ -11,6 +12,13 @@ namespace trainer_companion.Repositories.Institutions
             using var ctx = new Database.AppDbContext();
 
             return await ctx.Institutions.ToListAsync();
+        }
+
+        public async Task SaveInstitutionAsync(Institution Institution)
+        {
+            using var context = new AppDbContext(); // Dispose of the context is handled by the 'using' statement, which ensures that resources are released when the block is exited.
+            context.Institutions.Add(Institution);
+            await context.SaveChangesAsync();
         }
     }
 }

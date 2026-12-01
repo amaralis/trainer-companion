@@ -1,11 +1,37 @@
-﻿using trainer_companion.MVVM;
+﻿using System.Diagnostics;
+using System.Windows.Input;
+using trainer_companion.Commands;
+using trainer_companion.Models;
+using trainer_companion.MVVM;
+using trainer_companion.Repositories.Institutions;
 
 namespace trainer_companion.ViewModels.Institutions
 {
     class CreateInstitutionViewModel : ObservableObjectBase
     {
-        public string? Name { get; set; } // The name of the institution to be created.
-        public string? Email { get; set; } // The email address of the institution to be created.
-        public string? Address { get; set; } // The address of the institution to be created.
+        private readonly InstitutionRepository _institutionRepository = new(); // Repository for managing institution data.
+        public string Name { get; set; } = String.Empty; // The name of the institution to be created.
+        public string Email { get; set; } = String.Empty; // The email address of the institution to be created.
+        public string Address { get; set; } = String.Empty; // The address of the institution to be created.
+        public ICommand AddInstitutionCommand { get; } // Command to trigger the addition of a new institution.
+
+        public CreateInstitutionViewModel()
+        {
+            AddInstitutionCommand = new BtnClickRelayCommand(AddInstitutionAsync);
+        }
+
+        private async Task AddInstitutionAsync()
+        {
+            Institution i = new() { Name = Name, Email = Email, Address = Address };
+
+            try
+            {
+                await _institutionRepository.SaveInstitutionAsync(i);
+            }
+            catch(Exception ex)
+            {
+                Trace.WriteLine($"Error saving institution: {ex.Message}");
+            }
+        }
     }
 }

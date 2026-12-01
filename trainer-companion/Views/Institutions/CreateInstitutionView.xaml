@@ -19,6 +19,7 @@
             <TextBox Text="{Binding Email, UpdateSourceTrigger=PropertyChanged}" />
             <TextBlock Text="{x:Static res:Strings.InputPrompt_Address}"/>
             <TextBox Text="{Binding Address, UpdateSourceTrigger=PropertyChanged}" />
+            <Button Content="{x:Static res:Strings.Button_CreateInstitution}" Command="{Binding AddInstitutionCommand}" />
         </StackPanel>
     </Grid>
 </ContentControl>

@@ -1,6 +1,8 @@
-﻿namespace trainer_companion.Commands
+﻿using System.Windows.Input;
+
+namespace trainer_companion.Commands
 {
-    internal class BtnClickRelayCommand
+    internal class BtnClickRelayCommand : ICommand
     {
         private readonly Func<Task> execute;
 

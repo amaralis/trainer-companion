@@ -61,6 +61,15 @@ namespace trainer_companion.Resources.Strings {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Create Institution.
+        /// </summary>
+        public static string Button_CreateInstitution {
+            get {
+                return ResourceManager.GetString("Button_CreateInstitution", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Failed to apply migrations. Could not initialize database..
         /// </summary>
         public static string Errors_Database_FailedApplyMigrations_Caption {
