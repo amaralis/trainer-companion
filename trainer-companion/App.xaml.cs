@@ -7,6 +7,7 @@ using trainer_companion.ViewModels;
 using trainer_companion.Configuration;
 using trainer_companion.ViewModels.Institutions;
 using trainer_companion.ViewModels.Courses;
+using trainer_companion.Models;
 
 namespace trainer_companion
 {
@@ -38,7 +39,13 @@ namespace trainer_companion
                 var window = new MainWindow { DataContext = mvm };
                 window.Show();
 
-                await navigator.GoToAsync(new CreateInstitutionViewModel());
+                Institution i = new() // Dummy institution, already in database.
+                {
+                    Id = 1,
+                    Name = "Test Institution 1",
+                    Email = "institution1@institutions.com"
+                };
+                await navigator.GoToAsync(new CreateCourseViewModel(i));
             }
             catch (Exception ex)
             {

@@ -47,7 +47,7 @@ partial class _20261130142743_InitialCreate
                     .IsRequired()
                     .HasColumnType("TEXT");
 
-                b.Property<int>("Type")
+                b.Property<int>("Types")
                     .HasColumnType("INTEGER");
 
                 b.HasKey("Id");

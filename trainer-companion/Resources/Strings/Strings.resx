@@ -120,6 +120,9 @@
   <data name="Button_CreateInstitution" xml:space="preserve">
     <value>Create Institution</value>
   </data>
+  <data name="Button_CreateCourse" xml:space="preserve">
+    <value>Create Course</value>
+  </data>
   <data name="Errors_Database_FailedApplyMigrations_Caption" xml:space="preserve">
     <value>Failed to apply migrations. Could not initialize database.</value>
   </data>
@@ -143,5 +146,17 @@
   </data>
   <data name="InputPrompt_Name_Required" xml:space="preserve">
     <value>Name (required):</value>
+  </data>
+  <data name="InputPrompt_Type" xml:space="preserve">
+    <value>Type:</value>
+  </data>
+  <data name="InputPrompt_CourseType_Online" xml:space="preserve">
+    <value>Online</value>
+  </data>
+  <data name="InputPrompt_CourseType_Hybrid" xml:space="preserve">
+    <value>Hybrid</value>
+  </data>
+  <data name="InputPrompt_CourseType_InPerson" xml:space="preserve">
+    <value>In-Person</value>
   </data>
 </root>

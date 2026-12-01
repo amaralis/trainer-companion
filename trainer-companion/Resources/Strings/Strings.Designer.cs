@@ -61,6 +61,15 @@ namespace trainer_companion.Resources.Strings {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Create Course.
+        /// </summary>
+        public static string Button_CreateCourse {
+            get {
+                return ResourceManager.GetString("Button_CreateCourse", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Create Institution.
         /// </summary>
         public static string Button_CreateInstitution {
@@ -106,6 +115,33 @@ namespace trainer_companion.Resources.Strings {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Hybrid.
+        /// </summary>
+        public static string InputPrompt_CourseType_Hybrid {
+            get {
+                return ResourceManager.GetString("InputPrompt_CourseType_Hybrid", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to In-Person.
+        /// </summary>
+        public static string InputPrompt_CourseType_InPerson {
+            get {
+                return ResourceManager.GetString("InputPrompt_CourseType_InPerson", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Online.
+        /// </summary>
+        public static string InputPrompt_CourseType_Online {
+            get {
+                return ResourceManager.GetString("InputPrompt_CourseType_Online", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Email:.
         /// </summary>
         public static string InputPrompt_Email {
@@ -138,6 +174,15 @@ namespace trainer_companion.Resources.Strings {
         public static string InputPrompt_Name_Required {
             get {
                 return ResourceManager.GetString("InputPrompt_Name_Required", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Type:.
+        /// </summary>
+        public static string InputPrompt_Type {
+            get {
+                return ResourceManager.GetString("InputPrompt_Type", resourceCulture);
             }
         }
     }

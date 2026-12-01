@@ -1,10 +1,12 @@
 ﻿using System.Diagnostics;
 using System.Windows.Input;
 using trainer_companion.Commands;
+using trainer_companion.dto;
 using trainer_companion.Models;
 using trainer_companion.MVVM;
 using trainer_companion.Repositories.Courses;
 using trainer_companion.Repositories.Institutions;
+using trainer_companion.Resources.Strings;
 
 namespace trainer_companion.ViewModels.Courses
 {
@@ -13,9 +15,15 @@ namespace trainer_companion.ViewModels.Courses
         private readonly CourseRepository _courseRepository = new(); // Repository for managing course data.
         private readonly InstitutionRepository _institutionRepository = new(); // Repository for managing institution data.
         public string Name { get; set; } = String.Empty; // The name of the course to be created.
-        public Models.Type Type { get; set; } = Models.Type.Online; // The type of the course to be created (e.g., online, in-person, mixed).
-        public ICommand AddCourseCommand { get; } // Command to add a new course.
         public Institution Institution { get; private set; }
+        public ICommand AddCourseCommand { get; } // Command to add a new course.
+        public Course.Types Type { get; set; } = Course.Types.Online; // The type of the course to be created (e.g., online, in-person, mixed).
+        public IEnumerable<ComboboxItem<Course.Types>> PossibleCourseTypes { get; } = new List<ComboboxItem<Course.Types>>
+        {
+            new(Course.Types.Online, Strings.InputPrompt_CourseType_Online),
+            new(Course.Types.InPerson, Strings.InputPrompt_CourseType_InPerson),
+            new(Course.Types.Hybrid, Strings.InputPrompt_CourseType_Hybrid)
+        };
 
         /// <summary>
         /// Courses can only be created within an <see cref="Institution"/>

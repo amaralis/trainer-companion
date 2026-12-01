@@ -8,8 +8,7 @@ namespace trainer_companion.Repositories.Courses
     {
         public async Task<List<Course>> GetAllCoursesAsync()
         {
-            // Implementation for fetching courses
-            using var ctx = new Database.AppDbContext();
+            using var ctx = new AppDbContext(); // Dispose of the context is handled by the 'using' statement, which ensures that resources are released when the block is exited.
 
             return await ctx.Courses.ToListAsync();
         }
