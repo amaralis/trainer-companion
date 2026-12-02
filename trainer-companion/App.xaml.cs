@@ -11,6 +11,7 @@ using trainer_companion.ViewModels.Trainees;
 using trainer_companion.Models;
 using System.Diagnostics;
 using trainer_companion.ViewModels.Notes;
+using trainer_companion.ViewModels.Workspaces;
 
 namespace trainer_companion
 {
@@ -59,10 +60,12 @@ namespace trainer_companion
                 //Trace.WriteLine($"Navigating to EnrollNewTraineeViewModel with Course: {course.Name}");
                 //await navigator.GoToAsync(new EnrollNewTraineeViewModel(course));
 
-                var trainee = await context.Trainees
-                    .SingleAsync(t => t.Id == 3);
-                Trace.WriteLine($"Navigating to CreateNoteViewModel with Trainee: {trainee.Name} - id #{trainee.Id}");
-                await navigator.GoToAsync(new CreateNoteViewModel(trainee));
+                //var trainee = await context.Trainees
+                //    .SingleAsync(t => t.Id == 3);
+                //Trace.WriteLine($"Navigating to CreateNoteViewModel with Trainee: {trainee.Name} - id #{trainee.Id}");
+                //await navigator.GoToAsync(new CreateNoteViewModel(trainee));
+
+                await navigator.GoToAsync(new WorkspaceInstitutionsViewModel());
 
                 // End testing block
 
