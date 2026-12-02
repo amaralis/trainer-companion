@@ -10,8 +10,8 @@ using trainer_companion.Database;
 namespace trainer_companion.Migrations;
 
 [DbContext(typeof(AppDbContext))]
-[Migration("20261202102337_AddStudentEmail")]
-partial class _20261202102337_AddStudentEmail
+[Migration("20261202130331_RemoveCourseFKFromTrainee")]
+partial class _20261202130331_RemoveCourseFKFromTrainee
 {
     /// <inheritdoc />
     protected override void BuildTargetModel(ModelBuilder modelBuilder)

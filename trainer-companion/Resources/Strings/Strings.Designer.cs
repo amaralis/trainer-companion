@@ -79,6 +79,15 @@ namespace trainer_companion.Resources.Strings {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Enroll.
+        /// </summary>
+        public static string Button_EnrollTrainee {
+            get {
+                return ResourceManager.GetString("Button_EnrollTrainee", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Failed to apply migrations. Could not initialize database..
         /// </summary>
         public static string Errors_Database_FailedApplyMigrations_Caption {

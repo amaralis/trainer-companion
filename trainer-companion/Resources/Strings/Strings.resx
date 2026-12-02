@@ -120,6 +120,9 @@
   <data name="Button_CreateInstitution" xml:space="preserve">
     <value>Create Institution</value>
   </data>
+  <data name="Button_EnrollTrainee" xml:space="preserve">
+    <value>Enroll</value>
+  </data>
   <data name="Button_CreateCourse" xml:space="preserve">
     <value>Create Course</value>
   </data>

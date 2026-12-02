@@ -12,6 +12,8 @@
              xmlns:vmallcourses="clr-namespace:trainer_companion.ViewModels.Courses"
              xmlns:vcreateinstitution="clr-namespace:trainer_companion.Views.Institutions"
              xmlns:vmcreateinstitution="clr-namespace:trainer_companion.ViewModels.Institutions"
+             xmlns:venrollnewtrainee="clr-namespace:trainer_companion.Views.Trainees"
+             xmlns:vmenrollnewtrainee="clr-namespace:trainer_companion.ViewModels.Trainees"
              xmlns:vcreatecourse="clr-namespace:trainer_companion.Views.Courses"
              xmlns:vmcreatecourse="clr-namespace:trainer_companion.ViewModels.Courses">
     <Application.Resources>
@@ -39,6 +41,9 @@
             </DataTemplate>
             <DataTemplate DataType="{x:Type vmcreatecourse:CreateCourseViewModel}">
                 <vcreatecourse:CreateCourseView />
+            </DataTemplate>
+            <DataTemplate DataType="{x:Type vmenrollnewtrainee:EnrollNewTraineeViewModel}">
+                <venrollnewtrainee:EnrollNewTraineeView />
             </DataTemplate>
         </ResourceDictionary>
     </Application.Resources>

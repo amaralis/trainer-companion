@@ -7,15 +7,17 @@ namespace trainer_companion.Repositories.Trainees
     {
         public async Task<List<Trainee>> GetAllTraineesAsync()
         {
-            // Implementation for fetching trainees
             using var ctx = new Database.AppDbContext();
 
             return await ctx.Trainees.ToListAsync();
         }
 
-        public async Task SaveTraineeAsync(Trainee trainee)
+        public async Task EnrollTraineeAsync(Trainee trainee, int courseId)
         {
             using var ctx = new Database.AppDbContext();
+            Course course = await ctx.Courses
+                .SingleAsync(c => c.Id == courseId);
+            trainee.Courses.Add(course);
             ctx.Trainees.Add(trainee);
             await ctx.SaveChangesAsync();
         }

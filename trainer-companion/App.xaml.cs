@@ -7,6 +7,7 @@ using trainer_companion.ViewModels;
 using trainer_companion.Configuration;
 using trainer_companion.ViewModels.Institutions;
 using trainer_companion.ViewModels.Courses;
+using trainer_companion.ViewModels.Trainees;
 using trainer_companion.Models;
 using System.Diagnostics;
 
@@ -44,11 +45,18 @@ namespace trainer_companion
                 // Testing block
 
                 using var context = new AppDbContext();
-                var institution = await context.Institutions
-                    .SingleAsync(i => i.Id == 3);
-                Trace.WriteLine($"Navigating to CreateCourseViewModel with Institution: {institution.Name}");
-                await navigator.GoToAsync(new CreateCourseViewModel(institution) { Institution = institution });
+
+                //var institution = await context.Institutions
+                //    .SingleAsync(i => i.Id == 1);
+                //Trace.WriteLine($"Navigating to CreateCourseViewModel with Institution: {institution.Name}");
+
+                var course = await context.Courses
+                    .SingleAsync(c => c.Id == 2);
+                Trace.WriteLine($"Navigating to EnrollNewTraineeViewModel with Course: {course.Name}");
+
                 //await navigator.GoToAsync(new CreateInstitutionViewModel());
+                //await navigator.GoToAsync(new CreateCourseViewModel(institution) { Institution = institution });
+                await navigator.GoToAsync(new EnrollNewTraineeViewModel(course));
 
                 // End testing block
 
