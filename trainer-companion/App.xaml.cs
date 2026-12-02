@@ -50,13 +50,13 @@ namespace trainer_companion
                 //    .SingleAsync(i => i.Id == 1);
                 //Trace.WriteLine($"Navigating to CreateCourseViewModel with Institution: {institution.Name}");
 
-                var course = await context.Courses
-                    .SingleAsync(c => c.Id == 2);
-                Trace.WriteLine($"Navigating to EnrollNewTraineeViewModel with Course: {course.Name}");
+                //var course = await context.Courses
+                //    .SingleAsync(c => c.Id == 2);
+                //Trace.WriteLine($"Navigating to EnrollNewTraineeViewModel with Course: {course.Name}");
 
-                //await navigator.GoToAsync(new CreateInstitutionViewModel());
+                await navigator.GoToAsync(new CreateInstitutionViewModel());
                 //await navigator.GoToAsync(new CreateCourseViewModel(institution) { Institution = institution });
-                await navigator.GoToAsync(new EnrollNewTraineeViewModel(course));
+                //await navigator.GoToAsync(new EnrollNewTraineeViewModel(course));
 
                 // End testing block
 

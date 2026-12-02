@@ -14,11 +14,11 @@
         <StackPanel>
             <TextBlock Text="Create Institution"/>
             <TextBlock Text="{x:Static res:Strings.InputPrompt_Name_Required}"/>
-            <TextBox Text="{Binding Name, UpdateSourceTrigger=PropertyChanged}" />
+            <TextBox Text="{Binding Name, Mode=OneWayToSource}" />
             <TextBlock Text="{x:Static res:Strings.InputPrompt_Email_Required}"/>
-            <TextBox Text="{Binding Email, UpdateSourceTrigger=PropertyChanged}" />
+            <TextBox Text="{Binding Email, Mode=OneWayToSource}" />
             <TextBlock Text="{x:Static res:Strings.InputPrompt_Address}"/>
-            <TextBox Text="{Binding Address, UpdateSourceTrigger=PropertyChanged}" />
+            <TextBox Text="{Binding Address, Mode=OneWayToSource}" />
             <Button Content="{x:Static res:Strings.Button_CreateInstitution}" Command="{Binding AddInstitutionCommand}" />
         </StackPanel>
     </Grid>
