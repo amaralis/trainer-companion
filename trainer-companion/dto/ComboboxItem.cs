@@ -2,6 +2,7 @@
 {
     /// <summary>
     /// Represents a combobox item with a value and display text.
+    /// <example>
     /// Example usage in the <see cref="CourseViewModel"/> to provide options for a ComboBox in the UI::
     /// <code>
     /// `public IEnumerable<ComboboxItem<Course.Types>> PossibleCourseTypes { get; } = new List<ComboboxItem<Course.Types>>()`
@@ -19,6 +20,7 @@
     ///     SelectedValuePath="Value"
     ///     SelectedValue="{Binding Type, Mode=TwoWay}" />
     /// </code>
+    /// </example>
     /// </summary>
     /// <typeparam name="T">The type of the item value.</typeparam>
     class ComboboxItem<T>
