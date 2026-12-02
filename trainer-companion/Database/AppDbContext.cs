@@ -1,4 +1,6 @@
 ﻿using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Logging;
+using System.Diagnostics;
 using System.IO;
 using trainer_companion.Models;
 
@@ -16,7 +18,12 @@ namespace trainer_companion.Database
             string appdatapath = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
             string appdataDirectory = Path.Combine(appdatapath, "trainer-companion");
             Directory.CreateDirectory(appdataDirectory); // Ensure the directory exists
-            optionsBuilder.UseSqlite($"Data Source={appdataDirectory}\\trainer-companion.db");
+            optionsBuilder
+                .UseSqlite($"Data Source={appdataDirectory}\\trainer-companion.db")
+                .LogTo(
+                    message => Debug.WriteLine(message),
+                    LogLevel.Information)
+                .EnableSensitiveDataLogging();
         }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
