@@ -5,7 +5,6 @@ using trainer_companion.dto;
 using trainer_companion.Models;
 using trainer_companion.MVVM;
 using trainer_companion.Repositories.Courses;
-using trainer_companion.Repositories.Institutions;
 using trainer_companion.Resources.Strings;
 
 namespace trainer_companion.ViewModels.Courses
@@ -13,7 +12,6 @@ namespace trainer_companion.ViewModels.Courses
     internal class CreateCourseViewModel : ObservableObjectBase
     {
         private readonly CourseRepository _courseRepository = new(); // Repository for managing course data.
-        private readonly InstitutionRepository _institutionRepository = new(); // Repository for managing institution data.
         public string Name { get; set; } = String.Empty; // The name of the course to be created.
         public required Institution Institution { get; set; }
         public ICommand AddCourseCommand { get; } // Command to add a new course.
