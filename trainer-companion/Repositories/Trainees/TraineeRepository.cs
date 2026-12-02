@@ -12,5 +12,12 @@ namespace trainer_companion.Repositories.Trainees
 
             return await ctx.Trainees.ToListAsync();
         }
+
+        public async Task SaveTraineeAsync(Trainee trainee)
+        {
+            using var ctx = new Database.AppDbContext();
+            ctx.Trainees.Add(trainee);
+            await ctx.SaveChangesAsync();
+        }
     }
 }
