@@ -8,7 +8,7 @@ namespace trainer_companion.Models
     internal class Institution
     {
         public int Id { get; set; } // Primary key for the Institution entity
-        public required string Name { get; set; } // Name of the institution
+        public required string Name { get; set; } // NoteContent of the institution
         public required string Email { get; set; } // Contact email for the institution
         public string? Address { get; set; } // Optional address of the institution
         public ObservableCollection<Course> Courses { get; private set; } = new ObservableCollection<Course>(); // Courses the user is teaching at the institution

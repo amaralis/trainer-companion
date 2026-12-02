@@ -2,9 +2,9 @@
 
 namespace trainer_companion.Views.Notes
 {
-    public partial class AddNoteView : ContentControl
+    public partial class CreateNoteView : ContentControl
     {
-        public AddNoteView()
+        public CreateNoteView()
         {
             InitializeComponent();
         }

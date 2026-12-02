@@ -79,6 +79,15 @@ namespace trainer_companion.Resources.Strings {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Add Note.
+        /// </summary>
+        public static string Button_CreateNote {
+            get {
+                return ResourceManager.GetString("Button_CreateNote", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Enroll.
         /// </summary>
         public static string Button_EnrollTrainee {
@@ -102,6 +111,15 @@ namespace trainer_companion.Resources.Strings {
         public static string Errors_Database_FailedApplyMigrations_MessageBox {
             get {
                 return ResourceManager.GetString("Errors_Database_FailedApplyMigrations_MessageBox", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Adding note for {0}.
+        /// </summary>
+        public static string InputPrompt_AddingNoteForTrainee {
+            get {
+                return ResourceManager.GetString("InputPrompt_AddingNoteForTrainee", resourceCulture);
             }
         }
         

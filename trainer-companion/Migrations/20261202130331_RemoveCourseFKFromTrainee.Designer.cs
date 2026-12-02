@@ -43,7 +43,7 @@ partial class _20261202130331_RemoveCourseFKFromTrainee
                 b.Property<int>("InstitutionId")
                     .HasColumnType("INTEGER");
 
-                b.Property<string>("Name")
+                b.Property<string>("NoteContent")
                     .IsRequired()
                     .HasColumnType("TEXT");
 
@@ -70,7 +70,7 @@ partial class _20261202130331_RemoveCourseFKFromTrainee
                     .IsRequired()
                     .HasColumnType("TEXT");
 
-                b.Property<string>("Name")
+                b.Property<string>("NoteContent")
                     .IsRequired()
                     .HasColumnType("TEXT");
 
@@ -110,7 +110,7 @@ partial class _20261202130331_RemoveCourseFKFromTrainee
                     .IsRequired()
                     .HasColumnType("TEXT");
 
-                b.Property<string>("Name")
+                b.Property<string>("NoteContent")
                     .IsRequired()
                     .HasColumnType("TEXT");
 

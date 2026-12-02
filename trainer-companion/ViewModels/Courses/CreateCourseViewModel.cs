@@ -1,4 +1,5 @@
 ﻿using System.Diagnostics;
+using System.Diagnostics.CodeAnalysis;
 using System.Windows.Input;
 using trainer_companion.Commands;
 using trainer_companion.dto;
@@ -27,6 +28,7 @@ namespace trainer_companion.ViewModels.Courses
         /// Courses can only be created within an <see cref="Institution"/>
         /// </summary>
         /// <param name="institution"></param>
+        [SetsRequiredMembers]
         public CreateCourseViewModel(Institution institution)
         {
             Institution = institution;

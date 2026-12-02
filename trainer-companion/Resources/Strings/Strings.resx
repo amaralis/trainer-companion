@@ -126,6 +126,9 @@
   <data name="Button_CreateCourse" xml:space="preserve">
     <value>Create Course</value>
   </data>
+  <data name="Button_CreateNote" xml:space="preserve">
+    <value>Add Note</value>
+  </data>
   <data name="Errors_Database_FailedApplyMigrations_Caption" xml:space="preserve">
     <value>Failed to apply migrations. Could not initialize database.</value>
   </data>
@@ -161,5 +164,8 @@
   </data>
   <data name="InputPrompt_CourseType_InPerson" xml:space="preserve">
     <value>In-Person</value>
+  </data>
+  <data name="InputPrompt_AddingNoteForTrainee" xml:space="preserve">
+    <value>Adding note for {0}</value>
   </data>
 </root>

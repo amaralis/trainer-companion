@@ -43,7 +43,7 @@ partial class _20261202115915_InitialCreate
                 b.Property<int>("InstitutionId")
                     .HasColumnType("INTEGER");
 
-                b.Property<string>("Name")
+                b.Property<string>("NoteContent")
                     .IsRequired()
                     .HasColumnType("TEXT");
 
@@ -70,7 +70,7 @@ partial class _20261202115915_InitialCreate
                     .IsRequired()
                     .HasColumnType("TEXT");
 
-                b.Property<string>("Name")
+                b.Property<string>("NoteContent")
                     .IsRequired()
                     .HasColumnType("TEXT");
 
@@ -113,7 +113,7 @@ partial class _20261202115915_InitialCreate
                     .IsRequired()
                     .HasColumnType("TEXT");
 
-                b.Property<string>("Name")
+                b.Property<string>("NoteContent")
                     .IsRequired()
                     .HasColumnType("TEXT");
 

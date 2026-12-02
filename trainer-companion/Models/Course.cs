@@ -2,7 +2,12 @@
 
 namespace trainer_companion.Models
 {
-
+    /// <summary>
+    /// Represents a course offered by an institution.
+    /// </summary>
+    /// <remarks>Courses are associated with institutions and contain collections of enrolled
+    /// trainees.
+    /// </remarks>
     internal class Course
     {
         public enum Types
@@ -18,7 +23,13 @@ namespace trainer_companion.Models
         public required int InstitutionId { get; set; } // Foreign key for the associated institution
         public required string Name { get; set; } // Name of the course
         public required Types Type { get; set; } // The type of the course
-        public Institution? Institution { get; set; } = null; // The institution associated with the course - Do not populate this property when creating a new course, only set the InstitutionId. The Institution property will be automatically populated when retrieving the course from the database.
+        /// <summary>
+        /// The institution associated with the course
+        /// <remarks>
+        /// Do not populate this property when creating a new course, only set the InstitutionId. The Institution property will be automatically populated when retrieving the course from the database.
+        /// </remarks>
+        /// </summary>
+        public Institution? Institution { get; set; } = null;
         public ObservableCollection<Trainee> Trainees { get; private set; } = new(); // Collection of trainees enrolled in the course
     }
 }
