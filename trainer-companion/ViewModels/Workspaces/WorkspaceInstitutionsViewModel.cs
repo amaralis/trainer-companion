@@ -31,8 +31,10 @@ namespace trainer_companion.ViewModels.Workspaces
             CurrentPane = null; // CurrentPane will be set in InitializeChildrenAsync() after fetching institutions.
 
             // Subscribe to the InstitutionsListChanged event of the CreateInstitutionViewModel.
-            // Verify no chance of memory leak here, as the WorkspaceInstitutionsViewModel is long-lived and CreateInstitutionViewModel is also long-lived.
+            // Subscribe to the SelectedInstitutionChanged event of the AllInstitutionsViewModel.
+            // Verify no chance of memory leak here, as the WorkspaceInstitutionsViewModel is long-lived and the child viewmodels are also long-lived.
             CreateInstitutionViewModel.InstitutionsListChanged += OnInstitutionCreated;
+            AllInstitutionsViewModel.SelectedInstitutionChanged += OnSelectedInstitutionChanged;
         }
 
         /// <summary>
@@ -66,6 +68,16 @@ namespace trainer_companion.ViewModels.Workspaces
         private async void OnInstitutionCreated(object? sender, EventArgs e)
         {
             await AllInstitutionsViewModel.InitializeAsync(); // Refresh the list of institutions when a new institution is created.
+        }
+
+        private void OnSelectedInstitutionChanged(object? sender, EventArgs e)
+        {
+            if (AllInstitutionsViewModel.SelectedInstitution != null)
+            {
+                SelectedInstitution = AllInstitutionsViewModel.SelectedInstitution;
+                InstitutionDetailsViewModel = new InstitutionDetailsViewModel(SelectedInstitution.Name, SelectedInstitution.Email, SelectedInstitution.Address);
+                CurrentPane = InstitutionDetailsViewModel;
+            }
         }
     }
 }

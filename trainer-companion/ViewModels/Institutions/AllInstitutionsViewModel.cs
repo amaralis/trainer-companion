@@ -11,6 +11,19 @@ namespace trainer_companion.ViewModels.Institutions
     {
         private InstitutionRepository _institutionRepository = new InstitutionRepository();
         public ObservableCollection<Institution> Institutions { get; } = new();
+        private Institution? _selectedInstitution;
+
+        public Institution SelectedInstitution
+        {
+            get { return _selectedInstitution!; }
+            set
+            {
+                _selectedInstitution = value;
+                SelectedInstitutionChanged?.Invoke(this, EventArgs.Empty);
+            }
+        }
+
+        public EventHandler? SelectedInstitutionChanged;
 
         public async Task InitializeAsync()
         {
@@ -36,5 +49,6 @@ namespace trainer_companion.ViewModels.Institutions
                 IsLoading = false;
             }
         }
+
     }
 }

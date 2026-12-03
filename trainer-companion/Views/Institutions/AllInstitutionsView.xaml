@@ -16,9 +16,10 @@
                 <TextBlock Text="Loading..." />
             </Border>
             <ListBox 
-            ItemsSource="{Binding Institutions}"
-            DisplayMemberPath="Name"
-            />
+                ItemsSource="{Binding Institutions}"
+                DisplayMemberPath="Name"
+                SelectedItem="{Binding SelectedInstitution, Mode=TwoWay}"
+                />
         </StackPanel>
     </Grid>
 </ContentControl>
