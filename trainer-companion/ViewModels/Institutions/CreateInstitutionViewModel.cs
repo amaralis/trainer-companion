@@ -14,7 +14,7 @@ namespace trainer_companion.ViewModels.Institutions
         public string Email { get; set; } = String.Empty; // The email address of the institution to be created.
         public string? Address { get; set; } // The address of the institution to be created.
         public ICommand AddInstitutionCommand { get; } // Command to trigger the addition of a new institution.
-        public EventHandler? InstitutionsListChanged;
+        public EventHandler<Institution>? InstitutionAdded;
 
         public CreateInstitutionViewModel()
         {
@@ -28,7 +28,7 @@ namespace trainer_companion.ViewModels.Institutions
             try
             {
                 await _institutionRepository.SaveInstitutionAsync(i);
-                InstitutionsListChanged?.Invoke(this, EventArgs.Empty);
+                InstitutionAdded?.Invoke(this, i);
             }
             catch(Exception ex)
             {

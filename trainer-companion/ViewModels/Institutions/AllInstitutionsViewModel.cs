@@ -11,6 +11,7 @@ namespace trainer_companion.ViewModels.Institutions
     {
         private InstitutionRepository _institutionRepository = new InstitutionRepository();
         public ObservableCollection<Institution> Institutions { get; } = new();
+        public EventHandler<Institution>? SelectedInstitutionChanged;
         private Institution? _selectedInstitution;
 
         public Institution SelectedInstitution
@@ -19,11 +20,10 @@ namespace trainer_companion.ViewModels.Institutions
             set
             {
                 _selectedInstitution = value;
-                SelectedInstitutionChanged?.Invoke(this, EventArgs.Empty);
+                SelectedInstitutionChanged?.Invoke(this, value);
+                OnPropertyChanged();
             }
         }
-
-        public EventHandler? SelectedInstitutionChanged;
 
         public async Task InitializeAsync()
         {
@@ -39,6 +39,11 @@ namespace trainer_companion.ViewModels.Institutions
                     Institutions.Add(i);
                 }
 
+                if (Institutions.Count > 0)
+                {
+                    SelectedInstitution = Institutions[0];
+                }
+
             }
             catch (Exception ex)
             {
@@ -50,5 +55,10 @@ namespace trainer_companion.ViewModels.Institutions
             }
         }
 
+        public void SelectInstitutionById(int id)
+        {
+            var institution = Institutions.Single(i => i.Id == id);
+            SelectedInstitution = institution;
+        }
     }
 }
