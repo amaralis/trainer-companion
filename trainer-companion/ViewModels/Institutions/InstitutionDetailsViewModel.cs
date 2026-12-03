@@ -1,8 +1,9 @@
 ﻿using System.Diagnostics.CodeAnalysis;
+using trainer_companion.MVVM;
 
 namespace trainer_companion.ViewModels.Institutions
 {
-    internal class InstitutionDetailsViewModel
+    internal class InstitutionDetailsViewModel : ObservableObjectBase
     {
         public required string Name { get; set; }
         public required string Email { get; set; }

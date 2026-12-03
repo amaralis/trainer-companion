@@ -19,9 +19,14 @@
             Name="AllInstitutionsControl"
             Content="{Binding AllInstitutionsViewModel}" />
         
-        <ContentControl
+        <!--<ContentControl
             Grid.Column="1"
             Name="CreateInstitutionsControl"
-            Content="{Binding CreateInstitutionViewModel}" />
+            Content="{Binding CreateInstitutionViewModel}" />-->
+        
+        <ContentControl
+            Grid.Column="1"
+            Name="CurrentPaneControl"
+            Content="{Binding CurrentPane}" />
     </Grid>
 </ContentControl>
