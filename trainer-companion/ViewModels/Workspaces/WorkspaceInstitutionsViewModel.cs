@@ -7,6 +7,12 @@ using trainer_companion.ViewModels.Institutions;
 
 namespace trainer_companion.ViewModels.Workspaces
 {
+    /// <summary>
+    /// A class that orchestrates child views, instantiating them, listening to their events, and calling methods on them.
+    /// <remarks>
+    /// Child views have no knowledge about each other. They are self-contained and only communicate with the WorkspaceInstitutionsViewModel through events.
+    /// </remarks>
+    /// </summary>
     internal class WorkspaceInstitutionsViewModel : ObservableObjectBase, IAsyncChildrenInitializable
     {
         public AllInstitutionsViewModel AllInstitutionsViewModel { get; set; }
