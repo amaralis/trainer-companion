@@ -28,7 +28,7 @@ namespace trainer_companion.ViewModels.Notes
         public CreateNoteViewModel(Trainee trainee)
         {
             Trainee = trainee;
-            AddNoteCommand = new BtnClickRelayCommand(AddNoteAsync);
+            AddNoteCommand = new BtnClickAsyncRelayCommand(AddNoteAsync);
         }
 
         private async Task AddNoteAsync()

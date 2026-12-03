@@ -18,7 +18,7 @@ namespace trainer_companion.ViewModels.Institutions
 
         public CreateInstitutionViewModel()
         {
-            AddInstitutionCommand = new BtnClickRelayCommand(AddInstitutionAsync);
+            AddInstitutionCommand = new BtnClickAsyncRelayCommand(AddInstitutionAsync);
         }
 
         private async Task AddInstitutionAsync()

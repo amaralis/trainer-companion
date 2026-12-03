@@ -6,6 +6,7 @@
     xmlns:local="clr-namespace:trainer_companion.Views.Workspaces"
     xmlns:vmworkspace="clr-namespace:trainer_companion.ViewModels.Workspaces"
     xmlns:vmcreateinstitutionview="clr-namespace:trainer_companion.ViewModels.Institutions"
+    xmlns:res="clr-namespace:trainer_companion.Resources.Strings"
     mc:Ignorable="d" 
     d:DataContext="{d:DesignInstance Type=vmworkspace:WorkspaceInstitutionsViewModel}"
     d:DesignHeight="450" d:DesignWidth="800">
@@ -18,10 +19,21 @@
             Grid.Column="0"
             Name="AllInstitutionsControl"
             Content="{Binding AllInstitutionsViewModel}" />
-
-        <ContentControl
+        
+        <DockPanel
             Grid.Column="1"
-            Name="CurrentPaneControl"
-            Content="{Binding CurrentPane}" />
+            LastChildFill="True" >
+            <Button
+                DockPanel.Dock="Top"
+                HorizontalAlignment="Right"
+                Content="{x:Static res:Strings.Button_CreateInstitution}"
+                Command="{Binding ShowCreateInstitutionPaneCommand}" />
+
+
+            <ContentControl
+                Grid.Column="1"
+                Name="CurrentPaneControl"
+                Content="{Binding CurrentPane}" />
+        </DockPanel>
     </Grid>
 </ContentControl>

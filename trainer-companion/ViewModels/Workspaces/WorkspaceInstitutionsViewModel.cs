@@ -1,4 +1,6 @@
-﻿using trainer_companion.Interfaces;
+﻿using System.Windows.Input;
+using trainer_companion.Commands;
+using trainer_companion.Interfaces;
 using trainer_companion.Models;
 using trainer_companion.MVVM;
 using trainer_companion.ViewModels.Institutions;
@@ -10,6 +12,7 @@ namespace trainer_companion.ViewModels.Workspaces
         public AllInstitutionsViewModel AllInstitutionsViewModel { get; set; }
         public InstitutionDetailsViewModel? InstitutionDetailsViewModel { get; set; }
         private Institution? SelectedInstitution { get; set; } = null;
+        public ICommand ShowCreateInstitutionPaneCommand { get; }
         private ObservableObjectBase? _currentPane; // This will probably be initialized to a loading spinner or something.
 
         public ObservableObjectBase? CurrentPane
@@ -29,12 +32,28 @@ namespace trainer_companion.ViewModels.Workspaces
             CreateInstitutionViewModel = new CreateInstitutionViewModel();
             AllInstitutionsViewModel = new AllInstitutionsViewModel();
             CurrentPane = null; // CurrentPane will be set in InitializeChildrenAsync() after fetching institutions.
+            ShowCreateInstitutionPaneCommand = new BtnClickRelayCommand(ShowCreateInstitutionPane);
 
             // Subscribe to the InstitutionsListChanged event of the CreateInstitutionViewModel.
             // Subscribe to the SelectedInstitutionChanged event of the AllInstitutionsViewModel.
             // Verify no chance of memory leak here, as the WorkspaceInstitutionsViewModel is long-lived and the child viewmodels are also long-lived.
             CreateInstitutionViewModel.InstitutionsListChanged += OnInstitutionCreated;
             AllInstitutionsViewModel.SelectedInstitutionChanged += OnSelectedInstitutionChanged;
+        }
+
+        private async void OnInstitutionCreated(object? sender, EventArgs e)
+        {
+            await AllInstitutionsViewModel.InitializeAsync(); // Refresh the list of institutions when a new institution is created.
+        }
+
+        private void OnSelectedInstitutionChanged(object? sender, EventArgs e)
+        {
+            if (AllInstitutionsViewModel.SelectedInstitution != null)
+            {
+                SelectedInstitution = AllInstitutionsViewModel.SelectedInstitution;
+                InstitutionDetailsViewModel = new InstitutionDetailsViewModel(SelectedInstitution.Name, SelectedInstitution.Email, SelectedInstitution.Address);
+                CurrentPane = InstitutionDetailsViewModel;
+            }
         }
 
         /// <summary>
@@ -55,29 +74,19 @@ namespace trainer_companion.ViewModels.Workspaces
         {
             if (AllInstitutionsViewModel.Institutions.Count > 0)
             {
-                SelectedInstitution = AllInstitutionsViewModel.Institutions[0]; // Select the first institution by default.
-                InstitutionDetailsViewModel = new InstitutionDetailsViewModel(SelectedInstitution.Name, SelectedInstitution.Email, SelectedInstitution.Address);
-                CurrentPane = InstitutionDetailsViewModel; // Show the details of the first institution by default.
-            }
-            else
-            {
-                CurrentPane = CreateInstitutionViewModel; // If no institutions exist, show the create institution pane.
-            }
-        }
-
-        private async void OnInstitutionCreated(object? sender, EventArgs e)
-        {
-            await AllInstitutionsViewModel.InitializeAsync(); // Refresh the list of institutions when a new institution is created.
-        }
-
-        private void OnSelectedInstitutionChanged(object? sender, EventArgs e)
-        {
-            if (AllInstitutionsViewModel.SelectedInstitution != null)
-            {
-                SelectedInstitution = AllInstitutionsViewModel.SelectedInstitution;
+                SelectedInstitution = AllInstitutionsViewModel.Institutions[0];
                 InstitutionDetailsViewModel = new InstitutionDetailsViewModel(SelectedInstitution.Name, SelectedInstitution.Email, SelectedInstitution.Address);
                 CurrentPane = InstitutionDetailsViewModel;
             }
+            else
+            {
+                CurrentPane = CreateInstitutionViewModel;
+            }
+        }
+
+        public void ShowCreateInstitutionPane()
+        {
+            CurrentPane = CreateInstitutionViewModel;
         }
     }
 }

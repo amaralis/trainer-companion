@@ -32,7 +32,7 @@ namespace trainer_companion.ViewModels.Courses
         public CreateCourseViewModel(Institution institution)
         {
             Institution = institution;
-            AddCourseCommand = new BtnClickRelayCommand(AddCourseAsync);
+            AddCourseCommand = new BtnClickAsyncRelayCommand(AddCourseAsync);
         }
         
         private async Task AddCourseAsync()
