@@ -97,11 +97,56 @@ namespace trainer_companion.Resources.Strings {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Delete.
+        /// </summary>
+        public static string Button_Delete {
+            get {
+                return ResourceManager.GetString("Button_Delete", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Edit.
+        /// </summary>
+        public static string Button_Edit {
+            get {
+                return ResourceManager.GetString("Button_Edit", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Enroll.
         /// </summary>
         public static string Button_EnrollTrainee {
             get {
                 return ResourceManager.GetString("Button_EnrollTrainee", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Hybrid.
+        /// </summary>
+        public static string CourseType_Hybrid {
+            get {
+                return ResourceManager.GetString("CourseType_Hybrid", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to In-Person.
+        /// </summary>
+        public static string CourseType_InPerson {
+            get {
+                return ResourceManager.GetString("CourseType_InPerson", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Online.
+        /// </summary>
+        public static string CourseType_Online {
+            get {
+                return ResourceManager.GetString("CourseType_Online", resourceCulture);
             }
         }
         
@@ -147,33 +192,6 @@ namespace trainer_companion.Resources.Strings {
         public static string InputPrompt_Address_Required {
             get {
                 return ResourceManager.GetString("InputPrompt_Address_Required", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Hybrid.
-        /// </summary>
-        public static string InputPrompt_CourseType_Hybrid {
-            get {
-                return ResourceManager.GetString("InputPrompt_CourseType_Hybrid", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to In-Person.
-        /// </summary>
-        public static string InputPrompt_CourseType_InPerson {
-            get {
-                return ResourceManager.GetString("InputPrompt_CourseType_InPerson", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Online.
-        /// </summary>
-        public static string InputPrompt_CourseType_Online {
-            get {
-                return ResourceManager.GetString("InputPrompt_CourseType_Online", resourceCulture);
             }
         }
         

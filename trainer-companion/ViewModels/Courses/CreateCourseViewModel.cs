@@ -19,9 +19,9 @@ namespace trainer_companion.ViewModels.Courses
         public Course.Types Type { get; set; } = Course.Types.Online; // The type of the course to be created (e.g., online, in-person, mixed).
         public IEnumerable<ComboboxItem<Course.Types>> PossibleCourseTypes { get; } = new List<ComboboxItem<Course.Types>>
         {
-            new(Course.Types.Online, Strings.InputPrompt_CourseType_Online),
-            new(Course.Types.InPerson, Strings.InputPrompt_CourseType_InPerson),
-            new(Course.Types.Hybrid, Strings.InputPrompt_CourseType_Hybrid)
+            new(Course.Types.Online, Strings.CourseType_Online),
+            new(Course.Types.InPerson, Strings.CourseType_InPerson),
+            new(Course.Types.Hybrid, Strings.CourseType_Hybrid)
         };
 
         /// <summary>

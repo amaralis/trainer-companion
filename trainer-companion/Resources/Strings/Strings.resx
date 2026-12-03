@@ -156,13 +156,13 @@
   <data name="InputPrompt_Type" xml:space="preserve">
     <value>Type:</value>
   </data>
-  <data name="InputPrompt_CourseType_Online" xml:space="preserve">
+  <data name="CourseType_Online" xml:space="preserve">
     <value>Online</value>
   </data>
-  <data name="InputPrompt_CourseType_Hybrid" xml:space="preserve">
+  <data name="CourseType_Hybrid" xml:space="preserve">
     <value>Hybrid</value>
   </data>
-  <data name="InputPrompt_CourseType_InPerson" xml:space="preserve">
+  <data name="CourseType_InPerson" xml:space="preserve">
     <value>In-Person</value>
   </data>
   <data name="InputPrompt_AddingNoteForTrainee" xml:space="preserve">
@@ -170,5 +170,11 @@
   </data>
   <data name="Button_Cancel" xml:space="preserve">
     <value>Cancel</value>
+  </data>
+  <data name="Button_Edit" xml:space="preserve">
+    <value>Edit</value>
+  </data>
+  <data name="Button_Delete" xml:space="preserve">
+    <value>Delete</value>
   </data>
 </root>

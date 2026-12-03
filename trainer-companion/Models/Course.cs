@@ -1,4 +1,6 @@
 ﻿using System.Collections.ObjectModel;
+using System.ComponentModel;
+using trainer_companion.Resources.Strings;
 
 namespace trainer_companion.Models
 {
@@ -12,10 +14,11 @@ namespace trainer_companion.Models
     {
         public enum Types
         {
+            [Description("Online")]
             Online,
-            
+            [Description("In-Person")]
             InPerson,
-            
+            [Description("Hybrid")]
             Hybrid
         }
 
@@ -23,6 +26,13 @@ namespace trainer_companion.Models
         public required int InstitutionId { get; set; } // Foreign key for the associated institution
         public required string Name { get; set; } // Name of the course
         public required Types Type { get; set; } // The type of the course
+        public string TypeDisplayName => Type switch
+        {
+            Types.Online => Strings.CourseType_Online,
+            Types.InPerson => Strings.CourseType_InPerson,
+            Types.Hybrid => Strings.CourseType_Hybrid,
+            _ => Type.ToString()
+        };
         /// <summary>
         /// The institution associated with the course
         /// <remarks>
