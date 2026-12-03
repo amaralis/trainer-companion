@@ -28,7 +28,6 @@ namespace trainer_companion.Repositories.Institutions
                 .Include(i => i.Courses)
                 .SingleAsync(i => i.Id == institutionId);
             
-            Thread.Sleep(2000); // Simulate a delay for demonstration purposes. In a real application, this would be replaced with actual data fetching logic.
             return institution.Courses;
         }
     }
