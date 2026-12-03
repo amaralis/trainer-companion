@@ -44,6 +44,12 @@ namespace trainer_companion.ViewModels.Workspaces
             // Verify no chance of memory leak here, as the WorkspaceInstitutionsViewModel is long-lived and the child viewmodels are also long-lived.
             CreateInstitutionViewModel.InstitutionAdded += OnInstitutionCreated;
             AllInstitutionsViewModel.SelectedInstitutionChanged += OnSelectedInstitutionChanged;
+            CreateInstitutionViewModel.InstitutionCreationCancelled += OnInstitutionCreationCancelled;
+        }
+
+        private void OnInstitutionCreationCancelled(object? sender, EventArgs e)
+        {
+            CurrentPane = InstitutionDetailsViewModel;
         }
 
         private async void OnInstitutionCreated(object? sender, Institution i)

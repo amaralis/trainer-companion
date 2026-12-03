@@ -168,4 +168,7 @@
   <data name="InputPrompt_AddingNoteForTrainee" xml:space="preserve">
     <value>Adding note for {0}</value>
   </data>
+  <data name="Button_Cancel" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
 </root>

@@ -14,11 +14,14 @@ namespace trainer_companion.ViewModels.Institutions
         public string Email { get; set; } = String.Empty; // The email address of the institution to be created.
         public string? Address { get; set; } // The address of the institution to be created.
         public ICommand AddInstitutionCommand { get; } // Command to trigger the addition of a new institution.
+        public ICommand CancelCommand { get; } // Command to trigger the cancellation of institution creation.
         public EventHandler<Institution>? InstitutionAdded;
+        public EventHandler? InstitutionCreationCancelled;
 
         public CreateInstitutionViewModel()
         {
             AddInstitutionCommand = new BtnClickAsyncRelayCommand(AddInstitutionAsync);
+            CancelCommand = new BtnClickRelayCommand(CancelCreation);
         }
 
         private async Task AddInstitutionAsync()
@@ -34,6 +37,11 @@ namespace trainer_companion.ViewModels.Institutions
             {
                 Trace.WriteLine($"Error saving institution: {ex.Message}");
             }
+        }
+
+        private void CancelCreation()
+        {
+            InstitutionCreationCancelled?.Invoke(this, EventArgs.Empty);
         }
     }
 }

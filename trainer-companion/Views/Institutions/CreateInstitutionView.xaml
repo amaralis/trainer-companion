@@ -19,7 +19,10 @@
             <TextBox Text="{Binding Email, Mode=OneWayToSource}" />
             <TextBlock Text="{x:Static res:Strings.InputPrompt_Address}"/>
             <TextBox Text="{Binding Address, Mode=OneWayToSource}" />
-            <Button Content="{x:Static res:Strings.Button_CreateInstitution}" Command="{Binding AddInstitutionCommand}" />
+            <StackPanel Orientation="Horizontal">
+                <Button Content="{x:Static res:Strings.Button_CreateInstitution}" Command="{Binding AddInstitutionCommand}" />
+                <Button Content="{x:Static res:Strings.Button_Cancel}" Command="{Binding CancelCommand}" />
+            </StackPanel>
         </StackPanel>
     </Grid>
 </ContentControl>
