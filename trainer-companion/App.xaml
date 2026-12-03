@@ -20,6 +20,8 @@
              xmlns:vmcreatecourse="clr-namespace:trainer_companion.ViewModels.Courses"
              xmlns:vworkspaceallinstitutions="clr-namespace:trainer_companion.Views.Workspaces"
              xmlns:vmworkspaceallinstitutions="clr-namespace:trainer_companion.ViewModels.Workspaces"
+             xmlns:vinstitutiondetails="clr-namespace:trainer_companion.Views.Institutions"
+             xmlns:vminstitutiondetails="clr-namespace:trainer_companion.ViewModels.Institutions"
              >
     <Application.Resources>
         <ResourceDictionary>
@@ -58,6 +60,9 @@
             
             <DataTemplate DataType="{x:Type vmworkspaceallinstitutions:WorkspaceInstitutionsViewModel}">
                 <vworkspaceallinstitutions:WorkspaceInstitutionsView />
+            </DataTemplate>
+            <DataTemplate DataType="{x:Type vminstitutiondetails:InstitutionDetailsViewModel}">
+                <vinstitutiondetails:InstitutionDetailsView />
             </DataTemplate>
 
         </ResourceDictionary>

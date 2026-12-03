@@ -9,6 +9,8 @@
     d:DataContext="{d:DesignInstance Type=vm:InstitutionDetailsViewModel}"
     d:DesignHeight="450" d:DesignWidth="800">
     <Grid>
-            
+            <TextBlock Text="{Binding Name, Mode=OneWay}"/>
+            <TextBlock Text="{Binding Email, Mode=OneWay}"/>
+            <TextBlock Text="{Binding Address, Mode=OneWay}"/>
     </Grid>
 </ContentControl>
