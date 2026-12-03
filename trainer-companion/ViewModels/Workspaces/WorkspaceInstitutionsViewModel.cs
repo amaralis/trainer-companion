@@ -3,6 +3,7 @@ using trainer_companion.Commands;
 using trainer_companion.Interfaces;
 using trainer_companion.Models;
 using trainer_companion.MVVM;
+using trainer_companion.Repositories.Institutions;
 using trainer_companion.ViewModels.Institutions;
 
 namespace trainer_companion.ViewModels.Workspaces
@@ -19,6 +20,10 @@ namespace trainer_companion.ViewModels.Workspaces
         public InstitutionDetailsViewModel? InstitutionDetailsViewModel { get; set; }
         public ICommand ShowCreateInstitutionPaneCommand { get; }
         private ObservableObjectBase? _currentPane; // This will probably be initialized to a loading spinner or something.
+        /// <summary>
+        /// Institution IDs whose courses have already been loaded.
+        /// </summary>
+        private HashSet<int> _coursesLoadedForInstitutionIds = new HashSet<int>();
 
         public ObservableObjectBase? CurrentPane
         {
@@ -58,11 +63,27 @@ namespace trainer_companion.ViewModels.Workspaces
             AllInstitutionsViewModel.SelectInstitutionById(i.Id);
         }
 
-        private void OnSelectedInstitutionChanged(object? sender, Institution i)
+        /// <summary>
+        /// The instutions list is not populate with courses when the institution is first fetched from the database. This method fetches the courses for the selected institution and updates the InstitutionDetailsViewModel.
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="i"></param>
+        /// <returns></returns>
+        private async void OnSelectedInstitutionChanged(object? sender, Institution i)
         {
             if (AllInstitutionsViewModel.SelectedInstitution != null)
             {
-                InstitutionDetailsViewModel = new InstitutionDetailsViewModel(i.Name, i.Email, i.Address);
+                if(!_coursesLoadedForInstitutionIds.Contains(i.Id))
+                {
+                    InstitutionRepository ir = new InstitutionRepository();
+                    List<Course> courses = (await ir.GetCoursesByInstitutionIdAsync(i.Id)).ToList();
+                    foreach (Course c in courses)
+                    {
+                        i.Courses.Add(c);
+                    }
+                }
+                _coursesLoadedForInstitutionIds.Add(i.Id);
+                InstitutionDetailsViewModel = new InstitutionDetailsViewModel(i);
                 CurrentPane = InstitutionDetailsViewModel;
             }
         }

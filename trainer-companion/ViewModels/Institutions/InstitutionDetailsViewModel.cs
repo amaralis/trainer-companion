@@ -1,4 +1,6 @@
-﻿using System.Diagnostics.CodeAnalysis;
+﻿using System.Collections.ObjectModel;
+using System.Diagnostics.CodeAnalysis;
+using trainer_companion.Models;
 using trainer_companion.MVVM;
 
 namespace trainer_companion.ViewModels.Institutions
@@ -7,14 +9,16 @@ namespace trainer_companion.ViewModels.Institutions
     {
         public required string Name { get; set; }
         public required string Email { get; set; }
-        public required string Address { get; set; }
+        public required string? Address { get; set; }
+        public required ObservableCollection<Course> Courses { get; set; }
 
         [SetsRequiredMembers]
-        public InstitutionDetailsViewModel(string name, string email, string address)
+        public InstitutionDetailsViewModel(Institution i)
         {
-            Name = name;
-            Email = email;
-            Address = address;
+            Name = i.Name;
+            Email = i.Email;
+            Address = i.Address;
+            Courses = i.Courses;
         }
     }
 }

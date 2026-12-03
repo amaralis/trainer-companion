@@ -12,7 +12,10 @@
         <StackPanel>
             <TextBlock Text="{Binding Name, Mode=OneWay}"/>
             <TextBlock Text="{Binding Email, Mode=OneWay}"/>
-            <TextBlock Text="{Binding Address, Mode=OneWay}"/>            
+            <TextBlock Text="{Binding Address, Mode=OneWay}"/>
+            <ListBox
+                ItemsSource="{Binding Courses, Mode=OneWay}"
+                DisplayMemberPath="Name"/>
         </StackPanel>
     </Grid>
 </ContentControl>
