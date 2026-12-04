@@ -178,6 +178,6 @@
     <value>Delete</value>
   </data>
   <data name="InputPrompt_EditCourse" xml:space="preserve">
-    <value>Editing</value>
+    <value>Editing {0}</value>
   </data>
 </root>

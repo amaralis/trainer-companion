@@ -196,7 +196,7 @@ namespace trainer_companion.Resources.Strings {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Editing.
+        ///   Looks up a localized string similar to Editing {0}.
         /// </summary>
         public static string InputPrompt_EditCourse {
             get {

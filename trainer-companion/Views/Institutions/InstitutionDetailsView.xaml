@@ -35,16 +35,15 @@
                                 Orientation="Horizontal"
                                 HorizontalAlignment="Right"
                                 Grid.Row="2">
-                                    <Button
-                                        Grid.Row="2"
-                                        Content="{x:Static res:Strings.Button_Edit}"
-                                        Command="{Binding DataContext.EditCourseCommand, RelativeSource={RelativeSource AncestorType={x:Type local:InstitutionDetailsView}}}"
-                                        CommandParameter="{Binding}"/>
-                                    <Button
-                                        Grid.Row="2"
-                                        Content="{x:Static res:Strings.Button_Delete}"
-                                        Command="{Binding DataContext.DeleteCourseCommand, RelativeSource={RelativeSource AncestorType={x:Type local:InstitutionDetailsView}}}"/>
-                                
+                                <Button
+                                    Grid.Row="2"
+                                    Content="{x:Static res:Strings.Button_Edit}"
+                                    Command="{Binding DataContext.EditCourseCommand, RelativeSource={RelativeSource AncestorType={x:Type local:InstitutionDetailsView}}}"
+                                    CommandParameter="{Binding}"/>
+                                <Button
+                                    Grid.Row="2"
+                                    Content="{x:Static res:Strings.Button_Delete}"
+                                    Command="{Binding DataContext.DeleteCourseCommand, RelativeSource={RelativeSource AncestorType={x:Type local:InstitutionDetailsView}}}"/>
                             </StackPanel>
                         </Grid>
                     </DataTemplate>
