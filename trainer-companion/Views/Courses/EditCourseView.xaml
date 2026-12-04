@@ -16,7 +16,6 @@
             <TextBlock Text="{x:Static res:Strings.InputPrompt_Type}"/>
             <ComboBox
                 ItemsSource="{Binding PossibleCourseTypes}"
-                DisplayMemberPath="DisplayText"
                 SelectedValuePath="Value"
                 SelectedValue="{Binding Course.Type, Mode=TwoWay}" />
 
