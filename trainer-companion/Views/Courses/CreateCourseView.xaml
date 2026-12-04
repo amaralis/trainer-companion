@@ -16,6 +16,10 @@
             <TextBlock Text="{x:Static res:Strings.InputPrompt_Name_Required}"/>
             <TextBox Text="{Binding Name}" />
             <TextBlock Text="{x:Static res:Strings.InputPrompt_Type}"/>
+            <ComboBox
+                ItemsSource="{Binding PossibleCourseTypes}"
+                SelectedValuePath="Value"
+                SelectedValue="{Binding Type, Mode=TwoWay}" />
 
             <Button Content="{x:Static res:Strings.Button_CreateCourse}" Command="{Binding AddCourseCommand}" />
         </StackPanel>
