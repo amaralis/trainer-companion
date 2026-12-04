@@ -54,12 +54,6 @@ namespace trainer_companion.ViewModels.Workspaces
             AllInstitutionsViewModel.SelectedInstitutionChanged += OnSelectedInstitutionChanged;
         }
 
-        private void OnEditCourseRequested(object? sender, Course course)
-        {
-            EditCourseViewModel = new EditCourseViewModel(course);
-            CurrentPane = EditCourseViewModel;
-        }
-
         private void OnInstitutionCreationCancelled(object? sender, EventArgs e)
         {
             CurrentPane = InstitutionDetailsViewModel;
@@ -92,7 +86,6 @@ namespace trainer_companion.ViewModels.Workspaces
                 }
                 _coursesLoadedForInstitutionIds.Add(i.Id);
                 InstitutionDetailsViewModel = new InstitutionDetailsViewModel(i);
-                InstitutionDetailsViewModel.EditCourseRequested += OnEditCourseRequested;
                 CurrentPane = InstitutionDetailsViewModel;
             }
         }
