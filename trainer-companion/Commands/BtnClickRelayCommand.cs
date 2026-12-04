@@ -2,11 +2,11 @@
 
 namespace trainer_companion.Commands
 {
-    internal class BtnClickRelayCommand : ICommand
+    internal class BtnClickRelayCommand<T>: ICommand
     {
-        public readonly Action execute;
+        private readonly Action<T> execute;
 
-        public BtnClickRelayCommand(Action execute)
+        public BtnClickRelayCommand(Action<T> execute)
         {
             this.execute = execute;
         }
@@ -21,7 +21,7 @@ namespace trainer_companion.Commands
 
         public void Execute(object? parameter)
         {
-            execute();
+            execute((T)parameter!);
         }
     }
 }

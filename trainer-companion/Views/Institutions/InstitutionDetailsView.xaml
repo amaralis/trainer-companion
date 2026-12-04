@@ -38,7 +38,8 @@
                                     <Button
                                         Grid.Row="2"
                                         Content="{x:Static res:Strings.Button_Edit}"
-                                        Command="{Binding DataContext.EditCourseCommand, RelativeSource={RelativeSource AncestorType={x:Type local:InstitutionDetailsView}}}"/>
+                                        Command="{Binding DataContext.EditCourseCommand, RelativeSource={RelativeSource AncestorType={x:Type local:InstitutionDetailsView}}}"
+                                        CommandParameter="{Binding}"/>
                                     <Button
                                         Grid.Row="2"
                                         Content="{x:Static res:Strings.Button_Delete}"

@@ -4,6 +4,7 @@ using trainer_companion.Interfaces;
 using trainer_companion.Models;
 using trainer_companion.MVVM;
 using trainer_companion.Repositories.Institutions;
+using trainer_companion.ViewModels.Courses;
 using trainer_companion.ViewModels.Institutions;
 
 namespace trainer_companion.ViewModels.Workspaces
@@ -18,6 +19,7 @@ namespace trainer_companion.ViewModels.Workspaces
     {
         public AllInstitutionsViewModel AllInstitutionsViewModel { get; set; }
         public InstitutionDetailsViewModel? InstitutionDetailsViewModel { get; set; }
+        public EditCourseViewModel? EditCourseViewModel { get; set; }
         public ICommand ShowCreateInstitutionPaneCommand { get; }
         private ObservableObjectBase? _currentPane; // This will probably be initialized to a loading spinner or something.
         /// <summary>
@@ -42,7 +44,7 @@ namespace trainer_companion.ViewModels.Workspaces
             CreateInstitutionViewModel = new CreateInstitutionViewModel();
             AllInstitutionsViewModel = new AllInstitutionsViewModel();
             CurrentPane = null; // CurrentPane will be set in InitializeChildrenAsync() after fetching institutions.
-            ShowCreateInstitutionPaneCommand = new BtnClickRelayCommand(ShowCreateInstitutionPane);
+            ShowCreateInstitutionPaneCommand = new BtnClickNoArgsRelayCommand(ShowCreateInstitutionPane);
 
             // Subscribe to the InstitutionAdded event of the CreateInstitutionViewModel.
             // Subscribe to the SelectedInstitutionChanged event of the AllInstitutionsViewModel.
@@ -50,6 +52,12 @@ namespace trainer_companion.ViewModels.Workspaces
             CreateInstitutionViewModel.InstitutionAdded += OnInstitutionCreated;
             CreateInstitutionViewModel.InstitutionCreationCancelled += OnInstitutionCreationCancelled;
             AllInstitutionsViewModel.SelectedInstitutionChanged += OnSelectedInstitutionChanged;
+        }
+
+        private void OnEditCourseRequested(object? sender, Course course)
+        {
+            EditCourseViewModel = new EditCourseViewModel(course);
+            CurrentPane = EditCourseViewModel;
         }
 
         private void OnInstitutionCreationCancelled(object? sender, EventArgs e)
@@ -84,6 +92,7 @@ namespace trainer_companion.ViewModels.Workspaces
                 }
                 _coursesLoadedForInstitutionIds.Add(i.Id);
                 InstitutionDetailsViewModel = new InstitutionDetailsViewModel(i);
+                InstitutionDetailsViewModel.EditCourseRequested += OnEditCourseRequested;
                 CurrentPane = InstitutionDetailsViewModel;
             }
         }

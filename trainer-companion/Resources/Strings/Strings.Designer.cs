@@ -196,6 +196,15 @@ namespace trainer_companion.Resources.Strings {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Editing.
+        /// </summary>
+        public static string InputPrompt_EditCourse {
+            get {
+                return ResourceManager.GetString("InputPrompt_EditCourse", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Email:.
         /// </summary>
         public static string InputPrompt_Email {
