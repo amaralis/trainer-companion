@@ -23,7 +23,6 @@ namespace trainer_companion.ViewModels.Courses
 			set { course = value; }
 		}
 
-        [SetsRequiredMembers]
 		public EditCourseViewModel(Course course)
         {
             Course = course;
