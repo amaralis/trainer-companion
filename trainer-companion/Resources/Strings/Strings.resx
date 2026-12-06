@@ -180,4 +180,7 @@
   <data name="InputPrompt_EditCourse" xml:space="preserve">
     <value>Editing {0}</value>
   </data>
+  <data name="Button_SaveChanges" xml:space="preserve">
+    <value>Save Changes</value>
+  </data>
 </root>

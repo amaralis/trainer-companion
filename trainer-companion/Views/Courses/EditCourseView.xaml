@@ -12,14 +12,14 @@
     <Grid>
         <StackPanel>
             <TextBlock Text="{Binding Title}"/>
-            <TextBox Text="{Binding Name, Mode=TwoWay}" />
+            <TextBox Text="{Binding NewName, Mode=TwoWay}" />
             <TextBlock Text="{x:Static res:Strings.InputPrompt_Type}"/>
             <ComboBox
                 ItemsSource="{Binding PossibleCourseTypes}"
                 SelectedValuePath="Value"
-                SelectedValue="{Binding Course.Type, Mode=TwoWay}" />
+                SelectedValue="{Binding NewType, Mode=TwoWay}" />
 
-            <!--<Button Content="{x:Static res:Strings.Button_CreateCourse}" Command="{Binding AddCourseCommand}" />-->
+            <Button Content="{x:Static res:Strings.Button_SaveChanges}" Command="{Binding EditCourseCommand}" />
         </StackPanel>
     </Grid>
 </ContentControl>

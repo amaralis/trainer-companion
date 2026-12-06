@@ -7,7 +7,10 @@ namespace trainer_companion.ViewModels.Courses
 {
     internal class CourseCardViewModel : ObservableObjectBase
     {
-        public Course Course { get; }
+        public Course Course { get; private set; }
+        public CourseDetailsViewModel CourseDetailsViewModel { get; }
+        public EditCourseViewModel EditCourseViewModel { get; private set; }
+        public event EventHandler<Course>? CourseUpdated;
         private ObservableObjectBase? _currentPane;
 
         public ObservableObjectBase CurrentPane
@@ -29,11 +32,24 @@ namespace trainer_companion.ViewModels.Courses
             
             EditCourseCommand = new BtnClickRelayCommand<Course>(EditCourse);
             DeleteCourseCommand = new BtnClickRelayCommand<Course>(DeleteCourse);
-            CurrentPane = new CourseDetailsViewModel(Course);
+
+            CourseDetailsViewModel = new CourseDetailsViewModel(course);
+            EditCourseViewModel = new EditCourseViewModel(course);
+
+            CurrentPane = CourseDetailsViewModel;
+        }
+
+        public void OnCourseUpdated(object? sender, Course updatedCourse)
+        {
+            Course = updatedCourse;
+            CurrentPane = new CourseDetailsViewModel(updatedCourse);
         }
 
         private void EditCourse(Course course)
         {
+            EditCourseViewModel = new EditCourseViewModel(course);
+            EditCourseViewModel.CourseUpdated += OnCourseUpdated;
+            CurrentPane = EditCourseViewModel;
         }
 
         private void DeleteCourse(Course course)

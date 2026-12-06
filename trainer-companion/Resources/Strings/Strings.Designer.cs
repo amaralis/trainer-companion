@@ -124,6 +124,15 @@ namespace trainer_companion.Resources.Strings {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Save Changes.
+        /// </summary>
+        public static string Button_SaveChanges {
+            get {
+                return ResourceManager.GetString("Button_SaveChanges", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Hybrid.
         /// </summary>
         public static string CourseType_Hybrid {

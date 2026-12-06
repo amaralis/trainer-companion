@@ -8,9 +8,15 @@ namespace trainer_companion.Repositories.Courses
     {
         public async Task<List<Course>> GetAllCoursesAsync()
         {
-            using var ctx = new AppDbContext(); // Dispose of the context is handled by the 'using' statement, which ensures that resources are released when the block is exited.
+            using var context = new AppDbContext(); // Dispose of the context is handled by the 'using' statement, which ensures that resources are released when the block is exited.
 
-            return await ctx.Courses.ToListAsync();
+            return await context.Courses.ToListAsync();
+        }
+
+        public async Task<Course?> GetCourseByIdAsync(int id)
+        {
+            using var context = new AppDbContext(); // Dispose of the context is handled by the 'using' statement, which ensures that resources are released when the block is exited.
+            return await context.Courses.FindAsync(id);
         }
 
         public async Task SaveCourseAsync(Course Course)
@@ -18,6 +24,17 @@ namespace trainer_companion.Repositories.Courses
             using var context = new AppDbContext(); // Dispose of the context is handled by the 'using' statement, which ensures that resources are released when the block is exited.
             context.Courses.Add(Course);
             await context.SaveChangesAsync();
+        }
+
+        public async Task<Course> UpdateCourseAsync(int id, string newName, Course.Types newType)
+        {
+            using var context = new AppDbContext(); // Dispose of the context is handled by the 'using' statement, which ensures that resources are released when the block is exited.
+            Course course = await context.Courses.SingleAsync(c => c.Id == id);
+            course.Name = newName;
+            course.Type = newType;
+
+            await context.SaveChangesAsync();
+            return course;
         }
     }
 }

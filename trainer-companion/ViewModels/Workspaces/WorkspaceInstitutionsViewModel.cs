@@ -25,7 +25,6 @@ namespace trainer_companion.ViewModels.Workspaces
         /// <summary>
         /// Institution IDs whose courses have already been loaded.
         /// </summary>
-        private HashSet<int> _coursesLoadedForInstitutionIds = new HashSet<int>();
 
         public ObservableObjectBase? CurrentPane
         {
@@ -75,16 +74,15 @@ namespace trainer_companion.ViewModels.Workspaces
         {
             if (AllInstitutionsViewModel.SelectedInstitution != null)
             {
-                if(!_coursesLoadedForInstitutionIds.Contains(i.Id))
+                InstitutionRepository ir = new InstitutionRepository();
+                List<Course> courses = (await ir.GetCoursesByInstitutionIdAsync(i.Id)).ToList();
+                i.Courses.Clear();
+                
+                foreach (Course c in courses)
                 {
-                    InstitutionRepository ir = new InstitutionRepository();
-                    List<Course> courses = (await ir.GetCoursesByInstitutionIdAsync(i.Id)).ToList();
-                    foreach (Course c in courses)
-                    {
-                        i.Courses.Add(c);
-                    }
+                    i.Courses.Add(c);
                 }
-                _coursesLoadedForInstitutionIds.Add(i.Id);
+
                 InstitutionDetailsViewModel = new InstitutionDetailsViewModel(i);
                 CurrentPane = InstitutionDetailsViewModel;
             }
