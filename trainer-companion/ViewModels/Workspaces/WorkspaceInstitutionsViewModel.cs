@@ -66,7 +66,7 @@ namespace trainer_companion.ViewModels.Workspaces
         }
 
         /// <summary>
-        /// The instutions list is not populate with courses when the institution is first fetched from the database. This method fetches the courses for the selected institution and updates the InstitutionDetailsViewModel.
+        /// The instutions list is not populated with courses when the institution is first fetched from the database. This method fetches the courses for the selected institution and updates the InstitutionDetailsViewModel.
         /// </summary>
         /// <param name="sender"></param>
         /// <param name="i"></param>

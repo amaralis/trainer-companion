@@ -1,8 +1,9 @@
 ﻿using trainer_companion.Models;
+using trainer_companion.MVVM;
 
 namespace trainer_companion.ViewModels.Courses
 {
-    internal class CourseDetailsViewModel
+    internal class CourseDetailsViewModel : ObservableObjectBase
     {
         public Course Course { get; }
 

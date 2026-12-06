@@ -8,17 +8,17 @@ namespace trainer_companion.ViewModels.Courses
     internal class CourseCardViewModel : ObservableObjectBase
     {
         public Course Course { get; }
-        //private ObservableObjectBase _currentPane;
+        private ObservableObjectBase? _currentPane;
 
-        //public ObservableObjectBase CurrentPane
-        //{
-        //    get { return _currentPane; }
-        //    set
-        //    {
-        //        _currentPane = value;
-        //        OnPropertyChanged();
-        //    }
-        //}
+        public ObservableObjectBase CurrentPane
+        {
+            get { return _currentPane!; }
+            set
+            {
+                _currentPane = value;
+                OnPropertyChanged();
+            }
+        }
 
         public ICommand EditCourseCommand { get; }
         public ICommand DeleteCourseCommand { get; }
@@ -29,7 +29,7 @@ namespace trainer_companion.ViewModels.Courses
             
             EditCourseCommand = new BtnClickRelayCommand<Course>(EditCourse);
             DeleteCourseCommand = new BtnClickRelayCommand<Course>(DeleteCourse);
-            //CurrentPane = null; // This will be set to the appropriate pane when the user clicks edit or delete.
+            CurrentPane = new CourseDetailsViewModel(Course);
         }
 
         private void EditCourse(Course course)
