@@ -10,6 +10,9 @@
     d:DataContext="{d:DesignInstance Type=vm:CourseCardViewModel}"
     d:DesignHeight="450" d:DesignWidth="800">
     <Grid>
-            
+        <StackPanel>
+            <TextBlock Text="{Binding Path=Course.Name}"/>
+            <TextBlock Text="{Binding Path=Course.TypeDisplayName, Mode=OneWay}"/>
+        </StackPanel>
     </Grid>
 </ContentControl>

@@ -4,26 +4,16 @@
              xmlns:local="clr-namespace:trainer_companion"
              xmlns:vdashboard="clr-namespace:trainer_companion.Views"
              xmlns:vmdashboard="clr-namespace:trainer_companion.ViewModels"
-             xmlns:valltrainees="clr-namespace:trainer_companion.Views.Trainees"
-             xmlns:vmalltrainees="clr-namespace:trainer_companion.ViewModels.Trainees"
+             xmlns:vtrainees="clr-namespace:trainer_companion.Views.Trainees"
+             xmlns:vmtrainees="clr-namespace:trainer_companion.ViewModels.Trainees"
              xmlns:vinstitutions="clr-namespace:trainer_companion.Views.Institutions"
              xmlns:vminstitutions="clr-namespace:trainer_companion.ViewModels.Institutions"
-             xmlns:vallcourses="clr-namespace:trainer_companion.Views.Courses"
-             xmlns:vmallcourses="clr-namespace:trainer_companion.ViewModels.Courses"
-             xmlns:vcreateinstitution="clr-namespace:trainer_companion.Views.Institutions"
-             xmlns:vmcreateinstitution="clr-namespace:trainer_companion.ViewModels.Institutions"
-             xmlns:venrollnewtrainee="clr-namespace:trainer_companion.Views.Trainees"
-             xmlns:vmenrollnewtrainee="clr-namespace:trainer_companion.ViewModels.Trainees"
-             xmlns:vcreatenote="clr-namespace:trainer_companion.Views.Notes"
-             xmlns:vmcreatenote="clr-namespace:trainer_companion.ViewModels.Notes"
-             xmlns:vcreatecourse="clr-namespace:trainer_companion.Views.Courses"
-             xmlns:vmcreatecourse="clr-namespace:trainer_companion.ViewModels.Courses"
-             xmlns:vworkspaceallinstitutions="clr-namespace:trainer_companion.Views.Workspaces"
-             xmlns:vmworkspaceallinstitutions="clr-namespace:trainer_companion.ViewModels.Workspaces"
-             xmlns:vinstitutiondetails="clr-namespace:trainer_companion.Views.Institutions"
-             xmlns:vminstitutiondetails="clr-namespace:trainer_companion.ViewModels.Institutions"
-             xmlns:veditcourse="clr-namespace:trainer_companion.Views.Courses"
-             xmlns:vmeditcourse="clr-namespace:trainer_companion.ViewModels.Courses"
+             xmlns:vcourses="clr-namespace:trainer_companion.Views.Courses"
+             xmlns:vmcourses="clr-namespace:trainer_companion.ViewModels.Courses"
+             xmlns:vnotes="clr-namespace:trainer_companion.Views.Notes"
+             xmlns:vmnotes="clr-namespace:trainer_companion.ViewModels.Notes"
+             xmlns:vworkspaces="clr-namespace:trainer_companion.Views.Workspaces"
+             xmlns:vmworkspaces="clr-namespace:trainer_companion.ViewModels.Workspaces"
              >
     <Application.Resources>
         <ResourceDictionary>
@@ -36,38 +26,41 @@
             <DataTemplate DataType="{x:Type vmdashboard:DashboardViewModel}">
                 <vdashboard:DashboardView />
             </DataTemplate>
-            <DataTemplate DataType="{x:Type vmalltrainees:AllTraineesViewModel}">
-                <valltrainees:AllTraineesView />
+            <DataTemplate DataType="{x:Type vmtrainees:AllTraineesViewModel}">
+                <vtrainees:AllTraineesView />
             </DataTemplate>
             <DataTemplate DataType="{x:Type vminstitutions:AllInstitutionsViewModel}">
                 <vinstitutions:AllInstitutionsView />
             </DataTemplate>
-            <DataTemplate DataType="{x:Type vmallcourses:AllCoursesViewModel}">
-                <vallcourses:AllCoursesView />
+            <DataTemplate DataType="{x:Type vmcourses:AllCoursesViewModel}">
+                <vcourses:AllCoursesView />
             </DataTemplate>
-            <DataTemplate DataType="{x:Type vmcreateinstitution:CreateInstitutionViewModel}">
-                <vcreateinstitution:CreateInstitutionView />
+            <DataTemplate DataType="{x:Type vminstitutions:CreateInstitutionViewModel}">
+                <vinstitutions:CreateInstitutionView />
             </DataTemplate>
-            <DataTemplate DataType="{x:Type vmcreatecourse:CreateCourseViewModel}">
-                <vcreatecourse:CreateCourseView />
+            <DataTemplate DataType="{x:Type vmcourses:CreateCourseViewModel}">
+                <vcourses:CreateCourseView />
             </DataTemplate>
-            <DataTemplate DataType="{x:Type vmenrollnewtrainee:EnrollNewTraineeViewModel}">
-                <venrollnewtrainee:EnrollNewTraineeView />
+            <DataTemplate DataType="{x:Type vmtrainees:EnrollNewTraineeViewModel}">
+                <vtrainees:EnrollNewTraineeView />
             </DataTemplate>
-            <DataTemplate DataType="{x:Type vmcreatenote:CreateNoteViewModel}">
-                <vcreatenote:CreateNoteView />
+            <DataTemplate DataType="{x:Type vmnotes:CreateNoteViewModel}">
+                <vnotes:CreateNoteView />
             </DataTemplate>
-            
+            <DataTemplate DataType="{x:Type vmcourses:CourseCardViewModel}">
+                <vcourses:CourseCardView />
+            </DataTemplate>
+
             <!-- Workspace Templates -->
             
-            <DataTemplate DataType="{x:Type vmworkspaceallinstitutions:WorkspaceInstitutionsViewModel}">
-                <vworkspaceallinstitutions:WorkspaceInstitutionsView />
+            <DataTemplate DataType="{x:Type vmworkspaces:WorkspaceInstitutionsViewModel}">
+                <vworkspaces:WorkspaceInstitutionsView />
             </DataTemplate>
-            <DataTemplate DataType="{x:Type vminstitutiondetails:InstitutionDetailsViewModel}">
-                <vinstitutiondetails:InstitutionDetailsView />
+            <DataTemplate DataType="{x:Type vminstitutions:InstitutionDetailsViewModel}">
+                <vinstitutions:InstitutionDetailsView />
             </DataTemplate>
-            <DataTemplate DataType="{x:Type vmeditcourse:EditCourseViewModel}">
-                <veditcourse:EditCourseView />
+            <DataTemplate DataType="{x:Type vmcourses:EditCourseViewModel}">
+                <vcourses:EditCourseView />
             </DataTemplate>
 
         </ResourceDictionary>

@@ -6,48 +6,19 @@
     xmlns:local="clr-namespace:trainer_companion.Views.Institutions"
     xmlns:res="clr-namespace:trainer_companion.Resources.Strings"
     xmlns:vm="clr-namespace:trainer_companion.ViewModels.Institutions"
+    xmlns:vcourses="clr-namespace:trainer_companion.Views.Courses"
+    xmlns:vmcourses="clr-namespace:trainer_companion.ViewModels.Courses"
     mc:Ignorable="d" 
     d:DataContext="{d:DesignInstance Type=vm:InstitutionDetailsViewModel}"
     d:DesignHeight="450" d:DesignWidth="800">
     <Grid>
         <StackPanel>
-            <TextBlock Text="{Binding Path=Name, Mode=OneWay}"/>
-            <TextBlock Text="{Binding Path=Email, Mode=OneWay}"/>
-            <TextBlock Text="{Binding Path=Address, Mode=OneWay}"/>
+            <TextBlock Text="{Binding Path=Institution.Name, Mode=OneWay}"/>
+            <TextBlock Text="{Binding Path=Institution.Email, Mode=OneWay}"/>
+            <TextBlock Text="{Binding Path=Institution.Address, Mode=OneWay}"/>
             <ListBox
                 HorizontalContentAlignment="Stretch"
-                ItemsSource="{Binding Path=Courses, Mode=OneWay}">
-                <ListBox.ItemTemplate>
-                    <DataTemplate>
-                        <Grid>
-                            <Grid.RowDefinitions>
-                                <RowDefinition Height="Auto" />
-                                <RowDefinition Height="Auto" />
-                                <RowDefinition Height="Auto" />
-                            </Grid.RowDefinitions>
-                            <TextBlock
-                                Grid.Row="0"
-                                Text="{Binding Path=Name, Mode=OneWay}"/>
-                            <TextBlock
-                                Grid.Row="1"
-                                Text="{Binding Path=TypeDisplayName, Mode=OneWay}"/>
-                            <StackPanel
-                                Orientation="Horizontal"
-                                HorizontalAlignment="Right"
-                                Grid.Row="2">
-                                <Button
-                                    Grid.Row="2"
-                                    Content="{x:Static res:Strings.Button_Edit}"
-                                    Command="{Binding DataContext.EditCourseCommand, RelativeSource={RelativeSource AncestorType={x:Type local:InstitutionDetailsView}}}"
-                                    CommandParameter="{Binding}"/>
-                                <Button
-                                    Grid.Row="2"
-                                    Content="{x:Static res:Strings.Button_Delete}"
-                                    Command="{Binding DataContext.DeleteCourseCommand, RelativeSource={RelativeSource AncestorType={x:Type local:InstitutionDetailsView}}}"/>
-                            </StackPanel>
-                        </Grid>
-                    </DataTemplate>
-                </ListBox.ItemTemplate>
+                ItemsSource="{Binding CourseCards, Mode=OneWay}">
             </ListBox>
         </StackPanel>
     </Grid>
