@@ -21,7 +21,13 @@
                 SelectedValuePath="Value"
                 SelectedValue="{Binding Type, Mode=TwoWay}" />
 
-            <Button Content="{x:Static res:Strings.Button_CreateCourse}" Command="{Binding AddCourseCommand}" />
+            <StackPanel
+                Orientation="Horizontal"
+                HorizontalAlignment="Right">
+                <Button Content="{x:Static res:Strings.Button_CreateCourse}" Command="{Binding AddCourseCommand}" />
+                <Button Content="{x:Static res:Strings.Button_Cancel}" Command="{Binding CancelAddCourseCommand}" />
+                
+            </StackPanel>
         </StackPanel>
     </Grid>
 </ContentControl>

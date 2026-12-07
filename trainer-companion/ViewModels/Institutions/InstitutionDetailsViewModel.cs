@@ -13,7 +13,19 @@ namespace trainer_companion.ViewModels.Institutions
         public required Institution Institution { get; set; }
         public ICommand AddCourseCommand { get; private set; }
         public required ObservableCollection<CourseCardViewModel> CourseCards { get; set; }
-        public CreateCourseViewModel CreateCourseViewModel { get; private set; }
+        private CreateCourseViewModel _createCourseViewModel;
+        public CreateCourseViewModel CreateCourseViewModel
+        {
+            get
+            {
+                return _createCourseViewModel;
+            }
+            private set
+            {
+                _createCourseViewModel = value;
+                OnPropertyChanged();
+            }
+        }
         private bool isAddingCourse = false;
         public bool IsAddingCourse
         {
@@ -31,8 +43,9 @@ namespace trainer_companion.ViewModels.Institutions
         {
             Institution = i;
             CourseCards = new ObservableCollection<CourseCardViewModel>(i.Courses.Select(c => new CourseCardViewModel(c)));
-            CreateCourseViewModel = new CreateCourseViewModel(i);
-            
+            CreateCourseViewModel = GetNewCreateCourseViewModel();
+
+
             foreach (CourseCardViewModel cc in CourseCards)
             {
                 cc.CourseDeleted += OnCourseDeleted;
@@ -46,9 +59,36 @@ namespace trainer_companion.ViewModels.Institutions
             CourseCards.Remove(ccvm);
         }
 
+        private void OnCourseAdded(Course c)
+        {
+            CourseCards.Add(new CourseCardViewModel(c));
+            CreateCourseViewModel = GetNewCreateCourseViewModel();
+            IsAddingCourse = false;
+        }
+
+        private void OnCourseAddCancelled()
+        {
+            CreateCourseViewModel = GetNewCreateCourseViewModel();
+            IsAddingCourse = false;
+        }
+
         private async void AddCourse()
         {
             IsAddingCourse = true;
+        }
+
+        /// <summary>
+        /// Instantiates a new view model and subscribes to its events.
+        /// </summary>
+        /// <returns>
+        /// <see cref="CreateCourseViewModel"/>
+        /// </returns>
+        private CreateCourseViewModel GetNewCreateCourseViewModel()
+        {
+            CreateCourseViewModel ccvm = new CreateCourseViewModel(Institution);
+            ccvm.CourseAdded += OnCourseAdded;
+            ccvm.CourseAddCancelled += OnCourseAddCancelled;
+            return ccvm;
         }
     }
 }

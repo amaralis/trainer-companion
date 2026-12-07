@@ -19,11 +19,14 @@ namespace trainer_companion.Repositories.Courses
             return await context.Courses.FindAsync(id);
         }
 
-        public async Task SaveCourseAsync(Course Course)
+        public async Task<Course> SaveCourseAsync(Course course)
         {
             using var context = new AppDbContext(); // Dispose of the context is handled by the 'using' statement, which ensures that resources are released when the block is exited.
-            context.Courses.Add(Course);
+            context.Courses.Add(course);
             await context.SaveChangesAsync();
+            Course newCourse = await context.Courses.SingleAsync(c => c.Id == course.Id);
+
+            return newCourse;
         }
 
         public async Task<Course> UpdateCourseAsync(int id, string newName, Course.Types newType)

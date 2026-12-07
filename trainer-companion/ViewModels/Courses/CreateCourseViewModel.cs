@@ -16,6 +16,7 @@ namespace trainer_companion.ViewModels.Courses
         public string Name { get; set; } = String.Empty; // The name of the course to be created.
         public required Institution Institution { get; set; }
         public ICommand AddCourseCommand { get; } // Command to add a new course.
+        public ICommand CancelAddCourseCommand { get; }
         public Course.Types Type { get; set; } = Course.Types.Online; // The type of the course to be created (e.g., online, in-person, mixed).
         public IEnumerable<ComboboxItem<Course.Types>> PossibleCourseTypes { get; } = new List<ComboboxItem<Course.Types>>
         {
@@ -23,6 +24,8 @@ namespace trainer_companion.ViewModels.Courses
             new(Course.Types.InPerson, Strings.CourseType_InPerson),
             new(Course.Types.Hybrid, Strings.CourseType_Hybrid)
         };
+        public event Action<Course>? CourseAdded;
+        public event Action? CourseAddCancelled;
 
         /// <summary>
         /// Courses can only be created within an <see cref="Institution"/>
@@ -33,6 +36,12 @@ namespace trainer_companion.ViewModels.Courses
         {
             Institution = institution;
             AddCourseCommand = new BtnClickAsyncRelayCommand(AddCourseAsync);
+            CancelAddCourseCommand = new BtnClickNoArgsRelayCommand(CancelAddCourse);
+        }
+
+        public void OnCourseAdded(Course c)
+        {
+            CourseAdded?.Invoke(c);
         }
         
         private async Task AddCourseAsync()
@@ -41,12 +50,18 @@ namespace trainer_companion.ViewModels.Courses
 
             try
             {
-                await _courseRepository.SaveCourseAsync(c);
+                Course newCourse = await _courseRepository.SaveCourseAsync(c);
+                OnCourseAdded(newCourse);
             }
             catch (Exception ex)
             {
                 Trace.WriteLine($"Error saving course: {ex}");
             }
+        }
+
+        private void CancelAddCourse()
+        {
+            CourseAddCancelled?.Invoke();
         }
     }
 }
