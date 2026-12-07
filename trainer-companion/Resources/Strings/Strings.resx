@@ -183,4 +183,7 @@
   <data name="Button_SaveChanges" xml:space="preserve">
     <value>Save Changes</value>
   </data>
+  <data name="Button_AddCourse" xml:space="preserve">
+    <value>Add Course</value>
+  </data>
 </root>

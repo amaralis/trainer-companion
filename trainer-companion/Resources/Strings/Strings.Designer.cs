@@ -61,6 +61,15 @@ namespace trainer_companion.Resources.Strings {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Add Course.
+        /// </summary>
+        public static string Button_AddCourse {
+            get {
+                return ResourceManager.GetString("Button_AddCourse", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Cancel.
         /// </summary>
         public static string Button_Cancel {
