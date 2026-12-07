@@ -21,13 +21,13 @@ namespace trainer_companion.ViewModels.Courses
                 OnPropertyChanged();
             }
         }
-        private bool isNotEditing;
+        private bool isNotEditing = true;
 
         public bool IsNotEditing
         {
             get { return isNotEditing; }
             private set {
-                isNotEditing = value;
+                isNotEditing = CurrentPane is CourseDetailsViewModel;
                 OnPropertyChanged();
             }
         }

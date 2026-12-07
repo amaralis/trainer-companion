@@ -16,10 +16,10 @@
             <TextBlock Text="{Binding Path=Institution.Name, Mode=OneWay}"/>
             <TextBlock Text="{Binding Path=Institution.Email, Mode=OneWay}"/>
             <TextBlock Text="{Binding Path=Institution.Address, Mode=OneWay}"/>
-            <ListBox
+            <ItemsControl
                 HorizontalContentAlignment="Stretch"
                 ItemsSource="{Binding Path=CourseCards, Mode=OneWay}">
-            </ListBox>
+            </ItemsControl>
         </StackPanel>
     </Grid>
 </ContentControl>
