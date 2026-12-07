@@ -9,6 +9,7 @@ namespace trainer_companion.ViewModels.Courses
 {
     internal class CourseCardViewModel : ObservableObjectBase
     {
+        private CourseRepository _courseRepository = new CourseRepository();
         public Course Course { get; private set; }
         public CourseDetailsViewModel CourseDetailsViewModel { get; }
         public EditCourseViewModel EditCourseViewModel { get; private set; }
@@ -80,11 +81,9 @@ namespace trainer_companion.ViewModels.Courses
 
         private async void DeleteCourse(Course course)
         {
-            CourseRepository cr = new CourseRepository();
-            
             try
             {
-                await cr.DeleteCourseAsync(course);
+                await _courseRepository.DeleteCourseAsync(course);
                 OnCourseDeleted();
             }
             catch(Exception ex)
