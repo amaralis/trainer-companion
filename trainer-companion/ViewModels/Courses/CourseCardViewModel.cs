@@ -12,7 +12,6 @@ namespace trainer_companion.ViewModels.Courses
         public EditCourseViewModel EditCourseViewModel { get; private set; }
         public event EventHandler<Course>? CourseUpdated;
         private ObservableObjectBase? _currentPane;
-
         public ObservableObjectBase CurrentPane
         {
             get { return _currentPane!; }
@@ -22,6 +21,17 @@ namespace trainer_companion.ViewModels.Courses
                 OnPropertyChanged();
             }
         }
+        private bool isNotEditing;
+
+        public bool IsNotEditing
+        {
+            get { return isNotEditing; }
+            private set {
+                isNotEditing = value;
+                OnPropertyChanged();
+            }
+        }
+
 
         public ICommand EditCourseCommand { get; }
         public ICommand DeleteCourseCommand { get; }
@@ -43,12 +53,14 @@ namespace trainer_companion.ViewModels.Courses
         {
             Course = updatedCourse;
             CurrentPane = new CourseDetailsViewModel(updatedCourse);
+            IsNotEditing = true;
         }
 
         private void EditCourse(Course course)
         {
             EditCourseViewModel = new EditCourseViewModel(course);
             EditCourseViewModel.CourseUpdated += OnCourseUpdated;
+            IsNotEditing = false;
             CurrentPane = EditCourseViewModel;
         }
 

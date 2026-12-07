@@ -15,7 +15,8 @@
             <ContentControl Content="{Binding CurrentPane}" />
             <StackPanel
                 Orientation="Horizontal"
-                HorizontalAlignment="Right">
+                HorizontalAlignment="Right"
+                Visibility="{Binding IsNotEditing, Converter={StaticResource BooleanToVisibilityConverter}}">
                 <Button Content="{x:Static res:Strings.Button_Edit}"
                         Command="{
                             Binding DataContext.EditCourseCommand,
