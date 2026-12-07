@@ -22,7 +22,9 @@ namespace trainer_companion.ViewModels.Courses
         public string NewName { get; set; }
         public Course.Types NewType { get; set; }
         public EventHandler<Course>? CourseUpdated;
+        public EventHandler? EditCancelled;
         public ICommand EditCourseCommand { get; set; }
+        public ICommand CancelEditCommand { get; set; }
         public IEnumerable<ComboboxItem<Course.Types>> PossibleCourseTypes { get; } = new List<ComboboxItem<Course.Types>>
         {
             new(Course.Types.Online, Strings.CourseType_Online),
@@ -42,11 +44,22 @@ namespace trainer_companion.ViewModels.Courses
             NewName = course.Name;
             NewType = course.Type;
             EditCourseCommand = new BtnClickAsyncRelayCommand(UpdateCourseAsync);
+            CancelEditCommand = new BtnClickNoArgsRelayCommand(CancelEdit);
         }
 
         public void OnCourseUpdated(object? sender, Course updatedCourse)
         {
             CourseUpdated?.Invoke(this, updatedCourse);
+        }
+
+        public void OnEditCancelled(object? sender, EventArgs e)
+        {
+            EditCancelled?.Invoke(this, EventArgs.Empty);
+        }
+
+        private void CancelEdit()
+        {
+            OnCourseUpdated(this, Course);
         }
 
         private async Task UpdateCourseAsync()

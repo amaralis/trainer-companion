@@ -12,14 +12,21 @@
     <Grid>
         <StackPanel>
             <TextBlock Text="{Binding Title}"/>
+            
             <TextBox Text="{Binding NewName, Mode=TwoWay}" />
             <TextBlock Text="{x:Static res:Strings.InputPrompt_Type}"/>
+            
             <ComboBox
                 ItemsSource="{Binding PossibleCourseTypes}"
                 SelectedValuePath="Value"
                 SelectedValue="{Binding NewType, Mode=TwoWay}" />
 
-            <Button Content="{x:Static res:Strings.Button_SaveChanges}" Command="{Binding EditCourseCommand}" />
+            <StackPanel
+                Orientation="Horizontal"
+                HorizontalAlignment="Right">
+                <Button Content="{x:Static res:Strings.Button_SaveChanges}" Command="{Binding EditCourseCommand}" />
+                <Button Content="{x:Static res:Strings.Button_Cancel}" Command="{Binding CancelEditCommand}" />                
+            </StackPanel>
         </StackPanel>
     </Grid>
 </ContentControl>

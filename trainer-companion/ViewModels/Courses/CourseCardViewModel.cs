@@ -27,11 +27,10 @@ namespace trainer_companion.ViewModels.Courses
         {
             get { return isNotEditing; }
             private set {
-                isNotEditing = CurrentPane is CourseDetailsViewModel;
+                isNotEditing = value;
                 OnPropertyChanged();
             }
         }
-
 
         public ICommand EditCourseCommand { get; }
         public ICommand DeleteCourseCommand { get; }
@@ -56,10 +55,17 @@ namespace trainer_companion.ViewModels.Courses
             IsNotEditing = true;
         }
 
+        public void OnEditCancelled(object? sender, EventArgs e)
+        {
+            CurrentPane = CourseDetailsViewModel;
+            IsNotEditing = true;
+        }
+
         private void EditCourse(Course course)
         {
             EditCourseViewModel = new EditCourseViewModel(course);
             EditCourseViewModel.CourseUpdated += OnCourseUpdated;
+            EditCourseViewModel.EditCancelled += OnEditCancelled;
             IsNotEditing = false;
             CurrentPane = EditCourseViewModel;
         }
