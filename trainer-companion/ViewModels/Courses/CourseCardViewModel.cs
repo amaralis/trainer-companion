@@ -1,7 +1,9 @@
-﻿using System.Windows.Input;
+﻿using System.Diagnostics;
+using System.Windows.Input;
 using trainer_companion.Commands;
 using trainer_companion.Models;
 using trainer_companion.MVVM;
+using trainer_companion.Repositories.Courses;
 
 namespace trainer_companion.ViewModels.Courses
 {
@@ -11,6 +13,7 @@ namespace trainer_companion.ViewModels.Courses
         public CourseDetailsViewModel CourseDetailsViewModel { get; }
         public EditCourseViewModel EditCourseViewModel { get; private set; }
         public event EventHandler<Course>? CourseUpdated;
+        public event Action<CourseCardViewModel>? CourseDeleted;
         private ObservableObjectBase? _currentPane;
         public ObservableObjectBase CurrentPane
         {
@@ -55,6 +58,11 @@ namespace trainer_companion.ViewModels.Courses
             IsNotEditing = true;
         }
 
+        public void OnCourseDeleted()
+        {
+            CourseDeleted?.Invoke(this);
+        }
+
         public void OnEditCancelled(object? sender, EventArgs e)
         {
             CurrentPane = CourseDetailsViewModel;
@@ -70,8 +78,19 @@ namespace trainer_companion.ViewModels.Courses
             CurrentPane = EditCourseViewModel;
         }
 
-        private void DeleteCourse(Course course)
+        private async void DeleteCourse(Course course)
         {
+            CourseRepository cr = new CourseRepository();
+            
+            try
+            {
+                await cr.DeleteCourseAsync(course);
+                OnCourseDeleted();
+            }
+            catch(Exception ex)
+            {
+                Trace.WriteLine($"Error deleting course: {ex}");
+            }
         }
     }
 }

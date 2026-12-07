@@ -73,7 +73,7 @@ namespace trainer_companion.ViewModels.Courses
             }
             catch(Exception ex)
             {
-                Trace.WriteLine("Error updating course: " + ex);
+                Trace.WriteLine($"Error updating course: {ex}");
             }
         }
     }

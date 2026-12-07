@@ -16,6 +16,15 @@ namespace trainer_companion.ViewModels.Institutions
         {
             Institution = i;
             CourseCards = new ObservableCollection<CourseCardViewModel>(i.Courses.Select(c => new CourseCardViewModel(c)));
+            foreach (CourseCardViewModel cc in CourseCards)
+            {
+                cc.CourseDeleted += OnCourseDeleted;
+            }
+        }
+
+        private void OnCourseDeleted(CourseCardViewModel ccvm)
+        {
+            CourseCards.Remove(ccvm);
         }
     }
 }

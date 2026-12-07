@@ -36,5 +36,12 @@ namespace trainer_companion.Repositories.Courses
             await context.SaveChangesAsync();
             return course;
         }
+
+        public async Task DeleteCourseAsync(Course course)
+        {
+            using var context = new AppDbContext();
+            context.Remove(await context.Courses.SingleAsync(c => course.Id == c.Id));
+            await context.SaveChangesAsync();
+        }
     }
 }
