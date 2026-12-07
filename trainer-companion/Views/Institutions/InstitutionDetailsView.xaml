@@ -12,14 +12,24 @@
     d:DataContext="{d:DesignInstance Type=vm:InstitutionDetailsViewModel}"
     d:DesignHeight="450" d:DesignWidth="800">
     <Grid>
-        <StackPanel>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+        <StackPanel
+            Grid.Row="0">
             <TextBlock Text="{Binding Path=Institution.Name, Mode=OneWay}"/>
             <TextBlock Text="{Binding Path=Institution.Email, Mode=OneWay}"/>
             <TextBlock Text="{Binding Path=Institution.Address, Mode=OneWay}"/>
+        </StackPanel>
+        
+        <ScrollViewer
+            Grid.Row="1">            
             <ItemsControl
                 HorizontalContentAlignment="Stretch"
+                ScrollViewer.CanContentScroll="True"
                 ItemsSource="{Binding Path=CourseCards, Mode=OneWay}">
-            </ItemsControl>
-        </StackPanel>
+            </ItemsControl>                    
+        </ScrollViewer>
     </Grid>
 </ContentControl>
