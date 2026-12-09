@@ -13,7 +13,7 @@ namespace trainer_companion.ViewModels.Trainees
         private readonly TraineeRepository _traineeRepository = new(); // Repository for managing trainee data.
         public string Name { get; set; } = String.Empty; // The name of the trainee to be created.
         public string Email { get; set; } = String.Empty; // The email address of the trainee to be created.
-        public required Course Course { get; set; } // The course associated with the trainee to be created.
+        public required Course Course { get; set; } // The _course associated with the trainee to be created.
         public ICommand AddTraineeCommand { get; } // Command to trigger the addition of a new trainee.
 
         [SetsRequiredMembers]

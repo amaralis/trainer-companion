@@ -5,7 +5,7 @@ using trainer_companion.Resources.Strings;
 namespace trainer_companion.Models
 {
     /// <summary>
-    /// Represents a course offered by an institution.
+    /// Represents a _course offered by an institution.
     /// </summary>
     /// <remarks>Courses are associated with institutions and contain collections of enrolled
     /// trainees.
@@ -24,8 +24,8 @@ namespace trainer_companion.Models
 
         public int Id { get; set; } // Primary key for the Course entity
         public required int InstitutionId { get; set; } // Foreign key for the associated institution
-        public required string Name { get; set; } // Name of the course
-        public required Types Type { get; set; } // The type of the course
+        public required string Name { get; set; } // Name of the _course
+        public required Types Type { get; set; } // The type of the _course
         public string TypeDisplayName => Type switch
         {
             Types.Online => Strings.CourseType_Online,
@@ -34,12 +34,12 @@ namespace trainer_companion.Models
             _ => Type.ToString()
         };
         /// <summary>
-        /// The institution associated with the course
+        /// The institution associated with the _course
         /// <remarks>
-        /// Do not populate this property when creating a new course, only set the InstitutionId. The Institution property will be automatically populated when retrieving the course from the database.
+        /// Do not populate this property when creating a new _course, only set the InstitutionId. The Institution property will be automatically populated when retrieving the _course from the database.
         /// </remarks>
         /// </summary>
         public Institution? Institution { get; set; } = null;
-        public ObservableCollection<Trainee> Trainees { get; private set; } = new(); // Collection of trainees enrolled in the course
+        public ObservableCollection<Trainee> Trainees { get; private set; } = new(); // Collection of trainees enrolled in the _course
     }
 }

@@ -56,10 +56,10 @@ namespace trainer_companion
                 //Trace.WriteLine($"Navigating to CreateCourseViewModel with Institution: {institution.Name}");
                 //await navigator.GoToAsync(new CreateCourseViewModel(institution));
 
-                //var course = await context.Courses
+                //var _course = await context.Courses
                 //    .SingleAsync(c => c.Id == 2);
-                //Trace.WriteLine($"Navigating to EnrollNewTraineeViewModel with Course: {course.Name}");
-                //await navigator.GoToAsync(new EnrollNewTraineeViewModel(course));
+                //Trace.WriteLine($"Navigating to EnrollNewTraineeViewModel with Course: {_course.Name}");
+                //await navigator.GoToAsync(new EnrollNewTraineeViewModel(_course));
 
                 //var trainee = await context.Trainees
                 //    .SingleAsync(t => t.Id == 3);

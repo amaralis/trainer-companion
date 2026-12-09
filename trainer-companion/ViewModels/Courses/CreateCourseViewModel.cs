@@ -12,12 +12,12 @@ namespace trainer_companion.ViewModels.Courses
 {
     internal class CreateCourseViewModel : ObservableObjectBase
     {
-        private readonly CourseRepository _courseRepository = new(); // Repository for managing course data.
-        public string Name { get; set; } = String.Empty; // The name of the course to be created.
+        private readonly CourseRepository _courseRepository = new(); // Repository for managing _course data.
+        public string Name { get; set; } = String.Empty; // The name of the _course to be created.
         public required Institution Institution { get; set; }
-        public ICommand AddCourseCommand { get; } // Command to add a new course.
+        public ICommand AddCourseCommand { get; } // Command to add a new _course.
         public ICommand CancelAddCourseCommand { get; }
-        public Course.Types Type { get; set; } = Course.Types.Online; // The type of the course to be created (e.g., online, in-person, mixed).
+        public Course.Types Type { get; set; } = Course.Types.Online; // The type of the _course to be created (e.g., online, in-person, mixed).
         public IEnumerable<ComboboxItem<Course.Types>> PossibleCourseTypes { get; } = new List<ComboboxItem<Course.Types>>
         {
             new(Course.Types.Online, Strings.CourseType_Online),
@@ -55,7 +55,7 @@ namespace trainer_companion.ViewModels.Courses
             }
             catch (Exception ex)
             {
-                Trace.WriteLine($"Error saving course: {ex}");
+                Trace.WriteLine($"Error saving _course: {ex}");
             }
         }
 

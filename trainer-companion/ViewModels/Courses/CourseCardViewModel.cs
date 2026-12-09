@@ -12,12 +12,22 @@ namespace trainer_companion.ViewModels.Courses
     {
         private readonly Navigator _navigator;
         private CourseRepository _courseRepository = new CourseRepository();
-        public Course Course { get; private set; }
-        public CourseSummaryViewModel CourseDetailsViewModel { get; }
+        private Course? _course;
+        private ObservableObjectBase? _currentPane;
+        private bool isNotEditing = true;
+        public CourseSummaryViewModel CourseSummaryViewModel { get; }
         public EditCourseViewModel EditCourseViewModel { get; private set; }
         public event EventHandler<Course>? CourseUpdated;
         public event Action<CourseCardViewModel>? CourseDeleted;
-        private ObservableObjectBase? _currentPane;
+        public Course Course
+        {
+            get { return _course; }
+            set
+            {
+                _course = value;
+                OnPropertyChanged();
+            }
+        }
         public ObservableObjectBase CurrentPane
         {
             get { return _currentPane!; }
@@ -27,7 +37,6 @@ namespace trainer_companion.ViewModels.Courses
                 OnPropertyChanged();
             }
         }
-        private bool isNotEditing = true;
 
         public bool IsNotEditing
         {
@@ -51,10 +60,10 @@ namespace trainer_companion.ViewModels.Courses
             DeleteCourseCommand = new BtnClickRelayCommand<Course>(DeleteCourse);
             GoToCourseCommand = new BtnClickRelayCommand<Course>(GoToCourse);
 
-            CourseDetailsViewModel = new CourseSummaryViewModel(course);
+            CourseSummaryViewModel = new CourseSummaryViewModel(course);
             EditCourseViewModel = new EditCourseViewModel(course);
 
-            CurrentPane = CourseDetailsViewModel;
+            CurrentPane = CourseSummaryViewModel;
         }
 
         public void OnCourseUpdated(object? sender, Course updatedCourse)
@@ -69,9 +78,9 @@ namespace trainer_companion.ViewModels.Courses
             CourseDeleted?.Invoke(this);
         }
 
-        public void OnEditCancelled(object? sender, EventArgs e)
+        public void OnEditCancelled(object? sender, Course c)
         {
-            CurrentPane = CourseDetailsViewModel;
+            CurrentPane = new CourseSummaryViewModel(c); // Prevents stale data from multiple edits of the same course
             IsNotEditing = true;
         }
 
@@ -93,7 +102,7 @@ namespace trainer_companion.ViewModels.Courses
             }
             catch(Exception ex)
             {
-                Trace.WriteLine($"Error deleting course: {ex}");
+                Trace.WriteLine($"Error deleting _course: {ex}");
             }
         }
 

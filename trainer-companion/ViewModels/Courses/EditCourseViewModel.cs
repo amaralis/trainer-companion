@@ -11,19 +11,19 @@ using System.Diagnostics.CodeAnalysis;
 namespace trainer_companion.ViewModels.Courses
 {
     /// <summary>
-    /// Provides properties and commands for editing a course.
+    /// Provides properties and commands for editing a _course.
     /// </summary>
     /// <remarks>
     /// Raises the CourseUpdated event when the course is successfully updated.
     /// </remarks>
     internal class EditCourseViewModel : ObservableObjectBase
     {
-		private Course? course;
+		private Course? _course;
 		public string Title => string.Format(Strings.InputPrompt_EditCourse, Course.Name);
         private string? _newName;
         private Course.Types _newType;
         public EventHandler<Course>? CourseUpdated;
-        public EventHandler? EditCancelled;
+        public EventHandler<Course>? EditCancelled;
         public ICommand EditCourseCommand { get; set; }
         public ICommand CancelEditCommand { get; set; }
         public IEnumerable<ComboboxItem<Course.Types>> PossibleCourseTypes { get; } = new List<ComboboxItem<Course.Types>>
@@ -50,8 +50,8 @@ namespace trainer_companion.ViewModels.Courses
         }
         public Course Course
 		{
-			get { return course!; }
-			set { course = value; }
+			get { return _course!; }
+			set { _course = value; }
 		}
 
 		public EditCourseViewModel(Course course)
@@ -65,20 +65,21 @@ namespace trainer_companion.ViewModels.Courses
 
         public void OnCourseUpdated(object? sender, Course updatedCourse)
         {
+            Course = updatedCourse;
             NewName = updatedCourse.Name;
             NewType = updatedCourse.Type;
             
             CourseUpdated?.Invoke(this, updatedCourse);
         }
 
-        public void OnEditCancelled(object? sender, EventArgs e)
+        public void OnEditCancelled(object? sender, Course c)
         {
-            EditCancelled?.Invoke(this, EventArgs.Empty);
+            EditCancelled?.Invoke(this, c);
         }
 
         private void CancelEdit()
         {
-            OnCourseUpdated(this, Course);
+            OnEditCancelled(this, Course);
         }
 
         private async Task UpdateCourseAsync()
@@ -92,7 +93,7 @@ namespace trainer_companion.ViewModels.Courses
             }
             catch(Exception ex)
             {
-                Trace.WriteLine($"Error updating course: {ex}");
+                Trace.WriteLine($"Error updating _course: {ex}");
             }
         }
     }
