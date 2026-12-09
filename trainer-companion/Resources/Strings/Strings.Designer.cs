@@ -142,6 +142,15 @@ namespace trainer_companion.Resources.Strings {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Go To Course.
+        /// </summary>
+        public static string CourseGoTo {
+            get {
+                return ResourceManager.GetString("CourseGoTo", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to {0} trainees enrolled..
         /// </summary>
         public static string CourseTraineeCount {

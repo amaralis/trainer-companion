@@ -13,21 +13,31 @@
     <Grid>
         <StackPanel>
             <ContentControl Content="{Binding CurrentPane}" />
-            <StackPanel
-                Orientation="Horizontal"
-                HorizontalAlignment="Right"
+            <Grid
                 Visibility="{Binding IsNotEditing, Converter={StaticResource BooleanToVisibilityConverter}}">
-                <Button Content="{x:Static res:Strings.Button_Edit}"
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <Button
+                    Grid.Column="0"
+                    Content="{x:Static res:Strings.CourseGoTo}"/>
+                <StackPanel
+                    Grid.Column="1"
+                    Orientation="Horizontal"
+                    HorizontalAlignment="Right">
+                    <Button Content="{x:Static res:Strings.Button_Edit}"
                         Command="{
                             Binding DataContext.EditCourseCommand,
                             RelativeSource={RelativeSource AncestorType={x:Type local:CourseCardView}}}"
-                        CommandParameter="{Binding Course}"/>
-                <Button Content="{x:Static res:Strings.Button_Delete}"
+                        CommandParameter="{Binding Course}" />
+                    <Button Content="{x:Static res:Strings.Button_Delete}"
                         Command="{
                             Binding DataContext.DeleteCourseCommand,
                             RelativeSource={RelativeSource AncestorType={x:Type local:CourseCardView}}}"
-                        CommandParameter="{Binding Course}"/>
-            </StackPanel>
+                        CommandParameter="{Binding Course}" />                    
+                </StackPanel>
+            </Grid>
         </StackPanel>
     </Grid>
 </ContentControl>
