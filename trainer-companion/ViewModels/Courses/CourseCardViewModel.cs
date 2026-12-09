@@ -11,7 +11,7 @@ namespace trainer_companion.ViewModels.Courses
     {
         private CourseRepository _courseRepository = new CourseRepository();
         public Course Course { get; private set; }
-        public CourseDetailsViewModel CourseDetailsViewModel { get; }
+        public CourseSummaryViewModel CourseDetailsViewModel { get; }
         public EditCourseViewModel EditCourseViewModel { get; private set; }
         public event EventHandler<Course>? CourseUpdated;
         public event Action<CourseCardViewModel>? CourseDeleted;
@@ -46,7 +46,7 @@ namespace trainer_companion.ViewModels.Courses
             EditCourseCommand = new BtnClickRelayCommand<Course>(EditCourse);
             DeleteCourseCommand = new BtnClickRelayCommand<Course>(DeleteCourse);
 
-            CourseDetailsViewModel = new CourseDetailsViewModel(course);
+            CourseDetailsViewModel = new CourseSummaryViewModel(course);
             EditCourseViewModel = new EditCourseViewModel(course);
 
             CurrentPane = CourseDetailsViewModel;
@@ -55,7 +55,7 @@ namespace trainer_companion.ViewModels.Courses
         public void OnCourseUpdated(object? sender, Course updatedCourse)
         {
             Course = updatedCourse;
-            CurrentPane = new CourseDetailsViewModel(updatedCourse);
+            CurrentPane = new CourseSummaryViewModel(updatedCourse);
             IsNotEditing = true;
         }
 

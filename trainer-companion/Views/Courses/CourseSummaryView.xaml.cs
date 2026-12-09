@@ -2,9 +2,9 @@
 
 namespace trainer_companion.Views.Courses
 {
-    public partial class CourseDetailsView : ContentControl
+    public partial class CourseSummaryView : ContentControl
     {
-        public CourseDetailsView()
+        public CourseSummaryView()
         {
             InitializeComponent();
         }

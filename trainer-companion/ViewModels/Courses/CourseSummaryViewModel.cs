@@ -3,11 +3,11 @@ using trainer_companion.MVVM;
 
 namespace trainer_companion.ViewModels.Courses
 {
-    internal class CourseDetailsViewModel : ObservableObjectBase
+    internal class CourseSummaryViewModel : ObservableObjectBase
     {
         public Course Course { get; }
 
-        public CourseDetailsViewModel(Course course)
+        public CourseSummaryViewModel(Course course)
         {
             Course = course;
         }

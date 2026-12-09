@@ -50,8 +50,8 @@
             <DataTemplate DataType="{x:Type vmcourses:CourseCardViewModel}">
                 <vcourses:CourseCardView />
             </DataTemplate>
-            <DataTemplate DataType="{x:Type vmcourses:CourseDetailsViewModel}">
-                <vcourses:CourseDetailsView />
+            <DataTemplate DataType="{x:Type vmcourses:CourseSummaryViewModel}">
+                <vcourses:CourseSummaryView />
             </DataTemplate>
 
             <!-- Workspace Templates -->
