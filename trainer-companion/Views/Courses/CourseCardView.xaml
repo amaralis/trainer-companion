@@ -21,7 +21,7 @@
                 </Grid.ColumnDefinitions>
                 <Button
                     Grid.Column="0"
-                    Content="{x:Static res:Strings.CourseGoTo}"/>
+                    Content="{x:Static res:Strings.CourseGoTo}" />
                 <StackPanel
                     Grid.Column="1"
                     Orientation="Horizontal"
