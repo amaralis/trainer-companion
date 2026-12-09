@@ -66,7 +66,7 @@ namespace trainer_companion
                 //Trace.WriteLine($"Navigating to CreateNoteViewModel with Trainee: {trainee.Name} - id #{trainee.Id}");
                 //await navigator.GoToAsync(new CreateNoteViewModel(trainee));
 
-                await navigator.GoToAsync(new WorkspaceCoursesViewModel());
+                await navigator.GoToAsync(new WorkspaceCoursesViewModel(navigator, null));
 
                 // End testing block
 

@@ -5,6 +5,7 @@ using trainer_companion.Models;
 using trainer_companion.MVVM;
 using trainer_companion.Navigation;
 using trainer_companion.Repositories.Courses;
+using trainer_companion.ViewModels.Workspaces;
 
 namespace trainer_companion.ViewModels.Courses
 {
@@ -106,9 +107,9 @@ namespace trainer_companion.ViewModels.Courses
             }
         }
 
-        private void GoToCourse(Course c)
+        private async void GoToCourse(Course c)
         {
-            //_navigator.GoToAsync(new WorkspaceCoursesViewModel(c, _navigator));
+            await _navigator.GoToAsync(new WorkspaceCoursesViewModel(_navigator, c));
         }
     }
 }

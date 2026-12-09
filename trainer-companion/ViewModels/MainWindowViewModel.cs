@@ -19,7 +19,7 @@ namespace trainer_companion.ViewModels
 
         public void OnNavigation(SidePaneViewModel.WorkspaceTypes type)
         {
-            SidePaneViewModel.SetSelectedWorkspace(type);
+            SidePaneViewModel.UpdateSelectedUIWorkspace(type);
         }
     }
 }

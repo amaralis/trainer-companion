@@ -15,40 +15,43 @@ namespace trainer_companion.ViewModels.Navigation
         private Navigator _navigator;
         public ObservableCollection<WorkspaceTypes> NavItems { get; } = new(Enum.GetValues<WorkspaceTypes>());
         private WorkspaceTypes _selectedWorkspace;
-        /// <summary>
-        /// Used only by WPF. To set this property, use <see cref="SetSelectedWorkspace"/> under penalty of infinite loop.
-        /// </summary>
+
         public WorkspaceTypes SelectedWorkspace
         {
-            get
-            {
-                return _selectedWorkspace;
-            }
+            get { return _selectedWorkspace; }
             set
             {
+                if (value == _selectedWorkspace)
+                {
+                    return; // Prevent infinite loop.
+                }
+
                 _selectedWorkspace = value;
-                _ = NavigateAsync();
+                _ = NavigateToSelectedWorkspaceAsync();
+                OnPropertyChanged();
             }
         }
-
         public SidePaneViewModel(Navigator n)
         {
             _navigator = n;
             SelectedWorkspace = WorkspaceTypes.Courses;
         }
 
-        private async Task NavigateAsync()
+        private async Task NavigateToSelectedWorkspaceAsync()
         {
             switch (SelectedWorkspace)
             {
                 case WorkspaceTypes.Institutions:
                     await _navigator.GoToAsync(new WorkspaceInstitutionsViewModel(_navigator));
+                    SelectedWorkspace = SelectedWorkspace;
                     break;
                 case WorkspaceTypes.Courses:
-                    await _navigator.GoToAsync(new WorkspaceCoursesViewModel());
+                    await _navigator.GoToAsync(new WorkspaceCoursesViewModel(_navigator, null));
+                    SelectedWorkspace = SelectedWorkspace;
                     break;
                 default:
-                    throw new ArgumentException($"Invalid navigation target: {nameof(SelectedWorkspace)}");
+                    throw new ArgumentException($"Invalid navigation target: {SelectedWorkspace}");
+
             };
         }
 
@@ -59,7 +62,7 @@ namespace trainer_companion.ViewModels.Navigation
                 case WorkspaceTypes.Institutions:
                     return new WorkspaceInstitutionsViewModel(_navigator);
                 case WorkspaceTypes.Courses:
-                    return new WorkspaceCoursesViewModel();
+                    return new WorkspaceCoursesViewModel(_navigator, null);
                 default:
                     throw new ArgumentException($"Invalid workspace type target: {nameof(type)}");
             }
@@ -80,9 +83,9 @@ namespace trainer_companion.ViewModels.Navigation
         /// Use it from the navigator to prevent infinite navigation loop.
         /// </summary>
         /// <param name="type"></param>
-        public void SetSelectedWorkspace(WorkspaceTypes type)
+        public void UpdateSelectedUIWorkspace(WorkspaceTypes type)
         {
-            _selectedWorkspace = type;
+            SelectedWorkspace = type;
         }
     }
 }

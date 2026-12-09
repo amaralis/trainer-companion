@@ -21,7 +21,10 @@
                 </Grid.ColumnDefinitions>
                 <Button
                     Grid.Column="0"
-                    Content="{x:Static res:Strings.CourseGoTo}" />
+                    Content="{x:Static res:Strings.CourseGoTo}"
+                    Command="{
+                        Binding DataContext.GoToCourseCommand,
+                        RelativeSource={RelativeSource AncestorType={x:Type local:CourseCardView}}}"/>
                 <StackPanel
                     Grid.Column="1"
                     Orientation="Horizontal"
