@@ -142,6 +142,15 @@ namespace trainer_companion.Resources.Strings {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to {0} trainees enrolled..
+        /// </summary>
+        public static string CourseTraineeCount {
+            get {
+                return ResourceManager.GetString("CourseTraineeCount", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Hybrid.
         /// </summary>
         public static string CourseType_Hybrid {

@@ -186,4 +186,7 @@
   <data name="Button_AddCourse" xml:space="preserve">
     <value>Add Course</value>
   </data>
+  <data name="CourseTraineeCount" xml:space="preserve">
+    <value>{0} trainees enrolled.</value>
+  </data>
 </root>
