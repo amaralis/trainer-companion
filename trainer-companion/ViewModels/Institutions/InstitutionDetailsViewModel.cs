@@ -13,12 +13,12 @@ namespace trainer_companion.ViewModels.Institutions
         public required Institution Institution { get; set; }
         public ICommand AddCourseCommand { get; private set; }
         public required ObservableCollection<CourseCardViewModel> CourseCards { get; set; }
-        private CreateCourseViewModel _createCourseViewModel;
+        private CreateCourseViewModel? _createCourseViewModel;
         public CreateCourseViewModel CreateCourseViewModel
         {
             get
             {
-                return _createCourseViewModel;
+                return _createCourseViewModel!;
             }
             private set
             {
@@ -61,7 +61,10 @@ namespace trainer_companion.ViewModels.Institutions
 
         private void OnCourseAdded(Course c)
         {
-            CourseCards.Add(new CourseCardViewModel(c));
+            CourseCardViewModel ccvm = new CourseCardViewModel(c);
+            ccvm.CourseDeleted += OnCourseDeleted;
+            CourseCards.Add(ccvm);
+
             CreateCourseViewModel = GetNewCreateCourseViewModel();
             IsAddingCourse = false;
         }
