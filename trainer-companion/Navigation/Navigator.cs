@@ -22,9 +22,11 @@ namespace trainer_companion.Navigation
             if (Current is IAsyncChildrenInitializable childrenInitializable) await childrenInitializable.InitializeChildrenAsync();
         }
 
-        public void Back()
+        public async Task BackAsync()
         {
             if (_history.Count > 0) Current = _history.Pop();
+            if (Current is IAsyncInitializable initializable) await initializable.InitializeAsync(); // TODO: Get rid of this if no workspace viewmodels implement IAsyncInitializable.
+            if (Current is IAsyncChildrenInitializable childrenInitializable) await childrenInitializable.InitializeChildrenAsync();
         }
     }
 }

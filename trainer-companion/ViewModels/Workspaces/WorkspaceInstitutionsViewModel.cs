@@ -3,6 +3,7 @@ using trainer_companion.Commands;
 using trainer_companion.Interfaces;
 using trainer_companion.Models;
 using trainer_companion.MVVM;
+using trainer_companion.Navigation;
 using trainer_companion.Repositories.Institutions;
 using trainer_companion.ViewModels.Courses;
 using trainer_companion.ViewModels.Institutions;
@@ -17,6 +18,7 @@ namespace trainer_companion.ViewModels.Workspaces
     /// </summary>
     internal class WorkspaceInstitutionsViewModel : ObservableObjectBase, IAsyncChildrenInitializable
     {
+        private readonly Navigator _navigator;
         public AllInstitutionsViewModel AllInstitutionsViewModel { get; set; }
         public InstitutionDetailsViewModel? InstitutionDetailsViewModel { get; set; }
         public EditCourseViewModel? EditCourseViewModel { get; set; }
@@ -38,8 +40,9 @@ namespace trainer_companion.ViewModels.Workspaces
 
         public CreateInstitutionViewModel CreateInstitutionViewModel { get; } // Viewmodel for creating a new institution.
 
-        public WorkspaceInstitutionsViewModel()
+        public WorkspaceInstitutionsViewModel(Navigator n)
         {
+            _navigator = n;
             CreateInstitutionViewModel = new CreateInstitutionViewModel();
             AllInstitutionsViewModel = new AllInstitutionsViewModel();
             CurrentPane = null; // CurrentPane will be set in InitializeChildrenAsync() after fetching institutions.
@@ -83,7 +86,7 @@ namespace trainer_companion.ViewModels.Workspaces
                     i.Courses.Add(c);
                 }
 
-                InstitutionDetailsViewModel = new InstitutionDetailsViewModel(i);
+                InstitutionDetailsViewModel = new InstitutionDetailsViewModel(i, _navigator);
                 CurrentPane = InstitutionDetailsViewModel;
             }
         }

@@ -4,12 +4,14 @@ using System.Windows.Input;
 using trainer_companion.Commands;
 using trainer_companion.Models;
 using trainer_companion.MVVM;
+using trainer_companion.Navigation;
 using trainer_companion.ViewModels.Courses;
 
 namespace trainer_companion.ViewModels.Institutions
 {
     internal class InstitutionDetailsViewModel : ObservableObjectBase
     {
+        private readonly Navigator _navigator;
         public required Institution Institution { get; set; }
         public ICommand AddCourseCommand { get; private set; }
         public required ObservableCollection<CourseCardViewModel> CourseCards { get; set; }
@@ -39,10 +41,11 @@ namespace trainer_companion.ViewModels.Institutions
 
 
         [SetsRequiredMembers]
-        public InstitutionDetailsViewModel(Institution i)
+        public InstitutionDetailsViewModel(Institution i, Navigator n)
         {
+            _navigator = n;
             Institution = i;
-            CourseCards = new ObservableCollection<CourseCardViewModel>(i.Courses.Select(c => new CourseCardViewModel(c)));
+            CourseCards = new ObservableCollection<CourseCardViewModel>(i.Courses.Select(c => new CourseCardViewModel(c, _navigator)));
             CreateCourseViewModel = GetNewCreateCourseViewModel();
 
 
@@ -61,7 +64,7 @@ namespace trainer_companion.ViewModels.Institutions
 
         private void OnCourseAdded(Course c)
         {
-            CourseCardViewModel ccvm = new CourseCardViewModel(c);
+            CourseCardViewModel ccvm = new CourseCardViewModel(c, _navigator);
             ccvm.CourseDeleted += OnCourseDeleted;
             CourseCards.Add(ccvm);
 

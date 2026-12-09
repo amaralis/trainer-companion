@@ -3,12 +3,14 @@ using System.Windows.Input;
 using trainer_companion.Commands;
 using trainer_companion.Models;
 using trainer_companion.MVVM;
+using trainer_companion.Navigation;
 using trainer_companion.Repositories.Courses;
 
 namespace trainer_companion.ViewModels.Courses
 {
     internal class CourseCardViewModel : ObservableObjectBase
     {
+        private readonly Navigator _navigator;
         private CourseRepository _courseRepository = new CourseRepository();
         public Course Course { get; private set; }
         public CourseSummaryViewModel CourseDetailsViewModel { get; }
@@ -38,13 +40,16 @@ namespace trainer_companion.ViewModels.Courses
 
         public ICommand EditCourseCommand { get; }
         public ICommand DeleteCourseCommand { get; }
+        public ICommand GoToCourseCommand { get; }
 
-        public CourseCardViewModel(Course course)
+        public CourseCardViewModel(Course course, Navigator n)
         {
             Course = course;
+            _navigator = n;
             
             EditCourseCommand = new BtnClickRelayCommand<Course>(EditCourse);
             DeleteCourseCommand = new BtnClickRelayCommand<Course>(DeleteCourse);
+            GoToCourseCommand = new BtnClickRelayCommand<Course>(GoToCourse);
 
             CourseDetailsViewModel = new CourseSummaryViewModel(course);
             EditCourseViewModel = new EditCourseViewModel(course);
@@ -90,6 +95,11 @@ namespace trainer_companion.ViewModels.Courses
             {
                 Trace.WriteLine($"Error deleting course: {ex}");
             }
+        }
+
+        private void GoToCourse(Course c)
+        {
+            //_navigator.GoToAsync(new WorkspaceCoursesViewModel(c, _navigator));
         }
     }
 }

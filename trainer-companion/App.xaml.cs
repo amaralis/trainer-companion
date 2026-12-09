@@ -10,7 +10,6 @@ using trainer_companion.ViewModels.Courses;
 using trainer_companion.ViewModels.Trainees;
 using trainer_companion.Models;
 using System.Diagnostics;
-using trainer_companion.ViewModels.Notes;
 using trainer_companion.ViewModels.Workspaces;
 
 namespace trainer_companion
@@ -65,7 +64,7 @@ namespace trainer_companion
                 //Trace.WriteLine($"Navigating to CreateNoteViewModel with Trainee: {trainee.Name} - id #{trainee.Id}");
                 //await navigator.GoToAsync(new CreateNoteViewModel(trainee));
 
-                await navigator.GoToAsync(new WorkspaceInstitutionsViewModel());
+                await navigator.GoToAsync(new WorkspaceInstitutionsViewModel(navigator));
 
                 // End testing block
 
