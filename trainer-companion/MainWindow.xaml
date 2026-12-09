@@ -15,7 +15,8 @@
                 MaxWidth="200" />
             <ColumnDefinition Width="5*" />
         </Grid.ColumnDefinitions>
-        
-        <ContentControl Grid.Column="1" Content="{Binding Navigator.Current}"/>        
+
+        <ContentControl Grid.Column="0" Content="{Binding SidePaneViewModel}"/>
+        <ContentControl Grid.Column="1" Content="{Binding Navigator.Current}"/>
     </Grid>
 </Window>

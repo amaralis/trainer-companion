@@ -2,6 +2,8 @@
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:local="clr-namespace:trainer_companion"
+             xmlns:vsidenav="clr-namespace:trainer_companion.Views.Navigation"
+             xmlns:vmsidenav="clr-namespace:trainer_companion.ViewModels.Navigation"
              xmlns:vdashboard="clr-namespace:trainer_companion.Views"
              xmlns:vmdashboard="clr-namespace:trainer_companion.ViewModels"
              xmlns:vtrainees="clr-namespace:trainer_companion.Views.Trainees"
@@ -20,6 +22,12 @@
             <ResourceDictionary.MergedDictionaries>
                 <ResourceDictionary Source="pack://application:,,,/PresentationFramework.Fluent;component/Themes/Fluent.Dark.xaml"/>
             </ResourceDictionary.MergedDictionaries>
+            
+            <!--Navigation-->
+            
+            <DataTemplate DataType="{x:Type vmsidenav:SidePaneViewModel}">
+                <vsidenav:SidePaneView />
+            </DataTemplate>            
             
             <!-- Move what's below into their own template files once this grows to an obnoxious degree -->
             
