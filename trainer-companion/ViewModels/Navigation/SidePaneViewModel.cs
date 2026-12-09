@@ -1,5 +1,8 @@
 ﻿using System.Collections.ObjectModel;
 using trainer_companion.MVVM;
+using trainer_companion.Navigation;
+using trainer_companion.ViewModels.Institutions;
+using trainer_companion.ViewModels.Workspaces;
 
 namespace trainer_companion.ViewModels.Navigation
 {
@@ -10,8 +13,77 @@ namespace trainer_companion.ViewModels.Navigation
             Institutions,
             Courses
         }
+        private Navigator _navigator;
 
         public ObservableCollection<WorkspaceTypes> NavItems { get; } = new(Enum.GetValues<WorkspaceTypes>());
-        public WorkspaceTypes SelectedWorkspace { get; set; } = WorkspaceTypes.Institutions;
+        private WorkspaceTypes _selectedWorkspace;
+        /// <summary>
+        /// Used only by WPF. To set this property, use <see cref="SetSelectedWorkspace"/> under penalty of infinite loop.
+        /// </summary>
+        public WorkspaceTypes SelectedWorkspace
+        {
+            get
+            {
+                return _selectedWorkspace;
+            }
+            set
+            {
+                _selectedWorkspace = value;
+                _ = NavigateAsync();
+            }
+        }
+
+        public SidePaneViewModel(Navigator n)
+        {
+            _navigator = n;
+            SelectedWorkspace = WorkspaceTypes.Courses;
+        }
+
+        private async Task NavigateAsync()
+        {
+            switch (SelectedWorkspace)
+            {
+                case WorkspaceTypes.Institutions:
+                    await _navigator.GoToAsync(new WorkspaceInstitutionsViewModel(_navigator));
+                    break;
+                case WorkspaceTypes.Courses:
+                    await _navigator.GoToAsync(new WorkspaceCoursesViewModel());
+                    break;
+                default:
+                    throw new ArgumentException($"Invalid navigation target: {nameof(SelectedWorkspace)}");
+            };
+        }
+
+        public ObservableObjectBase GetViewModelFromType(WorkspaceTypes type)
+        {
+            switch (type)
+            {
+                case WorkspaceTypes.Institutions:
+                    return new WorkspaceInstitutionsViewModel(_navigator);
+                case WorkspaceTypes.Courses:
+                    return new WorkspaceCoursesViewModel();
+                default:
+                    throw new ArgumentException($"Invalid workspace type target: {nameof(type)}");
+            }
+        }
+        
+        public static WorkspaceTypes GetTypeFromViewModel(ObservableObjectBase vm)
+        {
+            return vm switch
+            {
+                WorkspaceInstitutionsViewModel => WorkspaceTypes.Institutions,
+                WorkspaceCoursesViewModel => WorkspaceTypes.Courses,
+                _ => throw new ArgumentException($"Invalid workspace type target: {nameof(vm)}"),
+            };
+        }
+
+        /// <summary>
+        /// The method updates the selected workspace in the navigation side pane without navigating to it. Use it from the navigator.
+        /// </summary>
+        /// <param name="type"></param>
+        public void SetSelectedWorkspace(WorkspaceTypes type)
+        {
+            _selectedWorkspace = type;
+        }
     }
 }

@@ -1,5 +1,6 @@
 ﻿using trainer_companion.Interfaces;
 using trainer_companion.MVVM;
+using trainer_companion.ViewModels.Navigation;
 
 namespace trainer_companion.Navigation
 {
@@ -7,6 +8,7 @@ namespace trainer_companion.Navigation
     {
         private readonly Stack<ObservableObjectBase> _history = new();
         private ObservableObjectBase? _current;
+        public event Action<SidePaneViewModel.WorkspaceTypes>? Navigation;
 
         public ObservableObjectBase? Current
         {
@@ -20,6 +22,8 @@ namespace trainer_companion.Navigation
             Current = next;
             if (Current is IAsyncInitializable initializable) await initializable.InitializeAsync(); // TODO: Get rid of this if no workspace viewmodels implement IAsyncInitializable.
             if (Current is IAsyncChildrenInitializable childrenInitializable) await childrenInitializable.InitializeChildrenAsync();
+
+            OnNavigation(SidePaneViewModel.GetTypeFromViewModel(next));
         }
 
         public async Task BackAsync()
@@ -27,6 +31,11 @@ namespace trainer_companion.Navigation
             if (_history.Count > 0) Current = _history.Pop();
             if (Current is IAsyncInitializable initializable) await initializable.InitializeAsync(); // TODO: Get rid of this if no workspace viewmodels implement IAsyncInitializable.
             if (Current is IAsyncChildrenInitializable childrenInitializable) await childrenInitializable.InitializeChildrenAsync();
+        }
+
+        public void OnNavigation(SidePaneViewModel.WorkspaceTypes type)
+        {
+            Navigation?.Invoke(type);
         }
     }
 }

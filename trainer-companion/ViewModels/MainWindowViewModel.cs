@@ -9,10 +9,17 @@ namespace trainer_companion.ViewModels
         public Navigator Navigator { get; }
         public SidePaneViewModel SidePaneViewModel { get; set; }
 
-        public MainWindowViewModel(Navigator navigator)
+        public MainWindowViewModel(Navigator navigator, SidePaneViewModel sideNavVm)
         {
             Navigator = navigator;
-            SidePaneViewModel = new SidePaneViewModel();
+            SidePaneViewModel = sideNavVm;
+
+            navigator.Navigation += OnNavigation;
+        }
+
+        public void OnNavigation(SidePaneViewModel.WorkspaceTypes type)
+        {
+            SidePaneViewModel.SetSelectedWorkspace(type);
         }
     }
 }

@@ -11,6 +11,7 @@ using trainer_companion.ViewModels.Trainees;
 using trainer_companion.Models;
 using System.Diagnostics;
 using trainer_companion.ViewModels.Workspaces;
+using trainer_companion.ViewModels.Navigation;
 
 namespace trainer_companion
 {
@@ -38,7 +39,8 @@ namespace trainer_companion
 
                 // Only show the application after the database is ready.
                 var navigator = new Navigator();
-                var mvm = new MainWindowViewModel(navigator);
+                var sideNavVm = new SidePaneViewModel(navigator);
+                var mvm = new MainWindowViewModel(navigator, sideNavVm);
                 var window = new MainWindow { DataContext = mvm };
                 window.Show();
 
@@ -64,7 +66,7 @@ namespace trainer_companion
                 //Trace.WriteLine($"Navigating to CreateNoteViewModel with Trainee: {trainee.Name} - id #{trainee.Id}");
                 //await navigator.GoToAsync(new CreateNoteViewModel(trainee));
 
-                await navigator.GoToAsync(new WorkspaceInstitutionsViewModel(navigator));
+                await navigator.GoToAsync(new WorkspaceCoursesViewModel());
 
                 // End testing block
 
