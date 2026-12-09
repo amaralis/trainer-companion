@@ -1,7 +1,6 @@
 ﻿using System.Collections.ObjectModel;
 using trainer_companion.MVVM;
 using trainer_companion.Navigation;
-using trainer_companion.ViewModels.Institutions;
 using trainer_companion.ViewModels.Workspaces;
 
 namespace trainer_companion.ViewModels.Navigation
@@ -14,7 +13,6 @@ namespace trainer_companion.ViewModels.Navigation
             Courses
         }
         private Navigator _navigator;
-
         public ObservableCollection<WorkspaceTypes> NavItems { get; } = new(Enum.GetValues<WorkspaceTypes>());
         private WorkspaceTypes _selectedWorkspace;
         /// <summary>
@@ -78,7 +76,8 @@ namespace trainer_companion.ViewModels.Navigation
         }
 
         /// <summary>
-        /// The method updates the selected workspace in the navigation side pane without navigating to it. Use it from the navigator.
+        /// This method updates the selected workspace in the navigation side pane without navigating to it.
+        /// Use it from the navigator to prevent infinite navigation loop.
         /// </summary>
         /// <param name="type"></param>
         public void SetSelectedWorkspace(WorkspaceTypes type)
