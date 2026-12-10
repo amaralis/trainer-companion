@@ -192,4 +192,7 @@
   <data name="CourseGoTo" xml:space="preserve">
     <value>Go To Course</value>
   </data>
+  <data name="Tab_Overview" xml:space="preserve">
+    <value>Overview</value>
+  </data>
 </root>

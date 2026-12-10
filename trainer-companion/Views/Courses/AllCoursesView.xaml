@@ -12,7 +12,7 @@
         <StackPanel>
             <TextBlock Text="Courses"/>
             <Border Visibility="{Binding IsLoading, Converter={StaticResource BooleanToVisibilityConverter}}">
-            <TextBlock Text="Loading..." />
+                <TextBlock Text="Loading..." />
             </Border>
             <ListBox 
                 ItemsSource="{Binding Courses}"

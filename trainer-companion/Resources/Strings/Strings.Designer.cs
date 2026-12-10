@@ -284,5 +284,14 @@ namespace trainer_companion.Resources.Strings {
                 return ResourceManager.GetString("InputPrompt_Type", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Overview.
+        /// </summary>
+        public static string Tab_Overview {
+            get {
+                return ResourceManager.GetString("Tab_Overview", resourceCulture);
+            }
+        }
     }
 }
