@@ -33,6 +33,10 @@ namespace trainer_companion.Navigation
             if (Current is IAsyncChildrenInitializable childrenInitializable) await childrenInitializable.InitializeChildrenAsync();
         }
 
+        /// <summary>
+        /// Method used to trigger UI updates after navigation.
+        /// </summary>
+        /// <param name="type"></param>
         public void OnNavigation(SidePaneViewModel.WorkspaceTypes type)
         {
             Navigation?.Invoke(type);
