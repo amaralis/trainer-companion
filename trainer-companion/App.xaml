@@ -61,17 +61,20 @@
             <DataTemplate DataType="{x:Type vmcourses:CourseSummaryViewModel}">
                 <vcourses:CourseSummaryView />
             </DataTemplate>
+            <DataTemplate DataType="{x:Type vminstitutions:InstitutionDetailsViewModel}">
+                <vinstitutions:InstitutionDetailsView />
+            </DataTemplate>
+            <DataTemplate DataType="{x:Type vmcourses:EditCourseViewModel}">
+                <vcourses:EditCourseView />
+            </DataTemplate>
 
             <!-- Workspace Templates -->
             
             <DataTemplate DataType="{x:Type vmworkspaces:WorkspaceInstitutionsViewModel}">
                 <vworkspaces:WorkspaceInstitutionsView />
             </DataTemplate>
-            <DataTemplate DataType="{x:Type vminstitutions:InstitutionDetailsViewModel}">
-                <vinstitutions:InstitutionDetailsView />
-            </DataTemplate>
-            <DataTemplate DataType="{x:Type vmcourses:EditCourseViewModel}">
-                <vcourses:EditCourseView />
+            <DataTemplate DataType="{x:Type vmworkspaces:WorkspaceCoursesViewModel}">
+                <vworkspaces:WorkspaceCoursesView />
             </DataTemplate>
 
         </ResourceDictionary>
