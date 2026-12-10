@@ -61,6 +61,33 @@ namespace trainer_companion.Resources.Strings {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Institution.
+        /// </summary>
+        public static string AllCoursesList_Header_Institution {
+            get {
+                return ResourceManager.GetString("AllCoursesList_Header_Institution", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Name.
+        /// </summary>
+        public static string AllCoursesList_Header_Name {
+            get {
+                return ResourceManager.GetString("AllCoursesList_Header_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Trainees.
+        /// </summary>
+        public static string AllCoursesList_Header_TraineeCount {
+            get {
+                return ResourceManager.GetString("AllCoursesList_Header_TraineeCount", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Add Course.
         /// </summary>
         public static string Button_AddCourse {

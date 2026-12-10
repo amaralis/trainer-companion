@@ -195,4 +195,13 @@
   <data name="Tab_Overview" xml:space="preserve">
     <value>Overview</value>
   </data>
+  <data name="AllCoursesList_Header_Name" xml:space="preserve">
+    <value>Name</value>
+  </data>
+  <data name="AllCoursesList_Header_Institution" xml:space="preserve">
+    <value>Institution</value>
+  </data>
+  <data name="AllCoursesList_Header_TraineeCount" xml:space="preserve">
+    <value>Trainees</value>
+  </data>
 </root>
