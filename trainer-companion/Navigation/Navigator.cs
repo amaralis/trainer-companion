@@ -20,6 +20,7 @@ namespace trainer_companion.Navigation
         public async Task GoToAsync(ObservableObjectBase next)
         {
             if (_isNavigating) return;
+
             _isNavigating = true;
             if (Current is not null) _history.Push(Current);
             Current = next;

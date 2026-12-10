@@ -109,7 +109,7 @@ namespace trainer_companion.ViewModels.Courses
 
         private async void GoToCourse(Course c)
         {
-            await _navigator.GoToAsync(new WorkspaceCoursesViewModel(_navigator, c));
+            await _navigator.GoToAsync(new WorkspaceCoursesViewModel(_navigator, c.Id));
         }
     }
 }

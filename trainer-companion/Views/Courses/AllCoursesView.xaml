@@ -27,7 +27,7 @@
             CanUserAddRows="false"
             HorizontalAlignment="Left"
             ItemsSource="{Binding Courses}"
-            DisplayMemberPath="Name">
+            SelectedItem="{Binding SelectedCourse, Mode=TwoWay}">
             
             <DataGrid.Resources>
                 <Style TargetType="TextBlock"

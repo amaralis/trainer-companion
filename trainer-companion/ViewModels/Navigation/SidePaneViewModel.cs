@@ -13,6 +13,7 @@ namespace trainer_companion.ViewModels.Navigation
             Courses
         }
         private Navigator _navigator;
+        private bool _isNavigatingFromSidePane = true;
         public ObservableCollection<WorkspaceTypes> NavItems { get; } = new(Enum.GetValues<WorkspaceTypes>());
         private WorkspaceTypes _selectedWorkspace;
 
@@ -27,14 +28,18 @@ namespace trainer_companion.ViewModels.Navigation
                 }
 
                 _selectedWorkspace = value;
-                _ = NavigateToSelectedWorkspaceAsync();
+
+                if (_isNavigatingFromSidePane)
+                {
+                    _ = NavigateToSelectedWorkspaceAsync();
+                }
                 OnPropertyChanged();
             }
         }
         public SidePaneViewModel(Navigator n)
         {
             _navigator = n;
-            SelectedWorkspace = WorkspaceTypes.Courses;
+            SelectedWorkspace = WorkspaceTypes.Institutions;
         }
 
         private async Task NavigateToSelectedWorkspaceAsync()
@@ -85,7 +90,9 @@ namespace trainer_companion.ViewModels.Navigation
         /// <param name="type"></param>
         public void UpdateSelectedUIWorkspace(WorkspaceTypes type)
         {
+            _isNavigatingFromSidePane = false;
             SelectedWorkspace = type;
+            _isNavigatingFromSidePane = true;
         }
     }
 }

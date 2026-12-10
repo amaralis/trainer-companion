@@ -11,6 +11,34 @@ namespace trainer_companion.ViewModels.Courses
     {
         private CourseRepository _courseRepository = new CourseRepository();
         public ObservableCollection<Course> Courses { get; } = new();
+        private int? _selectedCourseId;
+        private Course? _selectedCourse = null;
+
+        public Course SelectedCourse
+        {
+            get { return _selectedCourse!; }
+            set
+            {
+                _selectedCourse = value;
+                OnPropertyChanged();
+            }
+        }
+
+
+        public int? SelectedCourseId
+        {
+            get { return _selectedCourseId!; }
+            set
+            {
+                _selectedCourseId = value;
+                OnPropertyChanged();
+            }
+        }
+
+        public AllCoursesViewModel(int? cId)
+        {
+            if (cId != null) SelectedCourseId = cId;
+        }
 
         public async Task InitializeAsync()
         {
@@ -24,6 +52,11 @@ namespace trainer_companion.ViewModels.Courses
                 foreach (Course c in courses)
                 {
                     Courses.Add(c);
+
+                    if (c.Id == SelectedCourseId)
+                    {
+                        SelectedCourse = c;
+                    }
                 }
 
             }
