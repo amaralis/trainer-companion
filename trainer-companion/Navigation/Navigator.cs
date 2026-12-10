@@ -9,6 +9,7 @@ namespace trainer_companion.Navigation
         private readonly Stack<ObservableObjectBase> _history = new();
         private ObservableObjectBase? _current;
         public event Action<SidePaneViewModel.WorkspaceTypes>? Navigation;
+        private bool _isNavigating = false;
 
         public ObservableObjectBase? Current
         {
@@ -18,11 +19,14 @@ namespace trainer_companion.Navigation
 
         public async Task GoToAsync(ObservableObjectBase next)
         {
+            if (_isNavigating) return;
+            _isNavigating = true;
             if (Current is not null) _history.Push(Current);
             Current = next;
             if (Current is IAsyncInitializable initializable) await initializable.InitializeAsync(); // TODO: Get rid of this if no workspace viewmodels implement IAsyncInitializable.
             if (Current is IAsyncChildrenInitializable childrenInitializable) await childrenInitializable.InitializeChildrenAsync();
 
+            _isNavigating = false;
             OnNavigation(SidePaneViewModel.GetTypeFromViewModel(next));
         }
 
