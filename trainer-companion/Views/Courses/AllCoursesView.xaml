@@ -9,15 +9,21 @@
     d:DataContext="{d:DesignInstance Type=vm:AllCoursesViewModel}"
     d:DesignHeight="450" d:DesignWidth="800">
     <Grid>
-        <StackPanel>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+        <StackPanel
+            Grid.Row="0">
             <TextBlock Text="Courses"/>
             <Border Visibility="{Binding IsLoading, Converter={StaticResource BooleanToVisibilityConverter}}">
                 <TextBlock Text="Loading..." />
             </Border>
-            <ListBox 
+        </StackPanel>
+            <ListBox
+                Grid.Row="1"
                 ItemsSource="{Binding Courses}"
                 DisplayMemberPath="Name"
                 />  
-        </StackPanel>
     </Grid>
 </ContentControl>
