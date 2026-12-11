@@ -10,6 +10,8 @@
     d:DataContext="{d:DesignInstance Type=vm:AllCoursesViewModel}"
     d:DesignHeight="450" d:DesignWidth="800">
     <Grid>
+
+
         <Grid.RowDefinitions>
             <RowDefinition Height="auto" />
             <RowDefinition Height="*" />
@@ -23,12 +25,16 @@
         </StackPanel>
         <DataGrid
             Grid.Row="1"
+            CellStyle="{StaticResource GridCellStyle}"
             AutoGenerateColumns="false"
             CanUserAddRows="false"
+            IsReadOnly="True"
+            SelectionUnit="FullRow"
+            SelectionMode="Single"
             HorizontalAlignment="Left"
+            GridLinesVisibility="Horizontal"
             ItemsSource="{Binding Courses}"
             SelectedItem="{Binding SelectedCourse, Mode=TwoWay}">
-            
             <DataGrid.Resources>
                 <Style TargetType="TextBlock"
                     x:Key="CellTextStyle">
@@ -36,7 +42,6 @@
                         Value="10,10" />
                 </Style>
             </DataGrid.Resources>
-            
 
             <DataGrid.Columns>
                 <DataGridTextColumn

@@ -23,13 +23,29 @@
                 <ResourceDictionary Source="pack://application:,,,/PresentationFramework.Fluent;component/Themes/Fluent.Dark.xaml"/>
             </ResourceDictionary.MergedDictionaries>
             
+            <!-- DataGrid styles -->
+
+            <Style x:Key="GridCellStyle" TargetType="DataGridCell"
+                BasedOn="{StaticResource {x:Type DataGridCell}}">
+                <Setter Property="BorderThickness" Value="0" />
+                <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+                <Style.Triggers>
+                    <DataTrigger Binding="{Binding IsMouseOver,
+                        RelativeSource={RelativeSource AncestorType=DataGridRow}}"
+                        Value="True">
+                        <Setter Property="Background"
+                            Value="{DynamicResource SubtleFillColorSecondaryBrush}" />
+                    </DataTrigger>
+                </Style.Triggers>
+            </Style>
+
             <!--Navigation-->
             
             <DataTemplate DataType="{x:Type vmsidenav:SidePaneViewModel}">
                 <vsidenav:SidePaneView />
             </DataTemplate>            
             
-            <!-- Move what's below into their own template files once this grows to an obnoxious degree -->
+            <!-- MVVM views - Move what's below into their own template files once this grows to an obnoxious degree -->
             
             <DataTemplate DataType="{x:Type vmdashboard:DashboardViewModel}">
                 <vdashboard:DashboardView />
