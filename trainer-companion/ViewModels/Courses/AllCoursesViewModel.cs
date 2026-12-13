@@ -13,7 +13,7 @@ namespace trainer_companion.ViewModels.Courses
         public ObservableCollection<Course> Courses { get; } = new();
         private int? _selectedCourseId;
         private Course? _selectedCourse = null;
-        public Action<Course> NewCourseSelected { get; set; }
+        public Action<Course>? NewCourseSelected { get; set; }
 
         public Course SelectedCourse
         {
