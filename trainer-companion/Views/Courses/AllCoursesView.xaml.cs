@@ -1,4 +1,6 @@
-﻿using System.Windows.Controls;
+﻿using System.Windows;
+using System.Windows.Automation;
+using System.Windows.Controls;
 
 namespace trainer_companion.Views.Courses
 {
@@ -10,6 +12,14 @@ namespace trainer_companion.Views.Courses
         public AllCoursesView()
         {
             InitializeComponent();
+        }
+
+        private void OnDataGridLoaded(object sender, RoutedEventArgs e)
+        {
+            if (CoursesDataGrid.SelectedItem != null)
+            {
+                CoursesDataGrid.ScrollIntoView(CoursesDataGrid.SelectedItem);
+            }
         }
     }
 }

@@ -24,6 +24,7 @@
             </Border>
         </StackPanel>
         <DataGrid
+            x:Name="CoursesDataGrid"
             Grid.Row="1"
             CellStyle="{StaticResource GridCellStyle}"
             AutoGenerateColumns="false"
@@ -33,6 +34,7 @@
             SelectionMode="Single"
             HorizontalAlignment="Left"
             GridLinesVisibility="Horizontal"
+            Loaded="OnDataGridLoaded"
             ItemsSource="{Binding Courses}"
             SelectedItem="{Binding SelectedCourse, Mode=TwoWay}">
             <DataGrid.Resources>
