@@ -12,9 +12,19 @@
     <Grid>
         <TabControl>
             <TabItem Header="{x:Static res:Strings.Tab_Overview}">
-                <ContentControl
-                    Name="AllCoursesControl"
-                    Content="{Binding AllCoursesViewModel}" />
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="2*" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+
+                    <UserControl
+                        Grid.Column="0"
+                        Content="{Binding AllCoursesViewModel}"/>
+                    <UserControl
+                        Grid.Column="1"
+                        Content="{Binding CourseSummaryViewModel}"/>
+                </Grid>
             </TabItem>
         </TabControl>
     </Grid>

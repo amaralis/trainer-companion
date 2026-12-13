@@ -13,6 +13,7 @@ namespace trainer_companion.ViewModels.Courses
         public ObservableCollection<Course> Courses { get; } = new();
         private int? _selectedCourseId;
         private Course? _selectedCourse = null;
+        public Action<Course> NewCourseSelected { get; set; }
 
         public Course SelectedCourse
         {
@@ -20,6 +21,7 @@ namespace trainer_companion.ViewModels.Courses
             set
             {
                 _selectedCourse = value;
+                NewCourseSelected?.Invoke(value);
                 OnPropertyChanged();
             }
         }

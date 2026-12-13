@@ -11,6 +11,7 @@ namespace trainer_companion.ViewModels.Workspaces
         private readonly Navigator _navigator;
         private int? _currCourseId = null;
         public AllCoursesViewModel AllCoursesViewModel { get; private set; }
+        public CourseSummaryViewModel CourseSummaryViewModel { get; private set; }
 
         public int? CurrCourseId
         {
@@ -23,6 +24,14 @@ namespace trainer_companion.ViewModels.Workspaces
             _navigator = n;
             CurrCourseId = currCourseId!;
             AllCoursesViewModel = new AllCoursesViewModel(currCourseId);
+            CourseSummaryViewModel = new CourseSummaryViewModel(null!);
+            
+            AllCoursesViewModel.NewCourseSelected += OnNewCourseSelected;
+        }
+
+        private void OnNewCourseSelected(Course c)
+        {
+            CourseSummaryViewModel.Course = c;
         }
 
         public async Task InitializeChildrenAsync()

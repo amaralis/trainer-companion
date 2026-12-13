@@ -6,8 +6,28 @@ namespace trainer_companion.ViewModels.Courses
 {
     internal class CourseSummaryViewModel : ObservableObjectBase
     {
-        public Course Course { get; }
-        public string TraineeCount => string.Format(Strings.CourseTraineeCount, Course.Trainees.Count);
+        private Course? _course;
+        private string? _traineeCount;
+
+        public Course Course
+        {
+            get { return _course!; }
+            set
+            {
+                _course = value;
+                TraineeCount = value?.Trainees.Count.ToString()!;
+                OnPropertyChanged();
+            }
+        }
+        public string TraineeCount
+        {
+            get { return _traineeCount!; }
+            set
+            {
+                _traineeCount = value;
+                OnPropertyChanged();
+            }
+        }
 
         public CourseSummaryViewModel(Course course)
         {
