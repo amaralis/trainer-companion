@@ -38,7 +38,10 @@ namespace trainer_companion.ViewModels.Courses
                 if (value != _selectedCourseId)
                 {
                     _selectedCourseId = value;
-                    SelectedCourse = Courses.Single(c => c.Id == value);
+                    if (Courses.Count > 0)
+                    {
+                        SelectedCourse = Courses.Single(c => c.Id == value);
+                    }
                     OnPropertyChanged();
                 }
             }
@@ -68,7 +71,7 @@ namespace trainer_companion.ViewModels.Courses
                     }
                 }
 
-                if (SelectedCourseId == null)
+                if (SelectedCourseId == null && Courses.Count > 0) // TODO: Handle empty list
                 {
                     SelectedCourse = Courses[0];
                 }

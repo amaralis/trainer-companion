@@ -36,7 +36,8 @@
                     
                     <UserControl
                         Grid.Column="0"
-                        Content="{Binding AllTraineesViewModel}"/>
+                        Content="{Binding CourseTraineesViewModel}"/>
+                    
                 </Grid>
             </TabItem>
         </TabControl>

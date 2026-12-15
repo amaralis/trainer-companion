@@ -205,6 +205,24 @@ namespace trainer_companion.Resources.Strings {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Email.
+        /// </summary>
+        public static string CourseTraineesDataGrid_Header_Email {
+            get {
+                return ResourceManager.GetString("CourseTraineesDataGrid_Header_Email", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Name.
+        /// </summary>
+        public static string CourseTraineesDataGrid_Header_Name {
+            get {
+                return ResourceManager.GetString("CourseTraineesDataGrid_Header_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Hybrid.
         /// </summary>
         public static string CourseType_Hybrid {

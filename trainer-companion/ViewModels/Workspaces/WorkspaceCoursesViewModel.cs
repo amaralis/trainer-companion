@@ -12,13 +12,21 @@ namespace trainer_companion.ViewModels.Workspaces
         private readonly Navigator _navigator;
         private int? _currCourseId = null;
         public AllCoursesViewModel AllCoursesViewModel { get; private set; }
-        public AllTraineesViewModel AllTraineesViewModel { get; private set; }
+        public CourseTraineesViewModel CourseTraineesViewModel { get; private set; }
         public CourseSummaryViewModel CourseSummaryViewModel { get; private set; }
 
         public int? CurrCourseId
         {
             get { return _currCourseId; }
-            set { _currCourseId = value; }
+            set
+            {
+                _currCourseId = value;
+
+                if (value is int newCourseId)
+                {
+                    CourseTraineesViewModel?.CourseId = newCourseId;
+                }
+            }
         }
 
         public WorkspaceCoursesViewModel(Navigator n, int? currCourseId)
@@ -26,8 +34,12 @@ namespace trainer_companion.ViewModels.Workspaces
             _navigator = n;
             CurrCourseId = currCourseId!;
             AllCoursesViewModel = new AllCoursesViewModel(currCourseId);
-            AllTraineesViewModel = new AllTraineesViewModel();
             CourseSummaryViewModel = new CourseSummaryViewModel(null!);
+
+            if (CurrCourseId is int courseId)
+            {
+                CourseTraineesViewModel = new CourseTraineesViewModel(courseId);
+            }
             
             AllCoursesViewModel.NewCourseSelected += OnNewCourseSelected;
         }
@@ -35,6 +47,7 @@ namespace trainer_companion.ViewModels.Workspaces
         private void OnNewCourseSelected(Course c)
         {
             CourseSummaryViewModel.Course = c;
+            CurrCourseId = c.Id;
         }
 
         public async Task InitializeChildrenAsync()
@@ -44,7 +57,7 @@ namespace trainer_companion.ViewModels.Workspaces
 
         public async Task InitializeTraineesListAsync()
         {
-            await AllTraineesViewModel.InitializeAsync();
+            await CourseTraineesViewModel.InitializeAsync();
         }
     }
 }

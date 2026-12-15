@@ -207,4 +207,10 @@
   <data name="AllCoursesDataGrid_Header_TraineeCount" xml:space="preserve">
     <value>Trainees</value>
   </data>
+  <data name="CourseTraineesDataGrid_Header_Name" xml:space="preserve">
+    <value>Name</value>
+  </data>
+  <data name="CourseTraineesDataGrid_Header_Email" xml:space="preserve">
+    <value>Email</value>
+  </data>
 </root>

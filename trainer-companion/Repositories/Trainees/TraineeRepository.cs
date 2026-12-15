@@ -7,19 +7,29 @@ namespace trainer_companion.Repositories.Trainees
     {
         public async Task<List<Trainee>> GetAllTraineesAsync()
         {
-            using var ctx = new Database.AppDbContext();
+            using var context = new Database.AppDbContext();
 
-            return await ctx.Trainees.ToListAsync();
+            return await context.Trainees.ToListAsync();
+        }
+
+        public async Task<List<Trainee>> GetByCourseIdAsync(int courseId)
+        {
+            using var context = new Database.AppDbContext();
+
+            return await context.Trainees
+                .Include(t => t.Courses)
+                .Where(c => c.Id == courseId)
+                .ToListAsync();
         }
 
         public async Task EnrollTraineeAsync(Trainee trainee, int courseId)
         {
-            using var ctx = new Database.AppDbContext();
-            Course course = await ctx.Courses
+            using var context = new Database.AppDbContext();
+            Course course = await context.Courses
                 .SingleAsync(c => c.Id == courseId);
             trainee.Courses.Add(course);
-            ctx.Trainees.Add(trainee);
-            await ctx.SaveChangesAsync();
+            context.Trainees.Add(trainee);
+            await context.SaveChangesAsync();
         }
     }
 }

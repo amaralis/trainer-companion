@@ -1,0 +1,41 @@
+﻿using System.Collections.ObjectModel;
+using trainer_companion.Interfaces;
+using trainer_companion.Models;
+using trainer_companion.MVVM;
+using trainer_companion.Repositories.Trainees;
+
+namespace trainer_companion.ViewModels.Courses
+{
+    internal class CourseTraineesViewModel : ObservableObjectBase, IAsyncInitializable
+    {
+        private TraineeRepository _traineeRepository = new();
+        private int _courseId;
+        public ObservableCollection<Trainee> Trainees = new();
+
+        public int CourseId
+        {
+            get { return _courseId; }
+            set { _courseId = value; }
+        }
+
+        public CourseTraineesViewModel(int courseId)
+        {
+            CourseId = courseId;
+        }
+
+        public async Task InitializeAsync()
+        {
+            await GetTraineesByCourseIdAsync(CourseId);
+        }
+
+        public async Task GetTraineesByCourseIdAsync(int courseId)
+        {
+            List<Trainee> trainees = await _traineeRepository.GetByCourseIdAsync(courseId);
+
+            foreach (Trainee t in trainees)
+            {
+                Trainees.Add(t);
+            }
+        }
+    }
+}
