@@ -21,19 +21,26 @@ namespace trainer_companion.ViewModels.Courses
             set
             {
                 _selectedCourse = value;
+                if (value.Id != SelectedCourseId)
+                {
+                    SelectedCourseId = value.Id;
+                }
                 NewCourseSelected?.Invoke(value);
                 OnPropertyChanged();
             }
         }
 
-
-        public int? SelectedCourseId
+        private int? SelectedCourseId
         {
             get { return _selectedCourseId!; }
             set
             {
-                _selectedCourseId = value;
-                OnPropertyChanged();
+                if (value != _selectedCourseId)
+                {
+                    _selectedCourseId = value;
+                    SelectedCourse = Courses.Single(c => c.Id == value);
+                    OnPropertyChanged();
+                }
             }
         }
 
@@ -61,6 +68,10 @@ namespace trainer_companion.ViewModels.Courses
                     }
                 }
 
+                if (SelectedCourseId == null)
+                {
+                    SelectedCourse = Courses[0];
+                }
             }
             catch (Exception ex)
             {
