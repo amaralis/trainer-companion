@@ -47,17 +47,17 @@
 
             <DataGrid.Columns>
                 <DataGridTextColumn
-                    Header="{x:Static res:Strings.AllCoursesList_Header_Name}"
+                    Header="{x:Static res:Strings.AllCoursesDataGrid_Header_Name}"
                     Binding="{Binding Name}"
                     ElementStyle="{StaticResource CellTextStyle}">
                 </DataGridTextColumn>
                 <DataGridTextColumn
-                    Header="{x:Static res:Strings.AllCoursesList_Header_Institution}"
+                    Header="{x:Static res:Strings.AllCoursesDataGrid_Header_Institution}"
                     Binding="{Binding Institution.Name}"
                     ElementStyle="{StaticResource CellTextStyle}">
                 </DataGridTextColumn>
                 <DataGridTextColumn
-                    Header="{x:Static res:Strings.AllCoursesList_Header_TraineeCount}"
+                    Header="{x:Static res:Strings.AllCoursesDataGrid_Header_TraineeCount}"
                     Binding="{Binding Trainees.Count}"
                     ElementStyle="{StaticResource CellTextStyle}">
                 </DataGridTextColumn>

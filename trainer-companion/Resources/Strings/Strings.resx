@@ -192,16 +192,19 @@
   <data name="CourseGoTo" xml:space="preserve">
     <value>Go To Course</value>
   </data>
-  <data name="Tab_Overview" xml:space="preserve">
+  <data name="CoursesTab_Overview" xml:space="preserve">
     <value>Overview</value>
   </data>
-  <data name="AllCoursesList_Header_Name" xml:space="preserve">
+  <data name="CoursesTab_Trainees" xml:space="preserve">
+    <value>Trainees</value>
+  </data>
+  <data name="AllCoursesDataGrid_Header_Name" xml:space="preserve">
     <value>Name</value>
   </data>
-  <data name="AllCoursesList_Header_Institution" xml:space="preserve">
+  <data name="AllCoursesDataGrid_Header_Institution" xml:space="preserve">
     <value>Institution</value>
   </data>
-  <data name="AllCoursesList_Header_TraineeCount" xml:space="preserve">
+  <data name="AllCoursesDataGrid_Header_TraineeCount" xml:space="preserve">
     <value>Trainees</value>
   </data>
 </root>

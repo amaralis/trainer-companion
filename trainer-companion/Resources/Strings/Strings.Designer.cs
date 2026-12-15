@@ -63,27 +63,27 @@ namespace trainer_companion.Resources.Strings {
         /// <summary>
         ///   Looks up a localized string similar to Institution.
         /// </summary>
-        public static string AllCoursesList_Header_Institution {
+        public static string AllCoursesDataGrid_Header_Institution {
             get {
-                return ResourceManager.GetString("AllCoursesList_Header_Institution", resourceCulture);
+                return ResourceManager.GetString("AllCoursesDataGrid_Header_Institution", resourceCulture);
             }
         }
         
         /// <summary>
         ///   Looks up a localized string similar to Name.
         /// </summary>
-        public static string AllCoursesList_Header_Name {
+        public static string AllCoursesDataGrid_Header_Name {
             get {
-                return ResourceManager.GetString("AllCoursesList_Header_Name", resourceCulture);
+                return ResourceManager.GetString("AllCoursesDataGrid_Header_Name", resourceCulture);
             }
         }
         
         /// <summary>
         ///   Looks up a localized string similar to Trainees.
         /// </summary>
-        public static string AllCoursesList_Header_TraineeCount {
+        public static string AllCoursesDataGrid_Header_TraineeCount {
             get {
-                return ResourceManager.GetString("AllCoursesList_Header_TraineeCount", resourceCulture);
+                return ResourceManager.GetString("AllCoursesDataGrid_Header_TraineeCount", resourceCulture);
             }
         }
         
@@ -174,6 +174,24 @@ namespace trainer_companion.Resources.Strings {
         public static string CourseGoTo {
             get {
                 return ResourceManager.GetString("CourseGoTo", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Overview.
+        /// </summary>
+        public static string CoursesTab_Overview {
+            get {
+                return ResourceManager.GetString("CoursesTab_Overview", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Trainees.
+        /// </summary>
+        public static string CoursesTab_Trainees {
+            get {
+                return ResourceManager.GetString("CoursesTab_Trainees", resourceCulture);
             }
         }
         
@@ -309,15 +327,6 @@ namespace trainer_companion.Resources.Strings {
         public static string InputPrompt_Type {
             get {
                 return ResourceManager.GetString("InputPrompt_Type", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Overview.
-        /// </summary>
-        public static string Tab_Overview {
-            get {
-                return ResourceManager.GetString("Tab_Overview", resourceCulture);
             }
         }
     }
