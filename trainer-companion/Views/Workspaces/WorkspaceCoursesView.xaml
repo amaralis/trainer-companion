@@ -28,7 +28,16 @@
             </TabItem>
 
             <TabItem Header="{x:Static res:Strings.CoursesTab_Trainees}">
-                
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="2*" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    
+                    <UserControl
+                        Grid.Column="0"
+                        Content="{Binding AllTraineesViewModel}"/>
+                </Grid>
             </TabItem>
         </TabControl>
     </Grid>

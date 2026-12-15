@@ -3,6 +3,7 @@ using trainer_companion.Models;
 using trainer_companion.MVVM;
 using trainer_companion.Navigation;
 using trainer_companion.ViewModels.Courses;
+using trainer_companion.ViewModels.Trainees;
 
 namespace trainer_companion.ViewModels.Workspaces
 {
@@ -11,6 +12,7 @@ namespace trainer_companion.ViewModels.Workspaces
         private readonly Navigator _navigator;
         private int? _currCourseId = null;
         public AllCoursesViewModel AllCoursesViewModel { get; private set; }
+        public AllTraineesViewModel AllTraineesViewModel { get; private set; }
         public CourseSummaryViewModel CourseSummaryViewModel { get; private set; }
 
         public int? CurrCourseId
@@ -24,6 +26,7 @@ namespace trainer_companion.ViewModels.Workspaces
             _navigator = n;
             CurrCourseId = currCourseId!;
             AllCoursesViewModel = new AllCoursesViewModel(currCourseId);
+            AllTraineesViewModel = new AllTraineesViewModel();
             CourseSummaryViewModel = new CourseSummaryViewModel(null!);
             
             AllCoursesViewModel.NewCourseSelected += OnNewCourseSelected;
@@ -37,6 +40,11 @@ namespace trainer_companion.ViewModels.Workspaces
         public async Task InitializeChildrenAsync()
         {
             await AllCoursesViewModel.InitializeAsync();
+        }
+
+        public async Task InitializeTraineesListAsync()
+        {
+            await AllTraineesViewModel.InitializeAsync();
         }
     }
 }
