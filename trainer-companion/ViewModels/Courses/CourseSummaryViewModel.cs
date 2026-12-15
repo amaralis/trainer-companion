@@ -15,7 +15,7 @@ namespace trainer_companion.ViewModels.Courses
             set
             {
                 _course = value;
-                TraineeCount = value?.Trainees.Count.ToString()!;
+                TraineeCount = string.Format(Strings.CourseTraineeCount, value?.Trainees.Count.ToString()!);
                 OnPropertyChanged();
             }
         }
