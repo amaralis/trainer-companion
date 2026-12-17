@@ -1,10 +1,11 @@
 ﻿using System.Collections.ObjectModel;
+using System.Diagnostics;
 using trainer_companion.Interfaces;
 using trainer_companion.Models;
 using trainer_companion.MVVM;
 using trainer_companion.Repositories.Trainees;
 
-namespace trainer_companion.ViewModels.Courses
+namespace trainer_companion.ViewModels.Trainees
 {
     internal class CourseTraineesViewModel : ObservableObjectBase, IAsyncInitializable
     {
@@ -30,11 +31,25 @@ namespace trainer_companion.ViewModels.Courses
 
         public async Task GetTraineesByCourseIdAsync(int courseId)
         {
-            List<Trainee> trainees = await _traineeRepository.GetByCourseIdAsync(courseId);
+            Trainees.Clear();
+            IsLoading = true;
 
-            foreach (Trainee t in trainees)
+            try
             {
-                Trainees.Add(t);
+                List<Trainee> trainees = await _traineeRepository.GetByCourseIdAsync(courseId);
+
+                foreach (Trainee t in trainees)
+                {
+                    Trainees.Add(t);
+                }
+            }
+            catch (Exception ex)
+            {
+                Trace.WriteLine($"Error occurred while fetching trainees for course with id {courseId}: {ex}");
+            }
+            finally
+            {
+                IsLoading = false;
             }
         }
     }

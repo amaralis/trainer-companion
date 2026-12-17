@@ -7,7 +7,7 @@ using trainer_companion.Navigation;
 using trainer_companion.Repositories.Courses;
 using trainer_companion.ViewModels.Workspaces;
 
-namespace trainer_companion.ViewModels.Courses
+namespace trainer_companion.ViewModels.Trainees
 {
     internal class CourseCardViewModel : ObservableObjectBase
     {

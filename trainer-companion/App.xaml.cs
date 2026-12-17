@@ -6,7 +6,7 @@ using trainer_companion.Resources.Strings;
 using trainer_companion.ViewModels;
 using trainer_companion.Configuration;
 using trainer_companion.ViewModels.Institutions;
-using trainer_companion.ViewModels.Courses;
+using trainer_companion.ViewModels.Trainees;
 using trainer_companion.ViewModels.Trainees;
 using trainer_companion.Models;
 using System.Diagnostics;
@@ -56,7 +56,7 @@ namespace trainer_companion
                 //Trace.WriteLine($"Navigating to CreateCourseViewModel with Institution: {institution.Name}");
                 //await navigator.GoToAsync(new CreateCourseViewModel(institution));
 
-                //var _course = await context.Courses
+                //var _course = await context.Trainees
                 //    .SingleAsync(c => c.Id == 2);
                 //Trace.WriteLine($"Navigating to EnrollNewTraineeViewModel with Course: {_course.Name}");
                 //await navigator.GoToAsync(new EnrollNewTraineeViewModel(_course));

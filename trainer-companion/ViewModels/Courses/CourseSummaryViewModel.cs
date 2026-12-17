@@ -2,7 +2,7 @@
 using trainer_companion.MVVM;
 using trainer_companion.Resources.Strings;
 
-namespace trainer_companion.ViewModels.Courses
+namespace trainer_companion.ViewModels.Trainees
 {
     internal class CourseSummaryViewModel : ObservableObjectBase
     {

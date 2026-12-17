@@ -11,7 +11,7 @@
              xmlns:vinstitutions="clr-namespace:trainer_companion.Views.Institutions"
              xmlns:vminstitutions="clr-namespace:trainer_companion.ViewModels.Institutions"
              xmlns:vcourses="clr-namespace:trainer_companion.Views.Courses"
-             xmlns:vmcourses="clr-namespace:trainer_companion.ViewModels.Courses"
+             xmlns:vmcourses="clr-namespace:trainer_companion.ViewModels.Trainees"
              xmlns:vnotes="clr-namespace:trainer_companion.Views.Notes"
              xmlns:vmnotes="clr-namespace:trainer_companion.ViewModels.Notes"
              xmlns:vworkspaces="clr-namespace:trainer_companion.Views.Workspaces"
@@ -82,6 +82,9 @@
             </DataTemplate>
             <DataTemplate DataType="{x:Type vmcourses:EditCourseViewModel}">
                 <vcourses:EditCourseView />
+            </DataTemplate>
+            <DataTemplate DataType="{x:Type vmtrainees:CourseTraineesViewModel}">
+                <vtrainees:CourseTraineesView />
             </DataTemplate>
 
             <!-- Workspace Templates -->

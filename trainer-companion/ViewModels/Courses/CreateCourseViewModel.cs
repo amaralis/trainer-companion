@@ -8,7 +8,7 @@ using trainer_companion.MVVM;
 using trainer_companion.Repositories.Courses;
 using trainer_companion.Resources.Strings;
 
-namespace trainer_companion.ViewModels.Courses
+namespace trainer_companion.ViewModels.Trainees
 {
     internal class CreateCourseViewModel : ObservableObjectBase
     {
@@ -28,7 +28,7 @@ namespace trainer_companion.ViewModels.Courses
         public event Action? CourseAddCancelled;
 
         /// <summary>
-        /// Courses can only be created within an <see cref="Institution"/>
+        /// Trainees can only be created within an <see cref="Institution"/>
         /// </summary>
         /// <param name="institution"></param>
         [SetsRequiredMembers]

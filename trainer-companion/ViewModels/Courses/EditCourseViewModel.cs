@@ -8,7 +8,7 @@ using trainer_companion.Repositories.Courses;
 using System.Diagnostics;
 using System.Diagnostics.CodeAnalysis;
 
-namespace trainer_companion.ViewModels.Courses
+namespace trainer_companion.ViewModels.Trainees
 {
     /// <summary>
     /// Provides properties and commands for editing a _course.

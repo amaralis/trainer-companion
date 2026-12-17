@@ -5,7 +5,7 @@ using trainer_companion.Models;
 using trainer_companion.MVVM;
 using trainer_companion.Repositories.Courses;
 
-namespace trainer_companion.ViewModels.Courses
+namespace trainer_companion.ViewModels.Trainees
 {
     internal class AllCoursesViewModel : ObservableObjectBase, IAsyncInitializable
     {

@@ -5,7 +5,7 @@
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
     xmlns:local="clr-namespace:trainer_companion.Views.Courses"
     xmlns:v="clr-namespace:trainer_companion.Views.Courses"
-    xmlns:vm="clr-namespace:trainer_companion.ViewModels.Courses"
+    xmlns:vm="clr-namespace:trainer_companion.ViewModels.Trainees"
     xmlns:res="clr-namespace:trainer_companion.Resources.Strings"
     mc:Ignorable="d" 
     d:DataContext="{d:DesignInstance Type=vm:CourseCardViewModel}"

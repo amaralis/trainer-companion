@@ -10,8 +10,8 @@ using trainer_companion.Database;
 namespace trainer_companion.Migrations;
 
 [DbContext(typeof(AppDbContext))]
-[Migration("20261202115915_InitialCreate")]
-partial class _20261202115915_InitialCreate
+[Migration("20261217115430_InitialCreate")]
+partial class _20261217115430_InitialCreate
 {
     /// <inheritdoc />
     protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -43,7 +43,7 @@ partial class _20261202115915_InitialCreate
                 b.Property<int>("InstitutionId")
                     .HasColumnType("INTEGER");
 
-                b.Property<string>("NoteContent")
+                b.Property<string>("Name")
                     .IsRequired()
                     .HasColumnType("TEXT");
 
@@ -70,7 +70,7 @@ partial class _20261202115915_InitialCreate
                     .IsRequired()
                     .HasColumnType("TEXT");
 
-                b.Property<string>("NoteContent")
+                b.Property<string>("Name")
                     .IsRequired()
                     .HasColumnType("TEXT");
 
@@ -106,14 +106,11 @@ partial class _20261202115915_InitialCreate
                     .ValueGeneratedOnAdd()
                     .HasColumnType("INTEGER");
 
-                b.Property<int>("CourseId")
-                    .HasColumnType("INTEGER");
-
                 b.Property<string>("Email")
                     .IsRequired()
                     .HasColumnType("TEXT");
 
-                b.Property<string>("NoteContent")
+                b.Property<string>("Name")
                     .IsRequired()
                     .HasColumnType("TEXT");
 

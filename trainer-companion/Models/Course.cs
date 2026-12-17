@@ -7,7 +7,7 @@ namespace trainer_companion.Models
     /// <summary>
     /// Represents a _course offered by an institution.
     /// </summary>
-    /// <remarks>Courses are associated with institutions and contain collections of enrolled
+    /// <remarks>Trainees are associated with institutions and contain collections of enrolled
     /// trainees.
     /// </remarks>
     internal class Course
