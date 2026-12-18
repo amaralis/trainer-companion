@@ -10,17 +10,23 @@
     d:DataContext="{d:DesignInstance Type=vm:AllTraineesViewModel}"
     d:DesignHeight="450" d:DesignWidth="800">
     <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="2*" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+        
         <DataGrid
-             x:Name="CourseTraineesDataGrid"
-             CellStyle="{StaticResource GridCellStyle}"
-             AutoGenerateColumns="false"
-             CanUserAddRows="false"
-             IsReadOnly="True"
-             SelectionUnit="FullRow"
-             SelectionMode="Single"
-             HorizontalAlignment="Left"
-             GridLinesVisibility="Horizontal"
-             ItemsSource="{Binding Trainees}">
+            Grid.Column="0"
+            x:Name="CourseTraineesDataGrid"
+            CellStyle="{StaticResource GridCellStyle}"
+            AutoGenerateColumns="false"
+            CanUserAddRows="false"
+            IsReadOnly="True"
+            SelectionUnit="FullRow"
+            SelectionMode="Single"
+            HorizontalAlignment="Left"
+            GridLinesVisibility="Horizontal"
+            ItemsSource="{Binding Trainees}">
             <DataGrid.Resources>
                 <Style TargetType="TextBlock"
                     x:Key="CellTextStyle">
@@ -42,5 +48,21 @@
                 </DataGridTextColumn>
             </DataGrid.Columns>
         </DataGrid>
+
+        <DockPanel
+            Grid.Column="1"
+            LastChildFill="True" >
+            <Button
+                DockPanel.Dock="Top"
+                HorizontalAlignment="Right"
+                Content="{x:Static res:Strings.Button_EnrollTrainee}"
+                Command="{Binding ShowCreateInstitutionPaneCommand}" />
+
+
+            <ContentControl
+                Grid.Column="1"
+                Name="CurrentPaneControl"
+                Content="{Binding Trainees}" />
+        </DockPanel>
     </Grid>
 </ContentControl>

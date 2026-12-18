@@ -151,7 +151,7 @@ namespace trainer_companion.Resources.Strings {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Enroll.
+        ///   Looks up a localized string similar to Enroll New Trainee.
         /// </summary>
         public static string Button_EnrollTrainee {
             get {
@@ -174,6 +174,15 @@ namespace trainer_companion.Resources.Strings {
         public static string CourseGoTo {
             get {
                 return ResourceManager.GetString("CourseGoTo", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Courses.
+        /// </summary>
+        public static string CoursesTab_List {
+            get {
+                return ResourceManager.GetString("CoursesTab_List", resourceCulture);
             }
         }
         

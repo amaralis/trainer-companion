@@ -11,7 +11,7 @@
     d:DesignHeight="450" d:DesignWidth="800">
     <Grid>
         <TabControl>
-            <TabItem Header="{x:Static res:Strings.CoursesTab_Overview}">
+            <TabItem Header="{x:Static res:Strings.CoursesTab_List}">
                 <Grid>
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="2*" />
@@ -21,10 +21,13 @@
                     <UserControl
                         Grid.Column="0"
                         Content="{Binding AllCoursesViewModel}"/>
-                    <UserControl
-                        Grid.Column="1"
-                        Content="{Binding CourseSummaryViewModel}"/>
                 </Grid>
+                
+            </TabItem>
+            <TabItem Header="{x:Static res:Strings.CoursesTab_Overview}">
+                <UserControl
+                    Grid.Column="1"
+                    Content="{Binding CourseSummaryViewModel}"/>
             </TabItem>
 
             <TabItem Header="{x:Static res:Strings.CoursesTab_Trainees}">

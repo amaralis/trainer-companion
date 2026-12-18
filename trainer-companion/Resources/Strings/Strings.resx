@@ -121,7 +121,7 @@
     <value>Create Institution</value>
   </data>
   <data name="Button_EnrollTrainee" xml:space="preserve">
-    <value>Enroll</value>
+    <value>Enroll New Trainee</value>
   </data>
   <data name="Button_CreateCourse" xml:space="preserve">
     <value>Create Course</value>
@@ -194,6 +194,9 @@
   </data>
   <data name="CoursesTab_Overview" xml:space="preserve">
     <value>Overview</value>
+  </data>
+  <data name="CoursesTab_List" xml:space="preserve">
+    <value>Courses</value>
   </data>
   <data name="CoursesTab_Trainees" xml:space="preserve">
     <value>Trainees</value>

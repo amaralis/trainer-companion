@@ -1,5 +1,7 @@
 ﻿using System.Collections.ObjectModel;
 using System.Diagnostics;
+using System.Windows.Input;
+using trainer_companion.Commands;
 using trainer_companion.Interfaces;
 using trainer_companion.Models;
 using trainer_companion.MVVM;
@@ -52,5 +54,6 @@ namespace trainer_companion.ViewModels.Trainees
                 IsLoading = false;
             }
         }
+
     }
 }
