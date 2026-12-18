@@ -89,6 +89,9 @@
             <DataTemplate DataType="{x:Type vmcourses:CourseManagementViewModel}">
                 <vcourses:CourseManagementView />
             </DataTemplate>
+            <DataTemplate DataType="{x:Type vmcourses:CourseOverviewViewModel}">
+                <vcourses:CourseOverviewView />
+            </DataTemplate>
 
             <!-- Workspace Templates -->
             

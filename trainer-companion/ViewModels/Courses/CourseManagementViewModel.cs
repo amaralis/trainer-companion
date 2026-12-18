@@ -5,25 +5,26 @@ namespace trainer_companion.ViewModels.Courses
 {
     internal class CourseManagementViewModel : ObservableObjectBase, IAsyncChildrenInitializable
     {
-		private CourseSummaryViewModel? _courseSummaryViewModel;
+		private CourseOverviewViewModel? _courseOverviewViewModel;
 
-		public CourseSummaryViewModel CourseSummaryViewModel
+		public CourseOverviewViewModel CourseOverviewViewModel
 		{
-			get { return _courseSummaryViewModel!; }
-			set {
-                _courseSummaryViewModel = value;
+			get { return _courseOverviewViewModel!; }
+			set
+            {
+                _courseOverviewViewModel = value;
                 OnPropertyChanged();
             }
 		}
 
 		public CourseManagementViewModel(int courseId)
 		{
-			CourseSummaryViewModel = new CourseSummaryViewModel(courseId);
+			CourseOverviewViewModel = new CourseOverviewViewModel(courseId);
         }
 
         public async Task InitializeChildrenAsync()
         {
-            await CourseSummaryViewModel.InitializeAsync();
+            await CourseOverviewViewModel.InitializeAsync();
         }
     }
 }

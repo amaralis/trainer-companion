@@ -12,7 +12,7 @@
             <TabItem Header="{x:Static res:Strings.CoursesTab_Overview}">
                 <UserControl
                 Grid.Column="1"
-                Content="{Binding CourseSummaryViewModel, Mode=TwoWay}"/>
+                Content="{Binding CourseOverviewViewModel, Mode=TwoWay}"/>
             </TabItem>
 
             <TabItem Header="{x:Static res:Strings.CoursesTab_Trainees}">
