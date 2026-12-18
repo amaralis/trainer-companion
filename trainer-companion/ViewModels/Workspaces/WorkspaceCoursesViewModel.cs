@@ -1,65 +1,81 @@
 ﻿using trainer_companion.Interfaces;
-using trainer_companion.Models;
 using trainer_companion.MVVM;
 using trainer_companion.Navigation;
-using trainer_companion.ViewModels.Trainees;
-using trainer_companion.ViewModels.Trainees;
+using trainer_companion.ViewModels.Courses;
 
 namespace trainer_companion.ViewModels.Workspaces
 {
     internal class WorkspaceCoursesViewModel : ObservableObjectBase, IAsyncChildrenInitializable
     {
         private readonly Navigator _navigator;
-        private int? _currCourseId = null;
-        public AllCoursesViewModel AllCoursesViewModel { get; private set; }
-        public CourseTraineesViewModel CourseTraineesViewModel { get; private set; }
-        public CourseSummaryViewModel CourseSummaryViewModel { get; private set; }
+        private ObservableObjectBase? _currentPane;
 
-        public int? CurrCourseId
+        public ObservableObjectBase CurrentPane
         {
-            get { return _currCourseId; }
+            get { return _currentPane!; }
             set
             {
-                _currCourseId = value;
+                _currentPane = value;
+                OnPropertyChanged();
+            }
+        }
+        private int _selectedTabIndex;
 
-                if (value is int newCourseId)
+        public int SelectedTabIndex
+        {
+            get { return _selectedTabIndex; }
+            set
+            {
+                if (_selectedTabIndex == value)
                 {
-                    CourseTraineesViewModel?.CourseId = newCourseId;
+                    return;
                 }
+
+                _selectedTabIndex = value;
+                OnPropertyChanged();
             }
         }
 
-        public WorkspaceCoursesViewModel(Navigator n, int? currCourseId)
+        /// <summary>
+        /// This workspace always displays either the courses list pane, or a single course management pane.
+        /// </summary>
+        /// <param name="n"></param>
+        /// <param name="courseId"></param>
+        public WorkspaceCoursesViewModel(Navigator n, int? courseId)
         {
             _navigator = n;
-            CurrCourseId = currCourseId!;
-            AllCoursesViewModel = new AllCoursesViewModel(currCourseId);
-            CourseSummaryViewModel = new CourseSummaryViewModel(null!);
 
-            if (CurrCourseId is int courseId)
+            if (courseId is int cId)
             {
-                CourseTraineesViewModel = new CourseTraineesViewModel(courseId);
+                CurrentPane = new CourseManagementViewModel(cId);
             }
-            
-            AllCoursesViewModel.NewCourseSelected += OnNewCourseSelected;
+            else
+            {
+                CurrentPane = new AllCoursesViewModel();
+                ((AllCoursesViewModel)CurrentPane).NewCourseSelected += OnNewCourseSelected;
+            }
         }
 
-        private async void OnNewCourseSelected(Course c)
+        private async void OnNewCourseSelected(int courseId) // A new course can only be selected from the all courses list. Always instantiate new viewmodel when switching views or tabs.
         {
-            CourseSummaryViewModel.Course = c;
-            CurrCourseId = c.Id;
-            CourseTraineesViewModel = new CourseTraineesViewModel(c.Id);
-            await InitializeTraineesListAsync(c.Id);
+            CurrentPane = new CourseManagementViewModel(courseId);
+            await ((CourseManagementViewModel)CurrentPane).InitializeChildrenAsync();
         }
 
+        /// <summary>
+        /// This workspace will always display either the courses list, or the course overview tab when navigated to.
+        /// </summary>
+        /// <returns></returns>
         public async Task InitializeChildrenAsync()
         {
-            await AllCoursesViewModel.InitializeAsync();
-        }
-
-        public async Task InitializeTraineesListAsync(int courseId)
-        {
-            await CourseTraineesViewModel.GetTraineesByCourseIdAsync(courseId);
+            if (CurrentPane is AllCoursesViewModel acvm)
+            {
+                await acvm.InitializeAsync();
+            }
+            else if (CurrentPane is CourseManagementViewModel csvm)
+            {
+                await csvm.InitializeChildrenAsync();
+            }
         }
     }
 }

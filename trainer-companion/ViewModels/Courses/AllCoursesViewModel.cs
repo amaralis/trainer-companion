@@ -5,15 +5,15 @@ using trainer_companion.Models;
 using trainer_companion.MVVM;
 using trainer_companion.Repositories.Courses;
 
-namespace trainer_companion.ViewModels.Trainees
+namespace trainer_companion.ViewModels.Courses
 {
     internal class AllCoursesViewModel : ObservableObjectBase, IAsyncInitializable
     {
         private CourseRepository _courseRepository = new CourseRepository();
-        public ObservableCollection<Course> Courses { get; } = new();
         private int? _selectedCourseId;
-        private Course? _selectedCourse = null;
-        public Action<Course>? NewCourseSelected { get; set; }
+        public ObservableCollection<Course> Courses { get; } = new();
+        public Action<int>? NewCourseSelected { get; set; }
+        private Course? _selectedCourse;
 
         public Course SelectedCourse
         {
@@ -21,14 +21,10 @@ namespace trainer_companion.ViewModels.Trainees
             set
             {
                 _selectedCourse = value;
-                if (value.Id != SelectedCourseId)
-                {
-                    SelectedCourseId = value.Id;
-                }
-                NewCourseSelected?.Invoke(value);
-                OnPropertyChanged();
+                SelectedCourseId = _selectedCourse.Id;
             }
         }
+
 
         private int? SelectedCourseId
         {
@@ -38,18 +34,15 @@ namespace trainer_companion.ViewModels.Trainees
                 if (value != _selectedCourseId)
                 {
                     _selectedCourseId = value;
-                    if (Courses.Count > 0)
+
+                    if (_selectedCourseId is int scId)
                     {
-                        SelectedCourse = Courses.Single(c => c.Id == value);
+                        NewCourseSelected?.Invoke(scId);
                     }
+
                     OnPropertyChanged();
                 }
             }
-        }
-
-        public AllCoursesViewModel(int? cId)
-        {
-            if (cId != null) SelectedCourseId = cId;
         }
 
         public async Task InitializeAsync()
@@ -65,16 +58,16 @@ namespace trainer_companion.ViewModels.Trainees
                 {
                     Courses.Add(c);
 
-                    if (c.Id == SelectedCourseId)
-                    {
-                        SelectedCourse = c;
-                    }
+                    //if (c.Id == SelectedCourseId)
+                    //{
+                    //    SelectedCourse = c;
+                    //}
                 }
 
-                if (SelectedCourseId == null && Courses.Count > 0) // TODO: Handle empty list
-                {
-                    SelectedCourse = Courses[0];
-                }
+                //if (SelectedCourseId == null && Courses.Count > 0) // TODO: Handle empty list
+                //{
+                //    SelectedCourse = Courses[0];
+                //}
             }
             catch (Exception ex)
             {

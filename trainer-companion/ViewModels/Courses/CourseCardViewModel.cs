@@ -7,7 +7,7 @@ using trainer_companion.Navigation;
 using trainer_companion.Repositories.Courses;
 using trainer_companion.ViewModels.Workspaces;
 
-namespace trainer_companion.ViewModels.Trainees
+namespace trainer_companion.ViewModels.Courses
 {
     internal class CourseCardViewModel : ObservableObjectBase
     {
@@ -22,7 +22,7 @@ namespace trainer_companion.ViewModels.Trainees
         public event Action<CourseCardViewModel>? CourseDeleted;
         public Course Course
         {
-            get { return _course; }
+            get { return _course!; }
             set
             {
                 _course = value;

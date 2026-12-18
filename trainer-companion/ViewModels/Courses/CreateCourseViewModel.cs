@@ -8,7 +8,7 @@ using trainer_companion.MVVM;
 using trainer_companion.Repositories.Courses;
 using trainer_companion.Resources.Strings;
 
-namespace trainer_companion.ViewModels.Trainees
+namespace trainer_companion.ViewModels.Courses
 {
     internal class CreateCourseViewModel : ObservableObjectBase
     {

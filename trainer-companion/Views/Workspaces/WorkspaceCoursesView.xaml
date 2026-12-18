@@ -10,39 +10,9 @@
     d:DataContext="{d:DesignInstance Type=vm:WorkspaceCoursesViewModel}"
     d:DesignHeight="450" d:DesignWidth="800">
     <Grid>
-        <TabControl>
-            <TabItem Header="{x:Static res:Strings.CoursesTab_List}">
-                <Grid>
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="2*" />
-                        <ColumnDefinition Width="*" />
-                    </Grid.ColumnDefinitions>
-
-                    <UserControl
-                        Grid.Column="0"
-                        Content="{Binding AllCoursesViewModel}"/>
-                </Grid>
-                
-            </TabItem>
-            <TabItem Header="{x:Static res:Strings.CoursesTab_Overview}">
-                <UserControl
-                    Grid.Column="1"
-                    Content="{Binding CourseSummaryViewModel}"/>
-            </TabItem>
-
-            <TabItem Header="{x:Static res:Strings.CoursesTab_Trainees}">
-                <Grid>
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="2*" />
-                        <ColumnDefinition Width="*" />
-                    </Grid.ColumnDefinitions>
-                    
-                    <UserControl
-                        Grid.Column="0"
-                        Content="{Binding CourseTraineesViewModel}"/>
-                    
-                </Grid>
-            </TabItem>
-        </TabControl>
+        <Grid>
+            <UserControl
+                Content="{Binding CurrentPane}"/>
+        </Grid>
     </Grid>
 </ContentControl>

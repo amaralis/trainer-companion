@@ -5,7 +5,7 @@ using trainer_companion.Commands;
 using trainer_companion.Models;
 using trainer_companion.MVVM;
 using trainer_companion.Navigation;
-using trainer_companion.ViewModels.Trainees;
+using trainer_companion.ViewModels.Courses;
 
 namespace trainer_companion.ViewModels.Institutions
 {
