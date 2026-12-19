@@ -1,5 +1,5 @@
 ﻿using System.Diagnostics;
-using trainer_companion.Models;
+using trainer_companion.dto;
 using trainer_companion.MVVM;
 using trainer_companion.Repositories.Courses;
 using trainer_companion.Resources.Strings;
@@ -9,29 +9,32 @@ namespace trainer_companion.ViewModels.Courses
     internal class CourseOverviewViewModel : ObservableObjectBase
     {
         private readonly CourseRepository _courseRepository = new();
-        private Course? _course;
-        private string? _traineeCount;
+        private CourseOverviewData _courseOverviewData;
         private int _courseId;
-        public Course Course
+        private string _traineeCountDisplay;
+        public string TraineeCountDisplay
         {
-            get { return _course!; }
+            get { return _traineeCountDisplay; }
             set
             {
-                _course = value;
-                if (value != null)
-                {
-                    _courseId = value.Id;
-                    TraineeCount = string.Format(Strings.CourseTraineeCount, value?.Trainees.Count.ToString());
-                }
+                _traineeCountDisplay = string.Format(Strings.CourseTraineeCount, value.ToString());
                 OnPropertyChanged();
             }
         }
-        public string TraineeCount
+
+        public CourseOverviewData CourseOverviewData
         {
-            get { return _traineeCount!; }
+            get { return _courseOverviewData; }
             set
             {
-                _traineeCount = value;
+                _courseOverviewData = value;
+
+                if (value != null)
+                {
+                    _courseId = value.Course.Id;
+                    TraineeCountDisplay = value.TraineeCount.ToString();
+                }
+
                 OnPropertyChanged();
             }
         }
@@ -47,15 +50,40 @@ namespace trainer_companion.ViewModels.Courses
 
             try
             {
-                Course? c = await _courseRepository.GetCourseByIdWithTraineesAsync(_courseId);
+                CourseOverviewData? cod = await _courseRepository.GetOverviewDataAsync(_courseId);
 
-                if (c == null)
+                if (cod == null)
                 {
                     Trace.WriteLine($"Could not find course with id {_courseId}.");
                 }
                 else
                 {
-                    Course = c;
+                    CourseOverviewData = cod;
+                }
+            }
+            catch (Exception ex)
+            {
+                Trace.WriteLine($"Error occurred while fetching course with id {_courseId}: {ex}");
+            }
+
+            IsLoading = false;
+        }
+
+        public async Task UpdateCourseOverviewData()
+        {
+            IsLoading = true;
+
+            try
+            {
+                CourseOverviewData? cod = await _courseRepository.GetOverviewDataAsync(_courseId);
+
+                if (cod == null)
+                {
+                    Trace.WriteLine($"Could not find course with id {_courseId}.");
+                }
+                else
+                {
+                    CourseOverviewData = cod;
                 }
             }
             catch (Exception ex)

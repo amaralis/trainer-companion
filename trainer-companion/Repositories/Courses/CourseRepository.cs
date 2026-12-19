@@ -1,5 +1,6 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using trainer_companion.Database;
+using trainer_companion.dto;
 using trainer_companion.Models;
 
 namespace trainer_companion.Repositories.Courses
@@ -21,12 +22,22 @@ namespace trainer_companion.Repositories.Courses
             return await context.Courses.SingleAsync(c => c.Id == id);
         }
         
-        public async Task<Course?> GetCourseByIdWithTraineesAsync(int id)
+        /// <summary>
+        /// Returns an object where Course is the requested <see cref="Course" /> and TraineeCount is the number of <see cref="Trainee"/>s enrolled.
+        /// </summary>
+        /// <param name="cId"></param>
+        /// <returns></returns>
+        public async Task<CourseOverviewData?> GetOverviewDataAsync(int cId)
         {
             using var context = new AppDbContext(); // Dispose of the context is handled by the 'using' statement, which ensures that resources are released when the block is exited.
             return await context.Courses
-                .Include(c => c.Trainees)
-                .SingleAsync(c => c.Id == id);
+                .Where(c => c.Id == cId)
+                .Select(c => new CourseOverviewData
+                {
+                    Course = c,
+                    TraineeCount = c.Trainees.Count
+                })
+                .FirstOrDefaultAsync();
         }
 
         public async Task<Course> SaveCourseAsync(Course course)

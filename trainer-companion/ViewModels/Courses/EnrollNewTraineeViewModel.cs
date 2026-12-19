@@ -10,11 +10,12 @@ namespace trainer_companion.ViewModels.Courses
 {
     class EnrollNewTraineeViewModel : ObservableObjectBase
     {
-        private readonly CourseRepository _courseRepository = new(); // Repository for managing trainee data.
+        private readonly CourseRepository _courseRepository = new();
         private int _courseId;
         public string Name { get; set; } = String.Empty; // The name of the trainee to be created.
         public string Email { get; set; } = String.Empty; // The email address of the trainee to be created.
-        public ICommand AddTraineeCommand { get; } // Command to trigger the addition of a new trainee.
+        public ICommand AddTraineeCommand { get; }
+        public Action NewTraineeEnrolled;
 
         [SetsRequiredMembers]
         public EnrollNewTraineeViewModel(int courseId)
@@ -30,6 +31,7 @@ namespace trainer_companion.ViewModels.Courses
             try
             {
                 await _courseRepository.EnrollNewTraineeAsync(trainee, _courseId);
+                NewTraineeEnrolled?.Invoke();
             }
             catch (Exception ex)
             {

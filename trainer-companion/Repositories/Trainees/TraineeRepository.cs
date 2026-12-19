@@ -17,8 +17,7 @@ namespace trainer_companion.Repositories.Trainees
             using var context = new Database.AppDbContext();
 
             return await context.Trainees
-                .Include(t => t.Courses)
-                .Where(c => c.Id == courseId)
+                .Where(t => t.Courses.Any(c => c.Id == courseId))
                 .ToListAsync();
         }
     }

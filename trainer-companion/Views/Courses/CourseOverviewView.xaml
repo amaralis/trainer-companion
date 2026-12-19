@@ -12,9 +12,9 @@
     <Grid>        
         <StackPanel
             Grid.Row="1">
-            <TextBlock Text="{Binding Path=Course.Name, Mode=OneWay}"/>
-            <TextBlock Text="{Binding Path=TraineeCount, Mode=OneWay}"/>
-            <TextBlock Text="{Binding Path=Course.TypeDisplayName, Mode=OneWay}"/>
+            <TextBlock Text="{Binding Path=CourseOverviewData.Course.Name, Mode=OneWay}"/>
+            <TextBlock Text="{Binding Path=TraineeCountDisplay, Mode=OneWay}"/>
+            <TextBlock Text="{Binding Path=CourseOverviewData.Course.TypeDisplayName, Mode=OneWay}"/>
         </StackPanel>
     </Grid>
 </ContentControl>

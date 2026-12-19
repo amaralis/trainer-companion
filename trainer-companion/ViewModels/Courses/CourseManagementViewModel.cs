@@ -1,11 +1,9 @@
 ﻿using System.Collections.ObjectModel;
-using System.Diagnostics;
 using System.Windows.Input;
 using trainer_companion.Commands;
 using trainer_companion.Interfaces;
 using trainer_companion.Models;
 using trainer_companion.MVVM;
-using trainer_companion.Repositories.Trainees;
 using trainer_companion.ViewModels.Trainees;
 
 namespace trainer_companion.ViewModels.Courses
@@ -17,11 +15,26 @@ namespace trainer_companion.ViewModels.Courses
         private ObservableCollection<Trainee> _courseTrainees;
         private CourseTraineesViewModel _courseTraineesViewModel;
         private bool _isTraineesTabSelected;
+        private bool _isOverviewTabSelected;
         private int _courseId;
         private bool _isEnrollingTrainee;
         public ICommand ViewAllCoursesCommand { get; private set; }
         public ICommand EnrollTraineeCommand { get; private set; }
         public Action ViewAllCoursesClicked { get; set; }
+
+        public bool IsOverviewTabSelected
+        {
+            get { return _isOverviewTabSelected; }
+            set
+            {
+                _isOverviewTabSelected = value;
+
+                if (value)
+                {
+                    OnOverviewTabSelected();
+                }
+            }
+        }
 
         public CourseTraineesViewModel CourseTraineesViewModel
         {
@@ -46,16 +59,6 @@ namespace trainer_companion.ViewModels.Courses
             set
             {
                 _isEnrollingTrainee = value;
-                OnPropertyChanged();
-            }
-        }
-
-        public ObservableCollection<Trainee> CourseTrainees
-        {
-            get { return _courseTrainees; }
-            set
-            {
-                _courseTrainees = value;
                 OnPropertyChanged();
             }
         }
@@ -86,12 +89,16 @@ namespace trainer_companion.ViewModels.Courses
 		public CourseManagementViewModel(int courseId)
 		{
             _courseId = courseId;
-            CourseTrainees = new ObservableCollection<Trainee>();
+
             CourseTraineesViewModel = new(courseId);
             _ = CourseTraineesViewModel.InitializeAsync();
+
 			CourseOverviewViewModel = new CourseOverviewViewModel(courseId);
             _ = CourseOverviewViewModel.InitializeAsync();
+
             EnrollNewTraineeViewModel = new(courseId);
+            EnrollNewTraineeViewModel.NewTraineeEnrolled += OnNewTraineeEnrolled;
+
             ViewAllCoursesCommand = new BtnClickNoArgsRelayCommand(OnViewAllCoursesClicked);
             EnrollTraineeCommand = new BtnClickNoArgsRelayCommand(OnEnrollTraineeClicked);
         }
@@ -108,28 +115,24 @@ namespace trainer_companion.ViewModels.Courses
 
         public async void OnTraineesTabSelected()
         {
-            TraineeRepository tr = new();
-            CourseTrainees.Clear();
+            await CourseTraineesViewModel.UpdateTrainees();
+        }
 
-            try
-            {
-                List<Trainee> lt = await tr.GetByCourseIdAsync(_courseId);
-
-                foreach (Trainee t in lt)
-                {
-                    CourseTrainees.Add(t);
-                }
-            }
-            catch(Exception ex)
-            {
-                Trace.WriteLine($"Error fetching trainees from database for course with id {_courseId}:\n{ex.Message}");
-            }
+        public async void OnOverviewTabSelected()
+        {
+            await CourseOverviewViewModel.UpdateCourseOverviewData();
         }
 
         private void OnEnrollTraineeClicked()
         {
             EnrollNewTraineeViewModel entvm = new(_courseId);
             IsEnrollingTrainee = true;
+        }
+
+        private async void OnNewTraineeEnrolled()
+        {
+            await CourseTraineesViewModel.UpdateTrainees();
+            await CourseOverviewViewModel.UpdateCourseOverviewData();
         }
     }
 }

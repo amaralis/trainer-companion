@@ -65,5 +65,26 @@ namespace trainer_companion.ViewModels.Trainees
             }
         }
 
+        public async Task UpdateTrainees()
+        {
+            Trainees.Clear();
+            IsLoading = true;
+
+            try
+            {
+                List<Trainee> trainees = await _traineeRepository.GetByCourseIdAsync(_courseId);
+
+                foreach (Trainee t in trainees)
+                {
+                    Trainees.Add(t);
+                }
+            }
+            catch (Exception ex)
+            {
+                Trace.WriteLine($"Error occurred while fetching trainees for course with id {_courseId}: {ex}");
+            }
+
+            IsLoading = false;
+        }
     }
 }
