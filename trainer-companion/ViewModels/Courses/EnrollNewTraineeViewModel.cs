@@ -20,10 +20,10 @@ namespace trainer_companion.ViewModels.Courses
         public EnrollNewTraineeViewModel(int courseId)
         {
             _courseId = courseId;
-            AddTraineeCommand = new BtnClickAsyncRelayCommand(AddTraineeAsync);
+            AddTraineeCommand = new BtnClickAsyncRelayCommand(EnrollNewTraineeAsync);
         }
 
-        public async Task AddTraineeAsync()
+        public async Task EnrollNewTraineeAsync()
         {
             var trainee = new Trainee { Name = Name, Email = Email };
 

@@ -11,12 +11,10 @@
     d:DesignHeight="450" d:DesignWidth="800">
     <Grid>
         <StackPanel>
-            <TextBlock Text="Enroll New Trainee" />
-            <!--<TextBlock Text="{Binding Course.Name, Mode=OneWay}"/>
             <TextBlock Text="{x:Static res:Strings.InputPrompt_Name_Required}" />
             <TextBox Text="{Binding Name, Mode=OneWayToSource}" />
             <TextBlock Text="{x:Static res:Strings.InputPrompt_Email_Required}" />
-            <TextBox Text="{Binding Email, Mode=OneWayToSource}" />-->
+            <TextBox Text="{Binding Email, Mode=OneWayToSource}" />
 
             <Button Content="{x:Static res:Strings.Button_EnrollTrainee}" Command="{Binding AddTraineeCommand}" />
         </StackPanel>

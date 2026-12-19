@@ -36,10 +36,6 @@ namespace trainer_companion.ViewModels.Courses
             }
         }
 
-        /// <summary>
-        /// Always use this constructor to ensure no stale data. Use the constructor that takes a <see cref="Course"> object only if certain the course is fresh off the database.
-        /// </summary>
-        /// <param name="courseId"></param>
         public CourseOverviewViewModel(int courseId)
         {
             _courseId = courseId;
@@ -51,7 +47,7 @@ namespace trainer_companion.ViewModels.Courses
 
             try
             {
-                Course? c = await _courseRepository.GetCourseByIdAsync(_courseId);
+                Course? c = await _courseRepository.GetCourseByIdWithTraineesAsync(_courseId);
 
                 if (c == null)
                 {

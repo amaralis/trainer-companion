@@ -6,6 +6,7 @@ using trainer_companion.Interfaces;
 using trainer_companion.Models;
 using trainer_companion.MVVM;
 using trainer_companion.Repositories.Trainees;
+using trainer_companion.ViewModels.Trainees;
 
 namespace trainer_companion.ViewModels.Courses
 {
@@ -13,14 +14,25 @@ namespace trainer_companion.ViewModels.Courses
     {
 		private CourseOverviewViewModel? _courseOverviewViewModel;
         private EnrollNewTraineeViewModel? _enrollNewTraineeViewModel;
-        private int _selectedTabIndex;
+        private ObservableCollection<Trainee> _courseTrainees;
+        private CourseTraineesViewModel _courseTraineesViewModel;
         private bool _isTraineesTabSelected;
         private int _courseId;
         private bool _isEnrollingTrainee;
         public ICommand ViewAllCoursesCommand { get; private set; }
         public ICommand EnrollTraineeCommand { get; private set; }
         public Action ViewAllCoursesClicked { get; set; }
-        private ObservableCollection<Trainee> _courseTrainees;
+
+        public CourseTraineesViewModel CourseTraineesViewModel
+        {
+            get { return _courseTraineesViewModel; }
+            set
+            {
+                _courseTraineesViewModel = value;
+                OnPropertyChanged();
+            }
+        }
+
 
         public EnrollNewTraineeViewModel EnrollNewTraineeViewModel
         {
@@ -57,21 +69,6 @@ namespace trainer_companion.ViewModels.Courses
             }
         }
 
-        public int SelectedTabIndex
-        {
-            get { return _selectedTabIndex; }
-            set
-            {
-                if (_selectedTabIndex == value)
-                {
-                    return;
-                }
-
-                _selectedTabIndex = value;
-                OnPropertyChanged();
-            }
-        }
-
         public CourseOverviewViewModel CourseOverviewViewModel
 		{
 			get { return _courseOverviewViewModel!; }
@@ -87,6 +84,7 @@ namespace trainer_companion.ViewModels.Courses
             _courseId = courseId;
             CourseTrainees = new ObservableCollection<Trainee>();
 			CourseOverviewViewModel = new CourseOverviewViewModel(courseId);
+            _ = CourseOverviewViewModel.InitializeAsync();
             EnrollNewTraineeViewModel = new(courseId);
             ViewAllCoursesCommand = new BtnClickNoArgsRelayCommand(OnViewAllCoursesClicked);
             EnrollTraineeCommand = new BtnClickNoArgsRelayCommand(OnEnrollTraineeClicked);

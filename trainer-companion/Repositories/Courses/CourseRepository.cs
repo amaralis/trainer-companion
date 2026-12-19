@@ -20,6 +20,14 @@ namespace trainer_companion.Repositories.Courses
             using var context = new AppDbContext(); // Dispose of the context is handled by the 'using' statement, which ensures that resources are released when the block is exited.
             return await context.Courses.SingleAsync(c => c.Id == id);
         }
+        
+        public async Task<Course?> GetCourseByIdWithTraineesAsync(int id)
+        {
+            using var context = new AppDbContext(); // Dispose of the context is handled by the 'using' statement, which ensures that resources are released when the block is exited.
+            return await context.Courses
+                .Include(c => c.Trainees)
+                .SingleAsync(c => c.Id == id);
+        }
 
         public async Task<Course> SaveCourseAsync(Course course)
         {
