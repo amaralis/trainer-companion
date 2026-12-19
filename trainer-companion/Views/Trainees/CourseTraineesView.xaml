@@ -11,10 +11,10 @@
     d:DesignHeight="450" d:DesignWidth="800">
     <Grid>
         <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="2*" />
+            <ColumnDefinition Width="auto" />
             <ColumnDefinition Width="*" />
         </Grid.ColumnDefinitions>
-        
+
         <DataGrid
             Grid.Column="0"
             x:Name="CourseTraineesDataGrid"
@@ -48,21 +48,5 @@
                 </DataGridTextColumn>
             </DataGrid.Columns>
         </DataGrid>
-
-        <DockPanel
-            Grid.Column="1"
-            LastChildFill="True" >
-            <Button
-                DockPanel.Dock="Top"
-                HorizontalAlignment="Right"
-                Content="{x:Static res:Strings.Button_EnrollTrainee}"
-                Command="{Binding ShowCreateInstitutionPaneCommand}" />
-
-
-            <ContentControl
-                Grid.Column="1"
-                Name="CurrentPaneControl"
-                Content="{Binding Trainees}" />
-        </DockPanel>
     </Grid>
 </ContentControl>

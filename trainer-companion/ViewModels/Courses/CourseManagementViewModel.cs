@@ -53,7 +53,11 @@ namespace trainer_companion.ViewModels.Courses
         public ObservableCollection<Trainee> CourseTrainees
         {
             get { return _courseTrainees; }
-            set { _courseTrainees = value; }
+            set
+            {
+                _courseTrainees = value;
+                OnPropertyChanged();
+            }
         }
 
         public bool IsTraineesTabSelected
@@ -83,6 +87,8 @@ namespace trainer_companion.ViewModels.Courses
 		{
             _courseId = courseId;
             CourseTrainees = new ObservableCollection<Trainee>();
+            CourseTraineesViewModel = new(courseId);
+            _ = CourseTraineesViewModel.InitializeAsync();
 			CourseOverviewViewModel = new CourseOverviewViewModel(courseId);
             _ = CourseOverviewViewModel.InitializeAsync();
             EnrollNewTraineeViewModel = new(courseId);

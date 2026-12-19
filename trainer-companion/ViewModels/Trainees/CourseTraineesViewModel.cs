@@ -11,7 +11,18 @@ namespace trainer_companion.ViewModels.Trainees
     {
         private TraineeRepository _traineeRepository = new();
         private int _courseId;
-        public ObservableCollection<Trainee> Trainees = new();
+        private ObservableCollection<Trainee> _trainees;
+
+        public ObservableCollection<Trainee> Trainees
+        {
+            get { return _trainees; }
+            set
+            {
+                _trainees = value;
+                OnPropertyChanged();
+            }
+        }
+
 
         public int CourseId
         {
@@ -22,6 +33,7 @@ namespace trainer_companion.ViewModels.Trainees
         public CourseTraineesViewModel(int courseId)
         {
             CourseId = courseId;
+            Trainees = new();
         }
 
         public async Task InitializeAsync()
