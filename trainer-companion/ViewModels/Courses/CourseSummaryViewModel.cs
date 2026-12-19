@@ -37,18 +37,9 @@ namespace trainer_companion.ViewModels.Courses
                 OnPropertyChanged();
             }
         }
-
-        /// <summary>
-        /// Always use this constructor to ensure no stale data. Use the constructor that takes a <see cref="Course"> object only if certain the course is fresh off the database.
-        /// </summary>
-        /// <param name="courseId"></param>
-        public CourseSummaryViewModel(int courseId)
-        {
-            _courseId = courseId;
-        }
         
         /// <summary>
-        /// Only use this constructor if certain that the <see cref="Course" /> is fresh off the database, like in the institution details view. Prefer using the constructor that takes an int course id.
+        /// Only use this constructor if certain that the <see cref="Course" /> is fresh off the database, like in the institution details view.
         /// </summary>
         /// <param name="c"></param>
         public CourseSummaryViewModel(Course c)
