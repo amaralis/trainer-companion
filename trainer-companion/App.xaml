@@ -65,8 +65,8 @@
             <DataTemplate DataType="{x:Type vmcourses:CreateCourseViewModel}">
                 <vcourses:CreateCourseView />
             </DataTemplate>
-            <DataTemplate DataType="{x:Type vmtrainees:EnrollNewTraineeViewModel}">
-                <vtrainees:EnrollNewTraineeView />
+            <DataTemplate DataType="{x:Type vmcourses:EnrollNewTraineeViewModel}">
+                <vcourses:EnrollNewTraineeView />
             </DataTemplate>
             <DataTemplate DataType="{x:Type vmnotes:CreateNoteViewModel}">
                 <vnotes:CreateNoteView />

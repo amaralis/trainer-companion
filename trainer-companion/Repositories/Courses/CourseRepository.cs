@@ -48,5 +48,15 @@ namespace trainer_companion.Repositories.Courses
             context.Remove(await context.Courses.SingleAsync(c => course.Id == c.Id));
             await context.SaveChangesAsync();
         }
+
+        public async Task EnrollNewTraineeAsync(Trainee trainee, int courseId)
+        {
+            using var context = new Database.AppDbContext();
+            Course course = await context.Courses
+                .SingleAsync(c => c.Id == courseId);
+            trainee.Courses.Add(course);
+            context.Trainees.Add(trainee);
+            await context.SaveChangesAsync();
+        }
     }
 }

@@ -21,15 +21,5 @@ namespace trainer_companion.Repositories.Trainees
                 .Where(c => c.Id == courseId)
                 .ToListAsync();
         }
-
-        public async Task EnrollTraineeAsync(Trainee trainee, int courseId)
-        {
-            using var context = new Database.AppDbContext();
-            Course course = await context.Courses
-                .SingleAsync(c => c.Id == courseId);
-            trainee.Courses.Add(course);
-            context.Trainees.Add(trainee);
-            await context.SaveChangesAsync();
-        }
     }
 }

@@ -1,4 +1,5 @@
 ﻿using System.Collections.ObjectModel;
+using System.Diagnostics;
 using System.Windows.Input;
 using trainer_companion.Commands;
 using trainer_companion.Interfaces;
@@ -11,12 +12,31 @@ namespace trainer_companion.ViewModels.Courses
     internal class CourseManagementViewModel : ObservableObjectBase, IAsyncChildrenInitializable
     {
 		private CourseOverviewViewModel? _courseOverviewViewModel;
+        private EnrollNewTraineeViewModel? _enrollNewTraineeViewModel;
         private int _selectedTabIndex;
         private bool _isTraineesTabSelected;
         private int _courseId;
+        private bool _isEnrollingTrainee;
         public ICommand ViewAllCoursesCommand { get; private set; }
+        public ICommand EnrollTraineeCommand { get; private set; }
         public Action ViewAllCoursesClicked { get; set; }
         private ObservableCollection<Trainee> _courseTrainees;
+
+        public EnrollNewTraineeViewModel EnrollNewTraineeViewModel
+        {
+            get { return _enrollNewTraineeViewModel!; }
+            set { _enrollNewTraineeViewModel = value; }
+        }
+
+        public bool IsEnrollingTrainee
+        {
+            get { return _isEnrollingTrainee; }
+            set
+            {
+                _isEnrollingTrainee = value;
+                OnPropertyChanged();
+            }
+        }
 
         public ObservableCollection<Trainee> CourseTrainees
         {
@@ -65,8 +85,10 @@ namespace trainer_companion.ViewModels.Courses
 		public CourseManagementViewModel(int courseId)
 		{
             _courseId = courseId;
+            CourseTrainees = new ObservableCollection<Trainee>();
 			CourseOverviewViewModel = new CourseOverviewViewModel(courseId);
             ViewAllCoursesCommand = new BtnClickNoArgsRelayCommand(OnViewAllCoursesClicked);
+            EnrollTraineeCommand = new BtnClickNoArgsRelayCommand(OnEnrollTraineeClicked);
         }
 
         public async Task InitializeChildrenAsync()
@@ -81,13 +103,28 @@ namespace trainer_companion.ViewModels.Courses
 
         public async void OnTraineesTabSelected()
         {
-            TraineeRepository tr = new TraineeRepository();
-            List<Trainee> lt = await tr.GetByCourseIdAsync(_courseId);
+            TraineeRepository tr = new();
+            CourseTrainees.Clear();
 
-            foreach (Trainee t in lt)
+            try
             {
-                CourseTrainees.Add(t);
+                List<Trainee> lt = await tr.GetByCourseIdAsync(_courseId);
+
+                foreach (Trainee t in lt)
+                {
+                    CourseTrainees.Add(t);
+                }
             }
+            catch(Exception ex)
+            {
+                Trace.WriteLine($"Error fetching trainees from database for course with id {_courseId}:\n{ex.Message}");
+            }
+        }
+
+        private void OnEnrollTraineeClicked()
+        {
+            EnrollNewTraineeViewModel entvm = new(_courseId);
+            IsEnrollingTrainee = true;
         }
     }
 }
