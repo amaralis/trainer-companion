@@ -25,14 +25,18 @@
         </StackPanel>
         
         <TabControl
-            Grid.Row="1">
-            <TabItem Header="{x:Static res:Strings.CoursesTab_Overview}">
+            Grid.Row="1"
+            SelectedIndex="{Binding SelectedTabIndex, Mode=OneWayToSource}">
+            <TabItem
+                Header="{x:Static res:Strings.CoursesTab_Overview}">
                 <UserControl
                 Grid.Column="1"
                 Content="{Binding CourseOverviewViewModel, Mode=TwoWay}"/>
             </TabItem>
 
-            <TabItem Header="{x:Static res:Strings.CoursesTab_Trainees}">
+            <TabItem
+                Header="{x:Static res:Strings.CoursesTab_Trainees}"
+                IsSelected="{Binding IsTraineesTabSelected, Mode=OneWayToSource}">
                 <Grid>
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="2*" />
