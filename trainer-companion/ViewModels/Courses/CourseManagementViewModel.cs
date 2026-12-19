@@ -87,6 +87,7 @@ namespace trainer_companion.ViewModels.Courses
             _courseId = courseId;
             CourseTrainees = new ObservableCollection<Trainee>();
 			CourseOverviewViewModel = new CourseOverviewViewModel(courseId);
+            EnrollNewTraineeViewModel = new(courseId);
             ViewAllCoursesCommand = new BtnClickNoArgsRelayCommand(OnViewAllCoursesClicked);
             EnrollTraineeCommand = new BtnClickNoArgsRelayCommand(OnEnrollTraineeClicked);
         }
