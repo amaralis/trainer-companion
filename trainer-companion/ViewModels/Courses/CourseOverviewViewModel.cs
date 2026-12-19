@@ -63,7 +63,7 @@ namespace trainer_companion.ViewModels.Courses
                 Trace.WriteLine($"Error occurred while fetching course with id {_courseId}: {ex}");
             }
 
-            IsLoading = true;
+            IsLoading = false;
         }
     }
 }
