@@ -16,6 +16,14 @@ namespace trainer_companion.ViewModels.Workspaces
             set
             {
                 _currentPane = value;
+                if (value is CourseManagementViewModel covm)
+                {
+                    covm.ViewAllCoursesClicked += OnViewAllCoursesClicked;
+                }
+                else if(value is AllCoursesViewModel acvm)
+                {
+                    acvm.NewCourseSelected += OnNewCourseSelected;
+                }
                 OnPropertyChanged();
             }
         }
@@ -52,7 +60,6 @@ namespace trainer_companion.ViewModels.Workspaces
             else
             {
                 CurrentPane = new AllCoursesViewModel();
-                ((AllCoursesViewModel)CurrentPane).NewCourseSelected += OnNewCourseSelected;
             }
         }
 
@@ -76,6 +83,12 @@ namespace trainer_companion.ViewModels.Workspaces
             {
                 await csvm.InitializeChildrenAsync();
             }
+        }
+
+        private async void OnViewAllCoursesClicked()
+        {
+            CurrentPane = new AllCoursesViewModel();
+            await ((AllCoursesViewModel)CurrentPane).InitializeAsync();
         }
     }
 }

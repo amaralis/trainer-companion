@@ -12,7 +12,6 @@ namespace trainer_companion.ViewModels.Courses
         private Course? _course;
         private string? _traineeCount;
         private int _courseId;
-
         public Course Course
         {
             get { return _course!; }

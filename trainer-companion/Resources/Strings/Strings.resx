@@ -216,4 +216,7 @@
   <data name="CourseTraineesDataGrid_Header_Email" xml:space="preserve">
     <value>Email</value>
   </data>
+  <data name="Button_ViewAllCourses" xml:space="preserve">
+    <value>View All Courses</value>
+  </data>
 </root>

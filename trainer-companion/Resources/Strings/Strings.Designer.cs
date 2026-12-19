@@ -169,6 +169,15 @@ namespace trainer_companion.Resources.Strings {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to View All Courses.
+        /// </summary>
+        public static string Button_ViewAllCourses {
+            get {
+                return ResourceManager.GetString("Button_ViewAllCourses", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Go To Course.
         /// </summary>
         public static string CourseGoTo {

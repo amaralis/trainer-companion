@@ -25,7 +25,6 @@ namespace trainer_companion.ViewModels.Courses
             }
         }
 
-
         private int? SelectedCourseId
         {
             get { return _selectedCourseId!; }
