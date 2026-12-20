@@ -12,19 +12,41 @@ namespace trainer_companion.ViewModels.Courses
     {
         private readonly CourseRepository _courseRepository = new();
         private int _courseId;
-        public string Name { get; set; } = String.Empty; // The name of the trainee to be created.
-        public string Email { get; set; } = String.Empty; // The email address of the trainee to be created.
-        public ICommand AddTraineeCommand { get; }
+        private string _name = string.Empty;
+        private string _email = string.Empty;
+        public ICommand EnrollTraineeCommand { get; }
+        public ICommand CancelEnrollTraineeCommand { get; }
         public Action NewTraineeEnrolled;
+        public Action CancelEnrollTrainee;
 
-        [SetsRequiredMembers]
+        public string Name
+        {
+            get { return _name; }
+            set
+            {
+                _name = value;
+                OnPropertyChanged();
+            }
+        }
+        public string Email
+        {
+            get { return _email; }
+            set
+            {
+                _email = value;
+                OnPropertyChanged();
+            }
+        }
+
+
         public EnrollNewTraineeViewModel(int courseId)
         {
             _courseId = courseId;
-            AddTraineeCommand = new BtnClickAsyncRelayCommand(EnrollNewTraineeAsync);
+            EnrollTraineeCommand = new BtnClickAsyncRelayCommand(OnEnrollTrainee);
+            CancelEnrollTraineeCommand = new BtnClickNoArgsRelayCommand(OnCancelEnrollTrainee);
         }
 
-        public async Task EnrollNewTraineeAsync()
+        public async Task OnEnrollTrainee()
         {
             var trainee = new Trainee { Name = Name, Email = Email };
 
@@ -32,11 +54,18 @@ namespace trainer_companion.ViewModels.Courses
             {
                 await _courseRepository.EnrollNewTraineeAsync(trainee, _courseId);
                 NewTraineeEnrolled?.Invoke();
+                Name = string.Empty;
+                Email = string.Empty;
             }
             catch (Exception ex)
             {
                 Trace.WriteLine($"Error saving trainee: {ex}");
             }
+        }
+
+        public void OnCancelEnrollTrainee()
+        {
+            CancelEnrollTrainee?.Invoke();
         }
     }
 }

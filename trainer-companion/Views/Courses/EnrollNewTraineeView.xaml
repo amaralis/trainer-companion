@@ -12,11 +12,16 @@
     <Grid>
         <StackPanel>
             <TextBlock Text="{x:Static res:Strings.InputPrompt_Name_Required}" />
-            <TextBox Text="{Binding Name, Mode=OneWayToSource}" />
+            <TextBox Text="{Binding Name, Mode=TwoWay}" />
             <TextBlock Text="{x:Static res:Strings.InputPrompt_Email_Required}" />
-            <TextBox Text="{Binding Email, Mode=OneWayToSource}" />
+            <TextBox Text="{Binding Email, Mode=TwoWay}" />
 
-            <Button Content="{x:Static res:Strings.Button_EnrollTrainee}" Command="{Binding AddTraineeCommand}" />
+            <StackPanel
+                Orientation="Horizontal"
+                HorizontalAlignment="Right">
+                <Button Content="{x:Static res:Strings.Button_EnrollTrainee}" Command="{Binding EnrollTraineeCommand}" />
+                <Button Content="{x:Static res:Strings.Button_Cancel}" Command="{Binding CancelEnrollTraineeCommand}" />
+            </StackPanel>
         </StackPanel>
     </Grid>
 </ContentControl>

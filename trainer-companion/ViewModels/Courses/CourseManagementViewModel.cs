@@ -1,4 +1,5 @@
 ﻿using System.Collections.ObjectModel;
+using System.Diagnostics;
 using System.Windows.Input;
 using trainer_companion.Commands;
 using trainer_companion.Interfaces;
@@ -97,6 +98,7 @@ namespace trainer_companion.ViewModels.Courses
 
             EnrollNewTraineeViewModel = new(courseId);
             EnrollNewTraineeViewModel.NewTraineeEnrolled += OnNewTraineeEnrolled;
+            EnrollNewTraineeViewModel.CancelEnrollTrainee += OnCancelEnrollTrainee;
 
             ViewAllCoursesCommand = new BtnClickNoArgsRelayCommand(OnViewAllCoursesClicked);
             EnrollTraineeCommand = new BtnClickNoArgsRelayCommand(OnEnrollTraineeClicked);
@@ -130,8 +132,21 @@ namespace trainer_companion.ViewModels.Courses
 
         private async void OnNewTraineeEnrolled()
         {
-            await CourseTraineesViewModel.UpdateTrainees();
-            await CourseOverviewViewModel.UpdateCourseOverviewData();
+            try
+            {
+                await CourseTraineesViewModel.UpdateTrainees();
+                await CourseOverviewViewModel.UpdateCourseOverviewData();
+                IsEnrollingTrainee = false;
+            }
+            catch (Exception ex)
+            {
+                Trace.WriteLine($"Error updating trainees or course overview data after enrollment for course with id {_courseId}:\n{ex.Message}");
+            }
+        }
+
+        private void OnCancelEnrollTrainee()
+        {
+            IsEnrollingTrainee = false;
         }
     }
 }
