@@ -123,9 +123,6 @@
   <data name="Button_EnrollTrainee" xml:space="preserve">
     <value>Enroll New Trainee</value>
   </data>
-  <data name="Button_CreateCourse" xml:space="preserve">
-    <value>Create Course</value>
-  </data>
   <data name="Button_CreateNote" xml:space="preserve">
     <value>Add Note</value>
   </data>
@@ -156,15 +153,6 @@
   <data name="InputPrompt_Type" xml:space="preserve">
     <value>Type:</value>
   </data>
-  <data name="CourseType_Online" xml:space="preserve">
-    <value>Online</value>
-  </data>
-  <data name="CourseType_Hybrid" xml:space="preserve">
-    <value>Hybrid</value>
-  </data>
-  <data name="CourseType_InPerson" xml:space="preserve">
-    <value>In-Person</value>
-  </data>
   <data name="InputPrompt_AddingNoteForTrainee" xml:space="preserve">
     <value>Adding note for {0}</value>
   </data>
@@ -177,11 +165,23 @@
   <data name="Button_Delete" xml:space="preserve">
     <value>Delete</value>
   </data>
-  <data name="InputPrompt_EditCourse" xml:space="preserve">
-    <value>Editing {0}</value>
-  </data>
   <data name="Button_SaveChanges" xml:space="preserve">
     <value>Save Changes</value>
+  </data>
+  <data name="Button_CreateCourse" xml:space="preserve">
+    <value>Create Course</value>
+  </data>
+  <data name="CourseType_Online" xml:space="preserve">
+    <value>Online</value>
+  </data>
+  <data name="CourseType_Hybrid" xml:space="preserve">
+    <value>Hybrid</value>
+  </data>
+  <data name="CourseType_InPerson" xml:space="preserve">
+    <value>In-Person</value>
+  </data>
+  <data name="InputPrompt_EditCourse" xml:space="preserve">
+    <value>Editing {0}</value>
   </data>
   <data name="Button_AddCourse" xml:space="preserve">
     <value>Add Course</value>
@@ -195,6 +195,12 @@
   <data name="CoursesTab_Overview" xml:space="preserve">
     <value>Overview</value>
   </data>
+  <data name="TraineesTab_Overview" xml:space="preserve">
+    <value>Overview</value>
+  </data>
+  <data name="TraineesTab_Courses" xml:space="preserve">
+    <value>Courses</value>
+  </data>
   <data name="CoursesTab_List" xml:space="preserve">
     <value>Courses</value>
   </data>
@@ -204,8 +210,17 @@
   <data name="AllCoursesDataGrid_Header_Name" xml:space="preserve">
     <value>Name</value>
   </data>
+  <data name="AllTraineesDataGrid_Header_Name" xml:space="preserve">
+    <value>Name</value>
+  </data>
+  <data name="AllTraineesDataGrid_Header_Email" xml:space="preserve">
+    <value>Email</value>
+  </data>
   <data name="AllCoursesDataGrid_Header_Institution" xml:space="preserve">
     <value>Institution</value>
+  </data>
+  <data name="AllCoursesDataGrid_Header_InstitutionEmail" xml:space="preserve">
+    <value>Institution Email</value>
   </data>
   <data name="AllCoursesDataGrid_Header_TraineeCount" xml:space="preserve">
     <value>Trainees</value>
@@ -216,7 +231,25 @@
   <data name="CourseTraineesDataGrid_Header_Email" xml:space="preserve">
     <value>Email</value>
   </data>
+  <data name="TraineeCoursesDataGrid_Header_Name" xml:space="preserve">
+    <value>Course</value>
+  </data>
+  <data name="TraineeCoursesDataGrid_Header_Type" xml:space="preserve">
+    <value>Type</value>
+  </data>
+  <data name="TraineeCoursesDataGrid_Header_Institution" xml:space="preserve">
+    <value>Institution</value>
+  </data>
+  <data name="TraineeCoursesDataGrid_Header_TraineeCount" xml:space="preserve">
+    <value>Trainees</value>
+  </data>
+  <data name="TraineeCoursesDataGrid_Header_InstitutionEmail" xml:space="preserve">
+    <value>Institution Email</value>
+  </data>
   <data name="Button_ViewAllCourses" xml:space="preserve">
     <value>View All Courses</value>
+  </data>
+  <data name="Button_ViewAllTrainees" xml:space="preserve">
+    <value>View All Trainees</value>
   </data>
 </root>

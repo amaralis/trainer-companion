@@ -53,7 +53,7 @@ namespace trainer_companion.ViewModels.Courses
 
             try
             {
-                Course? c = await _courseRepository.GetCourseByIdAsync(_courseId);
+                Course? c = await _courseRepository.GetByIdAsync(_courseId);
 
                 if (c == null)
                 {

@@ -37,7 +37,7 @@ namespace trainer_companion.ViewModels.Notes
 
             try
             {
-                await _noteRepository.SaveNoteAsync(n);
+                await _noteRepository.SaveAsync(n);
             }
             catch (Exception ex)
             {

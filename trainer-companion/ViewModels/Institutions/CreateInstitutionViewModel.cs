@@ -30,12 +30,12 @@ namespace trainer_companion.ViewModels.Institutions
 
             try
             {
-                await _institutionRepository.SaveInstitutionAsync(i);
+                await _institutionRepository.SaveAsync(i);
                 InstitutionAdded?.Invoke(this, i);
             }
             catch(Exception ex)
             {
-                Trace.WriteLine($"Error saving institution: {ex.Message}");
+                Trace.WriteLine($"Error saving institution: {ex}");
             }
         }
 

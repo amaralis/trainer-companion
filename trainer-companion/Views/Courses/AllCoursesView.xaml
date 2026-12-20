@@ -10,8 +10,6 @@
     d:DataContext="{d:DesignInstance Type=vm:AllCoursesViewModel}"
     d:DesignHeight="450" d:DesignWidth="800">
     <Grid>
-
-
         <Grid.RowDefinitions>
             <RowDefinition Height="auto" />
             <RowDefinition Height="*" />
@@ -35,7 +33,7 @@
             GridLinesVisibility="Horizontal"
             Loaded="OnDataGridLoaded"
             ItemsSource="{Binding Courses}"
-            SelectedItem="{Binding SelectedCourse, Mode=TwoWay}">
+            SelectedItem="{Binding SelectedCourse, Mode=OneWayToSource}">
             <DataGrid.Resources>
                 <Style TargetType="TextBlock"
                     x:Key="CellTextStyle">
@@ -52,12 +50,17 @@
                 </DataGridTextColumn>
                 <DataGridTextColumn
                     Header="{x:Static res:Strings.AllCoursesDataGrid_Header_Institution}"
-                    Binding="{Binding Institution.Name}"
+                    Binding="{Binding InstitutionName}"
+                    ElementStyle="{StaticResource CellTextStyle}">
+                </DataGridTextColumn>
+                <DataGridTextColumn
+                    Header="{x:Static res:Strings.AllCoursesDataGrid_Header_InstitutionEmail}"
+                    Binding="{Binding InstitutionEmail}"
                     ElementStyle="{StaticResource CellTextStyle}">
                 </DataGridTextColumn>
                 <DataGridTextColumn
                     Header="{x:Static res:Strings.AllCoursesDataGrid_Header_TraineeCount}"
-                    Binding="{Binding Trainees.Count}"
+                    Binding="{Binding TraineeCount}"
                     ElementStyle="{StaticResource CellTextStyle}">
                 </DataGridTextColumn>
             </DataGrid.Columns>

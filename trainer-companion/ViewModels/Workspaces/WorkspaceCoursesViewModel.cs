@@ -16,30 +16,14 @@ namespace trainer_companion.ViewModels.Workspaces
             set
             {
                 _currentPane = value;
-                if (value is CourseManagementViewModel covm)
+                if (value is CourseManagementViewModel cmvm)
                 {
-                    covm.ViewAllCoursesClicked += OnViewAllCoursesClicked;
+                    cmvm.ViewAllCoursesClicked += OnViewAllCoursesClicked;
                 }
-                else if(value is AllCoursesViewModel acvm)
+                else if (value is AllCoursesViewModel acvm)
                 {
                     acvm.NewCourseSelected += OnNewCourseSelected;
                 }
-                OnPropertyChanged();
-            }
-        }
-        private int _selectedTabIndex;
-
-        public int SelectedTabIndex
-        {
-            get { return _selectedTabIndex; }
-            set
-            {
-                if (_selectedTabIndex == value)
-                {
-                    return;
-                }
-
-                _selectedTabIndex = value;
                 OnPropertyChanged();
             }
         }

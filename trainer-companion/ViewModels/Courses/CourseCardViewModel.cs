@@ -98,7 +98,7 @@ namespace trainer_companion.ViewModels.Courses
         {
             try
             {
-                await _courseRepository.DeleteCourseAsync(course);
+                await _courseRepository.DeleteAsync(course);
                 OnCourseDeleted();
             }
             catch(Exception ex)

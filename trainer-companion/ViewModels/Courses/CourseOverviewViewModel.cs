@@ -88,7 +88,7 @@ namespace trainer_companion.ViewModels.Courses
             }
             catch (Exception ex)
             {
-                Trace.WriteLine($"Error occurred while fetching course with id {_courseId}: {ex}");
+                Trace.WriteLine($"Error occurred while fetching course with id {_courseId}:\n{ex}");
             }
 
             IsLoading = false;

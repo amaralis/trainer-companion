@@ -34,14 +34,12 @@
             Visibility="{Binding IsEnrollingTrainee, Converter={StaticResource BooleanToVisibilityConverter}}"/>
 
         <TabControl
-            Grid.Row="2"
-            SelectedIndex="{Binding SelectedTabIndex, Mode=OneWayToSource}">
+            Grid.Row="2">
             <TabItem
                 Header="{x:Static res:Strings.CoursesTab_Overview}"
                 IsSelected="{Binding IsOverviewTabSelected, Mode=OneWayToSource}">
                 <UserControl
-                Grid.Column="1"
-                Content="{Binding CourseOverviewViewModel, Mode=TwoWay}"/>
+                    Content="{Binding CourseOverviewViewModel, Mode=TwoWay}"/>
             </TabItem>
 
             <TabItem

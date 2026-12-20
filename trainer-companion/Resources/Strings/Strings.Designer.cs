@@ -70,6 +70,15 @@ namespace trainer_companion.Resources.Strings {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Institution Email.
+        /// </summary>
+        public static string AllCoursesDataGrid_Header_InstitutionEmail {
+            get {
+                return ResourceManager.GetString("AllCoursesDataGrid_Header_InstitutionEmail", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Name.
         /// </summary>
         public static string AllCoursesDataGrid_Header_Name {
@@ -84,6 +93,24 @@ namespace trainer_companion.Resources.Strings {
         public static string AllCoursesDataGrid_Header_TraineeCount {
             get {
                 return ResourceManager.GetString("AllCoursesDataGrid_Header_TraineeCount", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Email.
+        /// </summary>
+        public static string AllTraineesDataGrid_Header_Email {
+            get {
+                return ResourceManager.GetString("AllTraineesDataGrid_Header_Email", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Name.
+        /// </summary>
+        public static string AllTraineesDataGrid_Header_Name {
+            get {
+                return ResourceManager.GetString("AllTraineesDataGrid_Header_Name", resourceCulture);
             }
         }
         
@@ -174,6 +201,15 @@ namespace trainer_companion.Resources.Strings {
         public static string Button_ViewAllCourses {
             get {
                 return ResourceManager.GetString("Button_ViewAllCourses", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to View All Trainees.
+        /// </summary>
+        public static string Button_ViewAllTrainees {
+            get {
+                return ResourceManager.GetString("Button_ViewAllTrainees", resourceCulture);
             }
         }
         
@@ -363,6 +399,69 @@ namespace trainer_companion.Resources.Strings {
         public static string InputPrompt_Type {
             get {
                 return ResourceManager.GetString("InputPrompt_Type", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Institution.
+        /// </summary>
+        public static string TraineeCoursesDataGrid_Header_Institution {
+            get {
+                return ResourceManager.GetString("TraineeCoursesDataGrid_Header_Institution", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Institution Email.
+        /// </summary>
+        public static string TraineeCoursesDataGrid_Header_InstitutionEmail {
+            get {
+                return ResourceManager.GetString("TraineeCoursesDataGrid_Header_InstitutionEmail", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Course.
+        /// </summary>
+        public static string TraineeCoursesDataGrid_Header_Name {
+            get {
+                return ResourceManager.GetString("TraineeCoursesDataGrid_Header_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Trainees.
+        /// </summary>
+        public static string TraineeCoursesDataGrid_Header_TraineeCount {
+            get {
+                return ResourceManager.GetString("TraineeCoursesDataGrid_Header_TraineeCount", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Type.
+        /// </summary>
+        public static string TraineeCoursesDataGrid_Header_Type {
+            get {
+                return ResourceManager.GetString("TraineeCoursesDataGrid_Header_Type", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Courses.
+        /// </summary>
+        public static string TraineesTab_Courses {
+            get {
+                return ResourceManager.GetString("TraineesTab_Courses", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Overview.
+        /// </summary>
+        public static string TraineesTab_Overview {
+            get {
+                return ResourceManager.GetString("TraineesTab_Overview", resourceCulture);
             }
         }
     }

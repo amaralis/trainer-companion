@@ -10,8 +10,7 @@
     d:DataContext="{d:DesignInstance Type=vm:CourseOverviewViewModel}"
     d:DesignHeight="450" d:DesignWidth="800">
     <Grid>        
-        <StackPanel
-            Grid.Row="1">
+        <StackPanel>
             <TextBlock Text="{Binding Path=CourseOverviewData.Course.Name, Mode=OneWay}"/>
             <TextBlock Text="{Binding Path=TraineeCountDisplay, Mode=OneWay}"/>
             <TextBlock Text="{Binding Path=CourseOverviewData.Course.TypeDisplayName, Mode=OneWay}"/>

@@ -7,7 +7,7 @@
     xmlns:vm="clr-namespace:trainer_companion.ViewModels.Trainees"
     xmlns:res="clr-namespace:trainer_companion.Resources.Strings"
     mc:Ignorable="d" 
-    d:DataContext="{d:DesignInstance Type=vm:AllTraineesViewModel}"
+    d:DataContext="{d:DesignInstance Type=vm:CourseTraineesViewModel}"
     d:DesignHeight="450" d:DesignWidth="800">
     <Grid>
         <Grid.ColumnDefinitions>

@@ -50,7 +50,7 @@ namespace trainer_companion.ViewModels.Courses
 
             try
             {
-                Course newCourse = await _courseRepository.SaveCourseAsync(c);
+                Course newCourse = await _courseRepository.SaveAsync(c);
                 OnCourseAdded(newCourse);
             }
             catch (Exception ex)

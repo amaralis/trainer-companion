@@ -6,7 +6,7 @@ namespace trainer_companion.Repositories.Institutions
 {
     internal class InstitutionRepository
     {
-        public async Task<List<Institution>> GetAllInstitutionsAsync()
+        public async Task<List<Institution>> GetAllAsync()
         {
             // Implementation for fetching institutions
             using var ctx = new AppDbContext();
@@ -14,7 +14,7 @@ namespace trainer_companion.Repositories.Institutions
             return await ctx.Institutions.ToListAsync();
         }
 
-        public async Task SaveInstitutionAsync(Institution Institution)
+        public async Task SaveAsync(Institution Institution)
         {
             using var context = new AppDbContext(); // Dispose of the context is handled by the 'using' statement, which ensures that resources are released when the block is exited.
             context.Institutions.Add(Institution);

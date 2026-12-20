@@ -11,17 +11,7 @@ namespace trainer_companion.ViewModels.Trainees
     {
         private TraineeRepository _traineeRepository = new();
         private int _courseId;
-        private ObservableCollection<Trainee> _trainees;
-
-        public ObservableCollection<Trainee> Trainees
-        {
-            get { return _trainees; }
-            set
-            {
-                _trainees = value;
-                OnPropertyChanged();
-            }
-        }
+        public ObservableCollection<Trainee> Trainees { get; set; }
 
 
         public int CourseId
@@ -57,7 +47,7 @@ namespace trainer_companion.ViewModels.Trainees
             }
             catch (Exception ex)
             {
-                Trace.WriteLine($"Error occurred while fetching trainees for course with id {courseId}: {ex}");
+                Trace.WriteLine($"Error occurred while fetching trainees for course with id {courseId}:\n{ex}");
             }
             finally
             {

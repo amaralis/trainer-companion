@@ -10,7 +10,8 @@ namespace trainer_companion.ViewModels.Navigation
         public enum WorkspaceTypes
         {
             Institutions,
-            Courses
+            Courses,
+            Trainees
         }
         private Navigator _navigator;
         private bool _isNavigatingFromSidePane = true;
@@ -52,6 +53,10 @@ namespace trainer_companion.ViewModels.Navigation
                     break;
                 case WorkspaceTypes.Courses:
                     await _navigator.GoToAsync(new WorkspaceCoursesViewModel(_navigator, null));
+                    SelectedWorkspace = SelectedWorkspace;
+                    break;
+                case WorkspaceTypes.Trainees:
+                    await _navigator.GoToAsync(new WorkspaceTraineesViewModel(_navigator, null));
                     SelectedWorkspace = SelectedWorkspace;
                     break;
                 default:

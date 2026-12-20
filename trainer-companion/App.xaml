@@ -92,6 +92,15 @@
             <DataTemplate DataType="{x:Type vmcourses:CourseOverviewViewModel}">
                 <vcourses:CourseOverviewView />
             </DataTemplate>
+            <DataTemplate DataType="{x:Type vmtrainees:TraineeManagementViewModel}">
+                <vtrainees:TraineeManagementView />
+            </DataTemplate>
+            <DataTemplate DataType="{x:Type vmtrainees:TraineeOverviewViewModel}">
+                <vtrainees:TraineeOverviewView />
+            </DataTemplate>
+            <DataTemplate DataType="{x:Type vmcourses:TraineeCoursesViewModel}">
+                <vcourses:TraineeCoursesView />
+            </DataTemplate>
 
             <!-- Workspace Templates -->
             
@@ -100,6 +109,9 @@
             </DataTemplate>
             <DataTemplate DataType="{x:Type vmworkspaces:WorkspaceCoursesViewModel}">
                 <vworkspaces:WorkspaceCoursesView />
+            </DataTemplate>
+            <DataTemplate DataType="{x:Type vmworkspaces:WorkspaceTraineesViewModel}">
+                <vworkspaces:WorkspaceTraineesView />
             </DataTemplate>
 
         </ResourceDictionary>

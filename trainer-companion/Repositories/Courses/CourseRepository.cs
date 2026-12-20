@@ -7,19 +7,43 @@ namespace trainer_companion.Repositories.Courses
 {
     internal class CourseRepository
     {
-        public async Task<List<Course>> GetAllCoursesAsync()
+        public async Task<List<CourseListItemData>> GetListItemDataAsync()
         {
             using var context = new AppDbContext(); // Dispose of the context is handled by the 'using' statement, which ensures that resources are released when the block is exited.
 
-            return await context.Courses.
-                Include(c => c.Institution).
-                ToListAsync();
+            return await context.Courses
+                .Select(c => new CourseListItemData
+                {
+                    Id = c.Id,
+                    Name = c.Name,
+                    InstitutionName = c.Institution.Name,
+                    InstitutionEmail = c.Institution.Email,
+                    TraineeCount = c.Trainees.Count
+                })
+                .ToListAsync();
         }
 
-        public async Task<Course?> GetCourseByIdAsync(int id)
+        public async Task<Course?> GetByIdAsync(int id)
         {
             using var context = new AppDbContext(); // Dispose of the context is handled by the 'using' statement, which ensures that resources are released when the block is exited.
             return await context.Courses.SingleAsync(c => c.Id == id);
+        }
+        
+        public async Task<List<TraineeCoursesListItemData>> GetByTraineeIdAsync(int traineeId)
+        {
+            using var context = new AppDbContext();
+
+            return await context.Courses
+                .Where(c => c.Trainees.Any(t => t.Id == traineeId))
+                .Select(c => new TraineeCoursesListItemData
+                {
+                    CourseName = c.Name,
+                    CourseType = c.TypeDisplayName,
+                    CourseInstitutionName = c.Institution.Name,
+                    CourseInstitutionEmail = c.Institution.Email,
+                    CourseTraineeCount = c.Trainees.Count
+                })
+                .ToListAsync();
         }
         
         /// <summary>
@@ -37,10 +61,10 @@ namespace trainer_companion.Repositories.Courses
                     Course = c,
                     TraineeCount = c.Trainees.Count
                 })
-                .FirstOrDefaultAsync();
+                .SingleAsync();
         }
 
-        public async Task<Course> SaveCourseAsync(Course course)
+        public async Task<Course> SaveAsync(Course course)
         {
             using var context = new AppDbContext(); // Dispose of the context is handled by the 'using' statement, which ensures that resources are released when the block is exited.
             context.Courses.Add(course);
@@ -50,7 +74,7 @@ namespace trainer_companion.Repositories.Courses
             return newCourse;
         }
 
-        public async Task<Course> UpdateCourseAsync(int id, string newName, Course.Types newType)
+        public async Task<Course> UpdateAsync(int id, string newName, Course.Types newType)
         {
             using var context = new AppDbContext(); // Dispose of the context is handled by the 'using' statement, which ensures that resources are released when the block is exited.
             Course course = await context.Courses.SingleAsync(c => c.Id == id);
@@ -61,7 +85,7 @@ namespace trainer_companion.Repositories.Courses
             return course;
         }
 
-        public async Task DeleteCourseAsync(Course course)
+        public async Task DeleteAsync(Course course)
         {
             using var context = new AppDbContext();
             context.Remove(await context.Courses.SingleAsync(c => course.Id == c.Id));
@@ -70,7 +94,7 @@ namespace trainer_companion.Repositories.Courses
 
         public async Task EnrollNewTraineeAsync(Trainee trainee, int courseId)
         {
-            using var context = new Database.AppDbContext();
+            using var context = new AppDbContext();
             Course course = await context.Courses
                 .SingleAsync(c => c.Id == courseId);
             trainee.Courses.Add(course);

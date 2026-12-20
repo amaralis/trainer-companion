@@ -10,9 +10,7 @@
     d:DataContext="{d:DesignInstance Type=vm:WorkspaceCoursesViewModel}"
     d:DesignHeight="450" d:DesignWidth="800">
     <Grid>
-        <Grid>
-            <UserControl
-                Content="{Binding CurrentPane}"/>
-        </Grid>
+        <UserControl
+            Content="{Binding CurrentPane}"/>
     </Grid>
 </ContentControl>

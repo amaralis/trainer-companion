@@ -87,7 +87,7 @@ namespace trainer_companion.ViewModels.Courses
 
             try
             {
-                Course updatedCourse = await cr.UpdateCourseAsync(Course.Id, NewName, NewType);
+                Course updatedCourse = await cr.UpdateAsync(Course.Id, NewName, NewType);
                 OnCourseUpdated(this, updatedCourse);
             }
             catch(Exception ex)

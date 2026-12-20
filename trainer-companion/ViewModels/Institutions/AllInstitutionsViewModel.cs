@@ -32,7 +32,7 @@ namespace trainer_companion.ViewModels.Institutions
 
             try
             {
-                var institutions = await _institutionRepository.GetAllInstitutionsAsync();
+                var institutions = await _institutionRepository.GetAllAsync();
 
                 foreach (Institution i in institutions)
                 {

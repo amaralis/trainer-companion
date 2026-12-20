@@ -1,9 +1,7 @@
-﻿using System.Collections.ObjectModel;
-using System.Diagnostics;
+﻿using System.Diagnostics;
 using System.Windows.Input;
 using trainer_companion.Commands;
 using trainer_companion.Interfaces;
-using trainer_companion.Models;
 using trainer_companion.MVVM;
 using trainer_companion.ViewModels.Trainees;
 
@@ -140,7 +138,7 @@ namespace trainer_companion.ViewModels.Courses
             }
             catch (Exception ex)
             {
-                Trace.WriteLine($"Error updating trainees or course overview data after enrollment for course with id {_courseId}:\n{ex.Message}");
+                Trace.WriteLine($"Error updating trainees or course overview data after enrollment for course with id {_courseId}:\n{ex}");
             }
         }
 

@@ -75,7 +75,7 @@ namespace trainer_companion
             catch (Exception ex)
             {
                 MessageBox.Show(
-                    $"{Strings.Errors_Database_FailedApplyMigrations_MessageBox}:\n\n{ex.Message}",
+                    $"{Strings.Errors_Database_FailedApplyMigrations_MessageBox}:\n\n{ex}",
                     $"{Strings.Errors_Database_FailedApplyMigrations_Caption}",
                     MessageBoxButton.OK,
                     MessageBoxImage.Error);
