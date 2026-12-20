@@ -12,7 +12,6 @@ namespace trainer_companion.ViewModels.Courses
     {
 		private CourseOverviewViewModel? _courseOverviewViewModel;
         private EnrollNewTraineeViewModel? _enrollNewTraineeViewModel;
-        private ObservableCollection<Trainee> _courseTrainees;
         private CourseTraineesViewModel _courseTraineesViewModel;
         private bool _isTraineesTabSelected;
         private bool _isOverviewTabSelected;
