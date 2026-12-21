@@ -156,7 +156,6 @@ namespace trainer_companion.ViewModels.Courses
         private void OnCancelEnrollTrainee()
         {
             IsEnrollingTrainee = false;
-            EnrollNewTraineeViewModel = null!;
         }
     }
 }
