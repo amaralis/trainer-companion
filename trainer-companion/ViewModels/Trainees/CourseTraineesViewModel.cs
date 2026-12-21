@@ -55,7 +55,7 @@ namespace trainer_companion.ViewModels.Trainees
             }
         }
 
-        public async Task UpdateTrainees()
+        public async Task UpdateAsync()
         {
             Trainees.Clear();
             IsLoading = true;

@@ -20,20 +20,6 @@ namespace trainer_companion.ViewModels.Courses
         public ICommand EnrollTraineeCommand { get; private set; }
         public Action ViewAllCoursesClicked { get; set; }
 
-        public bool IsOverviewTabSelected
-        {
-            get { return _isOverviewTabSelected; }
-            set
-            {
-                _isOverviewTabSelected = value;
-
-                if (value)
-                {
-                    OnOverviewTabSelected();
-                }
-            }
-        }
-
         public CourseTraineesViewModel CourseTraineesViewModel
         {
             get { return _courseTraineesViewModel; }
@@ -48,7 +34,11 @@ namespace trainer_companion.ViewModels.Courses
         public EnrollNewTraineeViewModel EnrollNewTraineeViewModel
         {
             get { return _enrollNewTraineeViewModel!; }
-            set { _enrollNewTraineeViewModel = value; }
+            set
+            {
+                _enrollNewTraineeViewModel = value;
+                OnPropertyChanged();
+            }
         }
 
         public bool IsEnrollingTrainee
@@ -58,6 +48,20 @@ namespace trainer_companion.ViewModels.Courses
             {
                 _isEnrollingTrainee = value;
                 OnPropertyChanged();
+            }
+        }
+
+        public bool IsOverviewTabSelected
+        {
+            get { return _isOverviewTabSelected; }
+            set
+            {
+                _isOverviewTabSelected = value;
+
+                if (value)
+                {
+                    OnOverviewTabSelected();
+                }
             }
         }
 
@@ -114,7 +118,7 @@ namespace trainer_companion.ViewModels.Courses
 
         public async void OnTraineesTabSelected()
         {
-            await CourseTraineesViewModel.UpdateTrainees();
+            await CourseTraineesViewModel.UpdateAsync();
         }
 
         public async void OnOverviewTabSelected()
@@ -124,7 +128,8 @@ namespace trainer_companion.ViewModels.Courses
 
         private void OnEnrollTraineeClicked()
         {
-            EnrollNewTraineeViewModel entvm = new(_courseId);
+            EnrollNewTraineeViewModel = new(_courseId);
+            EnrollNewTraineeViewModel.CancelEnrollTrainee += OnCancelEnrollTrainee;
             IsEnrollingTrainee = true;
         }
 
@@ -132,7 +137,7 @@ namespace trainer_companion.ViewModels.Courses
         {
             try
             {
-                await CourseTraineesViewModel.UpdateTrainees();
+                await CourseTraineesViewModel.UpdateAsync();
                 await CourseOverviewViewModel.UpdateAsync();
                 IsEnrollingTrainee = false;
             }
@@ -145,6 +150,7 @@ namespace trainer_companion.ViewModels.Courses
         private void OnCancelEnrollTrainee()
         {
             IsEnrollingTrainee = false;
+            EnrollNewTraineeViewModel = null!;
         }
     }
 }

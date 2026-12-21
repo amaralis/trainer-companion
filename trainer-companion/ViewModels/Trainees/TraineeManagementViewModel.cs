@@ -2,7 +2,6 @@
 using System.Windows.Input;
 using trainer_companion.Commands;
 using trainer_companion.Interfaces;
-using trainer_companion.Models;
 using trainer_companion.MVVM;
 using trainer_companion.ViewModels.Courses;
 using trainer_companion.ViewModels.Notes;
