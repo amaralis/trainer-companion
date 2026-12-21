@@ -1,50 +1,29 @@
 ﻿using System.Diagnostics;
+using trainer_companion.dto;
 using trainer_companion.Interfaces;
-using trainer_companion.Models;
 using trainer_companion.MVVM;
 using trainer_companion.Repositories.Courses;
-using trainer_companion.Resources.Strings;
 
 namespace trainer_companion.ViewModels.Courses
 {
     internal class CourseSummaryViewModel : ObservableObjectBase, IAsyncInitializable
     {
         private readonly CourseRepository _courseRepository = new();
-        private Course? _course;
-        private string? _traineeCount;
-        private int _courseId;
-
-        public Course Course
+        private CourseSummaryData _courseSummaryData;
+        private readonly int _courseId;
+        public CourseSummaryData CourseSummaryData
         {
-            get { return _course!; }
+            get { return _courseSummaryData!; }
             set
             {
-                _course = value;
-                if(value != null)
-                {
-                    _courseId = value.Id;
-                    TraineeCount = string.Format(Strings.CourseTraineeCount, value?.Trainees.Count.ToString());
-                }
-                OnPropertyChanged();
-            }
-        }
-        public string TraineeCount
-        {
-            get { return _traineeCount!; }
-            set
-            {
-                _traineeCount = value;
+                _courseSummaryData = value;
                 OnPropertyChanged();
             }
         }
         
-        /// <summary>
-        /// Only use this constructor if certain that the <see cref="Course" /> is fresh off the database, like in the institution details view.
-        /// </summary>
-        /// <param name="c"></param>
-        public CourseSummaryViewModel(Course c)
+        public CourseSummaryViewModel(int courseId)
         {
-            Course = c;
+            _courseId = courseId;
         }
 
         public async Task InitializeAsync()
@@ -53,16 +32,7 @@ namespace trainer_companion.ViewModels.Courses
 
             try
             {
-                Course? c = await _courseRepository.GetByIdAsync(_courseId);
-
-                if (c == null)
-                {
-                    Trace.WriteLine($"Could not find course with id {_courseId}.");
-                }
-                else
-                {
-                    Course = c;
-                }
+                CourseSummaryData = await _courseRepository.GetSummaryDataAsync(_courseId);
             }
             catch(Exception ex)
             {

@@ -50,7 +50,7 @@ namespace trainer_companion.ViewModels.Courses
 
             try
             {
-                CourseOverviewData? cod = await _courseRepository.GetOverviewDataAsync(_courseId);
+                CourseOverviewData cod = await _courseRepository.GetOverviewDataAsync(_courseId);
 
                 if (cod == null)
                 {
@@ -75,7 +75,7 @@ namespace trainer_companion.ViewModels.Courses
 
             try
             {
-                CourseOverviewData? cod = await _courseRepository.GetOverviewDataAsync(_courseId);
+                CourseOverviewData cod = await _courseRepository.GetOverviewDataAsync(_courseId);
 
                 if (cod == null)
                 {

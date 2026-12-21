@@ -1,6 +1,7 @@
 ﻿using System.Diagnostics;
 using System.Windows.Input;
 using trainer_companion.Commands;
+using trainer_companion.Interfaces;
 using trainer_companion.Models;
 using trainer_companion.MVVM;
 using trainer_companion.Navigation;
@@ -9,17 +10,28 @@ using trainer_companion.ViewModels.Workspaces;
 
 namespace trainer_companion.ViewModels.Courses
 {
-    internal class CourseCardViewModel : ObservableObjectBase
+    internal class CourseCardViewModel : ObservableObjectBase, IAsyncChildrenInitializable
     {
         private readonly Navigator _navigator;
         private CourseRepository _courseRepository = new CourseRepository();
-        private Course? _course;
+        private CourseSummaryViewModel _courseSummaryViewModel;
         private ObservableObjectBase? _currentPane;
-        private bool isNotEditing = true;
-        public CourseSummaryViewModel CourseSummaryViewModel { get; }
+        private Course? _course;
+        private bool isNotEditing = true;        
         public EditCourseViewModel EditCourseViewModel { get; private set; }
         public event EventHandler<Course>? CourseUpdated;
         public event Action<CourseCardViewModel>? CourseDeleted;
+
+        public CourseSummaryViewModel CourseSummaryViewModel
+        {
+            get { return _courseSummaryViewModel; }
+            set
+            {
+                _courseSummaryViewModel = value;
+                OnPropertyChanged();
+            }
+        }
+
         public Course Course
         {
             get { return _course!; }
@@ -29,6 +41,7 @@ namespace trainer_companion.ViewModels.Courses
                 OnPropertyChanged();
             }
         }
+
         public ObservableObjectBase CurrentPane
         {
             get { return _currentPane!; }
@@ -61,7 +74,7 @@ namespace trainer_companion.ViewModels.Courses
             DeleteCourseCommand = new BtnClickRelayCommand<Course>(DeleteCourse);
             GoToCourseCommand = new BtnClickRelayCommand<Course>(GoToCourse);
 
-            CourseSummaryViewModel = new CourseSummaryViewModel(course);
+            CourseSummaryViewModel = new CourseSummaryViewModel(course.Id);
             EditCourseViewModel = new EditCourseViewModel(course);
 
             CurrentPane = CourseSummaryViewModel;
@@ -70,7 +83,7 @@ namespace trainer_companion.ViewModels.Courses
         public void OnCourseUpdated(object? sender, Course updatedCourse)
         {
             Course = updatedCourse;
-            CurrentPane = new CourseSummaryViewModel(updatedCourse);
+            CurrentPane = new CourseSummaryViewModel(updatedCourse.Id);
             IsNotEditing = true;
         }
 
@@ -81,7 +94,7 @@ namespace trainer_companion.ViewModels.Courses
 
         public void OnEditCancelled(object? sender, Course c)
         {
-            CurrentPane = new CourseSummaryViewModel(c); // Prevents stale data from multiple edits of the same course
+            CurrentPane = new CourseSummaryViewModel(c.Id); // Prevents stale data from multiple edits of the same course
             IsNotEditing = true;
         }
 
@@ -110,6 +123,11 @@ namespace trainer_companion.ViewModels.Courses
         private async void GoToCourse(Course c)
         {
             await _navigator.GoToAsync(new WorkspaceCoursesViewModel(_navigator, c.Id));
+        }
+
+        public async Task InitializeChildrenAsync()
+        {
+            await CourseSummaryViewModel.InitializeAsync();
         }
     }
 }

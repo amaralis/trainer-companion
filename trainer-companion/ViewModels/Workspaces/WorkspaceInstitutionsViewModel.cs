@@ -87,6 +87,8 @@ namespace trainer_companion.ViewModels.Workspaces
                 }
 
                 InstitutionDetailsViewModel = new InstitutionDetailsViewModel(i, _navigator);
+                await InstitutionDetailsViewModel.InitializeChildrenAsync();
+
                 CurrentPane = InstitutionDetailsViewModel;
             }
         }

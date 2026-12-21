@@ -2,6 +2,7 @@
 using System.Diagnostics.CodeAnalysis;
 using System.Windows.Input;
 using trainer_companion.Commands;
+using trainer_companion.Interfaces;
 using trainer_companion.Models;
 using trainer_companion.MVVM;
 using trainer_companion.Navigation;
@@ -9,7 +10,7 @@ using trainer_companion.ViewModels.Courses;
 
 namespace trainer_companion.ViewModels.Institutions
 {
-    internal class InstitutionDetailsViewModel : ObservableObjectBase
+    internal class InstitutionDetailsViewModel : ObservableObjectBase, IAsyncChildrenInitializable
     {
         private readonly Navigator _navigator;
         public required Institution Institution { get; set; }
@@ -49,9 +50,9 @@ namespace trainer_companion.ViewModels.Institutions
             CreateCourseViewModel = GetNewCreateCourseViewModel();
 
 
-            foreach (CourseCardViewModel cc in CourseCards)
+            foreach (CourseCardViewModel ccvm in CourseCards)
             {
-                cc.CourseDeleted += OnCourseDeleted;
+                ccvm.CourseDeleted += OnCourseDeleted;
             }
 
             AddCourseCommand = new BtnClickNoArgsRelayCommand(AddCourse);
@@ -95,6 +96,14 @@ namespace trainer_companion.ViewModels.Institutions
             ccvm.CourseAdded += OnCourseAdded;
             ccvm.CourseAddCancelled += OnCourseAddCancelled;
             return ccvm;
+        }
+
+        public async Task InitializeChildrenAsync()
+        {
+            foreach (CourseCardViewModel ccvm in CourseCards)
+            {
+                await ccvm.InitializeChildrenAsync();
+            }
         }
     }
 }

@@ -51,7 +51,7 @@ namespace trainer_companion.Repositories.Courses
         /// </summary>
         /// <param name="cId"></param>
         /// <returns></returns>
-        public async Task<CourseOverviewData?> GetOverviewDataAsync(int cId)
+        public async Task<CourseOverviewData> GetOverviewDataAsync(int cId)
         {
             using var context = new AppDbContext(); // Dispose of the context is handled by the 'using' statement, which ensures that resources are released when the block is exited.
             return await context.Courses
@@ -60,6 +60,21 @@ namespace trainer_companion.Repositories.Courses
                 {
                     Course = c,
                     TraineeCount = c.Trainees.Count
+                })
+                .SingleAsync();
+        }
+        
+        public async Task<CourseSummaryData> GetSummaryDataAsync(int cId)
+        {
+            using var context = new AppDbContext(); // Dispose of the context is handled by the 'using' statement, which ensures that resources are released when the block is exited.
+            return await context.Courses
+                .Where(c => c.Id == cId)
+                .Select(c => new CourseSummaryData
+                {
+                    Id = c.Id,
+                    Name = c.Name,
+                    TraineeCount = c.Trainees.Count,
+                    Type = c.TypeDisplayName
                 })
                 .SingleAsync();
         }
