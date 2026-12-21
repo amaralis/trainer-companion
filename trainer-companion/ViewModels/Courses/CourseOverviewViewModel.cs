@@ -69,7 +69,7 @@ namespace trainer_companion.ViewModels.Courses
             IsLoading = false;
         }
 
-        public async Task UpdateCourseOverviewData()
+        public async Task UpdateAsync()
         {
             IsLoading = true;
 

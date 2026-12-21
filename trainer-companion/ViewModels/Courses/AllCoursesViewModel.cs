@@ -21,7 +21,6 @@ namespace trainer_companion.ViewModels.Courses
             set
             {
                 _selectedCourse = value;
-                //SelectedCourseId = _selectedCourse.Id;
                 if (value is CourseListItemData clid)
                 {
                     NewCourseSelected?.Invoke(clid.Id);
@@ -29,25 +28,6 @@ namespace trainer_companion.ViewModels.Courses
                 }
             }
         }
-
-        //private int? SelectedCourseId
-        //{
-        //    get { return _selectedCourseId!; }
-        //    set
-        //    {
-        //        if (value != _selectedCourseId)
-        //        {
-        //            _selectedCourseId = value;
-
-        //            if (_selectedCourseId is int scId)
-        //            {
-        //                NewCourseSelected?.Invoke(scId);
-        //            }
-
-        //            OnPropertyChanged();
-        //        }
-        //    }
-        //}
 
         public async Task InitializeAsync()
         {

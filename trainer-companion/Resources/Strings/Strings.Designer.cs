@@ -457,6 +457,15 @@ namespace trainer_companion.Resources.Strings {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Notes.
+        /// </summary>
+        public static string TraineesTab_Notes {
+            get {
+                return ResourceManager.GetString("TraineesTab_Notes", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Overview.
         /// </summary>
         public static string TraineesTab_Overview {

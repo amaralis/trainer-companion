@@ -119,7 +119,7 @@ namespace trainer_companion.ViewModels.Courses
 
         public async void OnOverviewTabSelected()
         {
-            await CourseOverviewViewModel.UpdateCourseOverviewData();
+            await CourseOverviewViewModel.UpdateAsync();
         }
 
         private void OnEnrollTraineeClicked()
@@ -133,7 +133,7 @@ namespace trainer_companion.ViewModels.Courses
             try
             {
                 await CourseTraineesViewModel.UpdateTrainees();
-                await CourseOverviewViewModel.UpdateCourseOverviewData();
+                await CourseOverviewViewModel.UpdateAsync();
                 IsEnrollingTrainee = false;
             }
             catch (Exception ex)

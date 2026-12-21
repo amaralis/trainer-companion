@@ -21,6 +21,9 @@
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>
                 <ResourceDictionary Source="pack://application:,,,/PresentationFramework.Fluent;component/Themes/Fluent.Dark.xaml"/>
+                <!-- Simple Data Templates -->
+
+                <ResourceDictionary Source="/Resources/Notes/SingleNoteTemplate.xaml"/>
             </ResourceDictionary.MergedDictionaries>
             
             <!-- DataGrid styles -->
@@ -39,12 +42,13 @@
                 </Style.Triggers>
             </Style>
 
-            <!--Navigation-->
-            
+            <!-- Navigation -->
+
             <DataTemplate DataType="{x:Type vmsidenav:SidePaneViewModel}">
                 <vsidenav:SidePaneView />
-            </DataTemplate>            
+            </DataTemplate>
             
+
             <!-- MVVM views - Move what's below into their own template files once this grows to an obnoxious degree -->
             
             <DataTemplate DataType="{x:Type vmdashboard:DashboardViewModel}">
@@ -100,6 +104,9 @@
             </DataTemplate>
             <DataTemplate DataType="{x:Type vmcourses:TraineeCoursesViewModel}">
                 <vcourses:TraineeCoursesView />
+            </DataTemplate>
+            <DataTemplate DataType="{x:Type vmnotes:TraineeNotesViewModel}">
+                <vnotes:TraineeNotesView/>
             </DataTemplate>
 
             <!-- Workspace Templates -->

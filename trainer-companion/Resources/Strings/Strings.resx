@@ -198,6 +198,9 @@
   <data name="TraineesTab_Overview" xml:space="preserve">
     <value>Overview</value>
   </data>
+  <data name="TraineesTab_Notes" xml:space="preserve">
+    <value>Notes</value>
+  </data>
   <data name="TraineesTab_Courses" xml:space="preserve">
     <value>Courses</value>
   </data>

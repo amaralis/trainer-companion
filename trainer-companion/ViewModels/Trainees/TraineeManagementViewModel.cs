@@ -1,28 +1,42 @@
-﻿using System.Windows.Input;
+﻿using System.Collections.ObjectModel;
+using System.Windows.Input;
 using trainer_companion.Commands;
+using trainer_companion.Interfaces;
 using trainer_companion.Models;
 using trainer_companion.MVVM;
 using trainer_companion.ViewModels.Courses;
+using trainer_companion.ViewModels.Notes;
 
 namespace trainer_companion.ViewModels.Trainees
 {
-    internal class TraineeManagementViewModel : ObservableObjectBase
+    internal class TraineeManagementViewModel : ObservableObjectBase, IAsyncChildrenInitializable
     {
-        private TraineeOverviewViewModel? _TraineeOverviewViewModel;
+        private TraineeOverviewViewModel _traineeOverviewViewModel;
         private EnrollNewTraineeViewModel _enrollNewTraineeViewModel;
+        private TraineeCoursesViewModel _traineeCoursesViewModel;
+        private TraineeNotesViewModel _traineeNotesViewModel;
         private bool _isOverviewTabSelected;
         private bool _isCoursesTabSelected;
         private int _traineeId;
         public ICommand ViewAllTraineesCommand { get; private set; }
         public Action ViewAllTraineesClicked { get; set; }
-        private TraineeCoursesViewModel _TraineeCoursesViewModel;
+
+        public TraineeNotesViewModel TraineeNotesViewModel
+        {
+            get { return _traineeNotesViewModel; }
+            set
+            {
+                _traineeNotesViewModel = value;
+                OnPropertyChanged();
+            }
+        }
 
         public TraineeCoursesViewModel TraineeCoursesViewModel
         {
-            get { return _TraineeCoursesViewModel; }
+            get { return _traineeCoursesViewModel; }
             set
             {
-                _TraineeCoursesViewModel = value;
+                _traineeCoursesViewModel = value;
                 OnPropertyChanged();
             }
         }
@@ -63,10 +77,10 @@ namespace trainer_companion.ViewModels.Trainees
 
         public TraineeOverviewViewModel TraineeOverviewViewModel
         {
-            get { return _TraineeOverviewViewModel!; }
+            get { return _traineeOverviewViewModel; }
             set
             {
-                _TraineeOverviewViewModel = value;
+                _traineeOverviewViewModel = value;
                 OnPropertyChanged();
             }
         }
@@ -80,6 +94,9 @@ namespace trainer_companion.ViewModels.Trainees
 
             TraineeOverviewViewModel = new TraineeOverviewViewModel(traineeId);
             _ = TraineeOverviewViewModel.InitializeAsync();
+            
+            TraineeNotesViewModel = new TraineeNotesViewModel(traineeId);
+            _ = TraineeNotesViewModel.InitializeAsync();
 
             ViewAllTraineesCommand = new BtnClickNoArgsRelayCommand(OnViewAllTraineesClicked);
         }

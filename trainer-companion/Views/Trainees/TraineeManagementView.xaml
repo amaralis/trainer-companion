@@ -4,7 +4,8 @@
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
     xmlns:local="clr-namespace:trainer_companion.Views.Trainees"
-        xmlns:vm="clr-namespace:trainer_companion.ViewModels.Trainees"
+    xmlns:vm="clr-namespace:trainer_companion.ViewModels.Trainees"
+    xmlns:vmnotes="clr-namespace:trainer_companion.ViewModels.Notes"
     xmlns:res="clr-namespace:trainer_companion.Resources.Strings"
     mc:Ignorable="d"
     d:DataContext="{d:DesignInstance Type=vm:TraineeManagementViewModel}"
@@ -37,14 +38,20 @@
                 Header="{x:Static res:Strings.TraineesTab_Courses}"
                 IsSelected="{Binding IsCoursesTabSelected, Mode=OneWayToSource}">
                 <Grid>
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="2*" />
-                        <ColumnDefinition Width="*" />
-                    </Grid.ColumnDefinitions>
-
                     <UserControl
                         Grid.Column="0"
                         Content="{Binding TraineeCoursesViewModel}"/>
+
+                </Grid>
+            </TabItem>
+            
+            <TabItem
+                Header="{x:Static res:Strings.TraineesTab_Notes}"
+                IsSelected="{Binding IsCoursesTabSelected, Mode=OneWayToSource}">
+                <Grid>
+                    <UserControl
+                        Grid.Column="0"
+                        Content="{Binding TraineeNotesViewModel}"/>
 
                 </Grid>
             </TabItem>
