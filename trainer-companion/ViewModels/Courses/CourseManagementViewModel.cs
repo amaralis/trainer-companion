@@ -30,7 +30,6 @@ namespace trainer_companion.ViewModels.Courses
             }
         }
 
-
         public EnrollNewTraineeViewModel EnrollNewTraineeViewModel
         {
             get { return _enrollNewTraineeViewModel!; }
@@ -51,6 +50,9 @@ namespace trainer_companion.ViewModels.Courses
             }
         }
 
+        /// <summary>
+        /// This is referenced on the WPF side.
+        /// </summary>
         public bool IsOverviewTabSelected
         {
             get { return _isOverviewTabSelected; }
@@ -65,6 +67,9 @@ namespace trainer_companion.ViewModels.Courses
             }
         }
 
+        /// <summary>
+        /// This is referenced on the WPF side.
+        /// </summary>
         public bool IsTraineesTabSelected
         {
             get { return _isTraineesTabSelected; }
