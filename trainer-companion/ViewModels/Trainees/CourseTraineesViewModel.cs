@@ -10,25 +10,18 @@ namespace trainer_companion.ViewModels.Trainees
     internal class CourseTraineesViewModel : ObservableObjectBase, IAsyncInitializable
     {
         private TraineeRepository _traineeRepository = new();
-        private int _courseId;
+        private readonly int _courseId;
         public ObservableCollection<Trainee> Trainees { get; set; }
-
-
-        public int CourseId
-        {
-            get { return _courseId; }
-            set { _courseId = value; }
-        }
 
         public CourseTraineesViewModel(int courseId)
         {
-            CourseId = courseId;
+            _courseId = courseId;
             Trainees = new();
         }
 
         public async Task InitializeAsync()
         {
-            await GetTraineesByCourseIdAsync(CourseId);
+            await GetTraineesByCourseIdAsync(_courseId);
         }
 
         public async Task GetTraineesByCourseIdAsync(int courseId)

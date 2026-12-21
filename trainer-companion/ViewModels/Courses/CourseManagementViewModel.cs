@@ -134,6 +134,7 @@ namespace trainer_companion.ViewModels.Courses
         private void OnEnrollTraineeClicked()
         {
             EnrollNewTraineeViewModel = new(_courseId);
+            EnrollNewTraineeViewModel.NewTraineeEnrolled += OnNewTraineeEnrolled;
             EnrollNewTraineeViewModel.CancelEnrollTrainee += OnCancelEnrollTrainee;
             IsEnrollingTrainee = true;
         }
