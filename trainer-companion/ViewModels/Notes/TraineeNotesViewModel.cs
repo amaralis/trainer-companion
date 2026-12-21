@@ -41,6 +41,7 @@ namespace trainer_companion.ViewModels.Notes
         
         public async Task UpdateAsync()
         {
+            Notes.Clear();
             IsLoading = true;
             
             try

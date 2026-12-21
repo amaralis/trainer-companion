@@ -56,7 +56,7 @@ namespace trainer_companion.ViewModels.Courses
             }
         }
 
-        public async Task UpdateCourses()
+        public async Task UpdateAsync()
         {
             Courses.Clear();
             IsLoading = true;

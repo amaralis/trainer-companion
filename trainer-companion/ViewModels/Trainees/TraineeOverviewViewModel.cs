@@ -47,7 +47,7 @@ namespace trainer_companion.ViewModels.Trainees
             IsLoading = false;
         }
 
-        public async Task UpdateTraineeData()
+        public async Task UpdateAsync()
         {
             IsLoading = true;
 

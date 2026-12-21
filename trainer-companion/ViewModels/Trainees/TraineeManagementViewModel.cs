@@ -17,9 +17,11 @@ namespace trainer_companion.ViewModels.Trainees
         private TraineeNotesViewModel _traineeNotesViewModel;
         private bool _isOverviewTabSelected;
         private bool _isCoursesTabSelected;
+        private bool _isNotesTabSelected;
         private int _traineeId;
         public ICommand ViewAllTraineesCommand { get; private set; }
         public Action ViewAllTraineesClicked { get; set; }
+
 
         public TraineeNotesViewModel TraineeNotesViewModel
         {
@@ -41,7 +43,6 @@ namespace trainer_companion.ViewModels.Trainees
             }
         }
 
-
         public bool IsOverviewTabSelected
         {
             get { return _isOverviewTabSelected; }
@@ -55,6 +56,7 @@ namespace trainer_companion.ViewModels.Trainees
                 }
             }
         }
+
         public bool IsCoursesTabSelected
         {
             get { return _isCoursesTabSelected; }
@@ -64,11 +66,23 @@ namespace trainer_companion.ViewModels.Trainees
 
                 if (value)
                 {
-                    OnOverviewTabSelected();
+                    OnCoursesTabSelected();
                 }
             }
         }
 
+        public bool IsNotesTabSelected
+        {
+            get { return _isNotesTabSelected; }
+            set
+            {
+                _isNotesTabSelected = value;
+                if (value)
+                {
+                    OnNotesTabSelected();
+                }
+            }
+        }
         public EnrollNewTraineeViewModel EnrollNewTraineeViewModel
         {
             get { return _enrollNewTraineeViewModel!; }
@@ -113,7 +127,17 @@ namespace trainer_companion.ViewModels.Trainees
 
         public async void OnOverviewTabSelected()
         {
-            await TraineeOverviewViewModel.UpdateTraineeData();
+            await TraineeOverviewViewModel.UpdateAsync();
+        }
+        
+        public async void OnCoursesTabSelected()
+        {
+            await TraineeCoursesViewModel.UpdateAsync();
+        }
+        
+        public async void OnNotesTabSelected()
+        {
+            await TraineeNotesViewModel.UpdateAsync();
         }
     }
 }

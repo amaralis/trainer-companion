@@ -47,7 +47,7 @@
             
             <TabItem
                 Header="{x:Static res:Strings.TraineesTab_Notes}"
-                IsSelected="{Binding IsCoursesTabSelected, Mode=OneWayToSource}">
+                IsSelected="{Binding IsNotesTabSelected, Mode=OneWayToSource}">
                 <Grid>
                     <UserControl
                         Grid.Column="0"
