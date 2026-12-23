@@ -48,7 +48,7 @@ namespace trainer_companion.ViewModels.Navigation
             switch (SelectedWorkspace)
             {
                 case WorkspaceTypes.Institutions:
-                    await _navigator.GoToAsync(new WorkspaceInstitutionsViewModel(_navigator));
+                    await _navigator.GoToAsync(new WorkspaceInstitutionsViewModel(_navigator, null));
                     SelectedWorkspace = SelectedWorkspace;
                     break;
                 case WorkspaceTypes.Courses:
@@ -63,19 +63,6 @@ namespace trainer_companion.ViewModels.Navigation
                     throw new ArgumentException($"Invalid navigation target: {SelectedWorkspace}");
 
             };
-        }
-
-        public ObservableObjectBase GetViewModelFromType(WorkspaceTypes type)
-        {
-            switch (type)
-            {
-                case WorkspaceTypes.Institutions:
-                    return new WorkspaceInstitutionsViewModel(_navigator);
-                case WorkspaceTypes.Courses:
-                    return new WorkspaceCoursesViewModel(_navigator, null);
-                default:
-                    throw new ArgumentException($"Invalid workspace type target: {nameof(type)}");
-            }
         }
         
         public static WorkspaceTypes GetTypeFromViewModel(ObservableObjectBase vm)

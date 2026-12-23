@@ -8,26 +8,38 @@ namespace trainer_companion.ViewModels.Workspaces
     internal class WorkspaceInstitutionsViewModel : ObservableObjectBase, IAsyncChildrenInitializable
     {
         private readonly Navigator _navigator;
-        public AllInstitutionsViewModel AllInstitutionsViewModel { get; set; }
         private ObservableObjectBase? _currentPane;
 
-        public ObservableObjectBase? CurrentPane
+        public ObservableObjectBase CurrentPane
         {
-            get { return _currentPane; }
+            get { return _currentPane!; }
             set
             {
                 _currentPane = value;
+                if (value is InstitutionManagementViewModel cmvm)
+                {
+                    cmvm.ViewAllInstitutionsClicked += OnViewAllInstitutionsClicked;
+                }
+                else if (value is AllInstitutionsViewModel acvm)
+                {
+                    acvm.NewInstitutionSelected += OnNewInstitutionSelected;
+                }
                 OnPropertyChanged();
             }
         }
 
+        /// <summary>
+        /// This workspace always displays either the institutions list pane, or a single institution management pane.
+        /// </summary>
+        /// <param name="n"></param>
+        /// <param name="institutionId"></param>
         public WorkspaceInstitutionsViewModel(Navigator n, int? institutionId)
         {
             _navigator = n;
 
-            if (institutionId is int iId)
+            if (institutionId is int cId)
             {
-                CurrentPane = new InstitutionManagementViewModel(iId);
+                CurrentPane = new InstitutionManagementViewModel(cId);
             }
             else
             {
@@ -47,13 +59,13 @@ namespace trainer_companion.ViewModels.Workspaces
         /// <returns></returns>
         public async Task InitializeChildrenAsync()
         {
-            if (CurrentPane is AllInstitutionsViewModel aivm)
+            if (CurrentPane is AllInstitutionsViewModel acvm)
             {
-                await aivm.InitializeAsync();
+                await acvm.InitializeAsync();
             }
-            else if (CurrentPane is InstitutionManagementViewModel imvm)
+            else if (CurrentPane is InstitutionManagementViewModel cmvm)
             {
-                await imvm.InitializeChildrenAsync();
+                await cmvm.InitializeChildrenAsync();
             }
         }
 

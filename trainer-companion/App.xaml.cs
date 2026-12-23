@@ -67,7 +67,7 @@ namespace trainer_companion
                 //await navigator.GoToAsync(new CreateNoteViewModel(trainee));
 
                 //await navigator.GoToAsync(new WorkspaceCoursesViewModel(navigator, null));
-                await navigator.GoToAsync(new WorkspaceInstitutionsViewModel(navigator));
+                await navigator.GoToAsync(new WorkspaceInstitutionsViewModel(navigator, null));
 
                 // End testing block
 

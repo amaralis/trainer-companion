@@ -186,6 +186,9 @@
   <data name="Button_AddCourse" xml:space="preserve">
     <value>Add Course</value>
   </data>
+  <data name="Button_AddInstitution" xml:space="preserve">
+    <value>Add Institution</value>
+  </data>
   <data name="CourseTraineeCount" xml:space="preserve">
     <value>{0} trainees enrolled.</value>
   </data>
@@ -197,6 +200,12 @@
   </data>
   <data name="CoursesTab_Overview" xml:space="preserve">
     <value>Overview</value>
+  </data>
+  <data name="InstitutionsTab_Overview" xml:space="preserve">
+    <value>Overview</value>
+  </data>
+  <data name="InstitutionsTab_Courses" xml:space="preserve">
+    <value>Courses</value>
   </data>
   <data name="TraineesTab_Overview" xml:space="preserve">
     <value>Overview</value>
@@ -263,6 +272,9 @@
   </data>
   <data name="Button_ViewAllCourses" xml:space="preserve">
     <value>View All Courses</value>
+  </data>
+  <data name="Button_ViewAllInstitutions" xml:space="preserve">
+    <value>View All Institutions</value>
   </data>
   <data name="Button_ViewAllTrainees" xml:space="preserve">
     <value>View All Trainees</value>

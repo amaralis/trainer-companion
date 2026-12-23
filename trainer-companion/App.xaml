@@ -66,8 +66,8 @@
             <DataTemplate DataType="{x:Type vminstitutions:CreateInstitutionViewModel}">
                 <vinstitutions:CreateInstitutionView />
             </DataTemplate>
-            <DataTemplate DataType="{x:Type vmcourses:CreateCourseViewModel}">
-                <vcourses:CreateCourseView />
+            <DataTemplate DataType="{x:Type vminstitutions:AddNewCourseViewModel}">
+                <vinstitutions:AddNewCourseView />
             </DataTemplate>
             <DataTemplate DataType="{x:Type vmcourses:EnrollNewTraineeViewModel}">
                 <vcourses:EnrollNewTraineeView />
@@ -83,6 +83,9 @@
             </DataTemplate>
             <DataTemplate DataType="{x:Type vmcourses:CourseManagementViewModel}">
                 <vcourses:CourseManagementView />
+            </DataTemplate>
+            <DataTemplate DataType="{x:Type vminstitutions:InstitutionManagementViewModel}">
+                <vinstitutions:InstitutionManagementView />
             </DataTemplate>
             <DataTemplate DataType="{x:Type vmcourses:CourseOverviewViewModel}">
                 <vcourses:CourseOverviewView />

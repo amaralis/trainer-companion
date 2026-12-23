@@ -1,6 +1,6 @@
 ﻿using System.Windows.Controls;
 
-namespace trainer_companion.Views.Courses
+namespace trainer_companion.Views.Trainees
 {
     public partial class TraineeCoursesView : ContentControl
     {

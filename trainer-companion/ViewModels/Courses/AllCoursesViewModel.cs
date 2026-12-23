@@ -11,7 +11,7 @@ namespace trainer_companion.ViewModels.Courses
     {
         private CourseRepository _courseRepository = new CourseRepository();
         private CourseListItemData? _selectedCourse;
-        private int? _selectedCourseId;
+        private int? _selectedCourseId; // Referenced by WPF
         public ObservableCollection<CourseListItemData> Courses { get; } = new();
         public Action<int>? NewCourseSelected { get; set; }
 

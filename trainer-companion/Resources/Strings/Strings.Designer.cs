@@ -151,6 +151,15 @@ namespace trainer_companion.Resources.Strings {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Add Institution.
+        /// </summary>
+        public static string Button_AddInstitution {
+            get {
+                return ResourceManager.GetString("Button_AddInstitution", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Cancel.
         /// </summary>
         public static string Button_Cancel {
@@ -228,6 +237,15 @@ namespace trainer_companion.Resources.Strings {
         public static string Button_ViewAllCourses {
             get {
                 return ResourceManager.GetString("Button_ViewAllCourses", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to View All Institutions.
+        /// </summary>
+        public static string Button_ViewAllInstitutions {
+            get {
+                return ResourceManager.GetString("Button_ViewAllInstitutions", resourceCulture);
             }
         }
         
@@ -435,6 +453,24 @@ namespace trainer_companion.Resources.Strings {
         public static string InstitutionCourseCount {
             get {
                 return ResourceManager.GetString("InstitutionCourseCount", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Courses.
+        /// </summary>
+        public static string InstitutionsTab_Courses {
+            get {
+                return ResourceManager.GetString("InstitutionsTab_Courses", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Overview.
+        /// </summary>
+        public static string InstitutionsTab_Overview {
+            get {
+                return ResourceManager.GetString("InstitutionsTab_Overview", resourceCulture);
             }
         }
         

@@ -11,7 +11,7 @@ namespace trainer_companion.ViewModels.Institutions
     {
         private InstitutionRepository _institutionRepository = new InstitutionRepository();
         private InstitutionListItemData? _selectedInstitution;
-        private int? _selectedInstitutionId;
+        private int? _selectedInstitutionId; // Referenced by WPF
         public ObservableCollection<InstitutionListItemData> Institutions { get; } = new();
         public Action<int>? NewInstitutionSelected { get; set; }
 

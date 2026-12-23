@@ -21,30 +21,30 @@
             Orientation="Horizontal"
             HorizontalAlignment="Left">
             <Button
-                Content="{x:Static res:Strings.Button_ViewAllCourses}"
-                Command="{Binding ViewAllCoursesCommand}"/>
+                Content="{x:Static res:Strings.Button_ViewAllInstitutions}"
+                Command="{Binding ViewAllInstitutionsCommand}"/>
             <Button
-                Content="{x:Static res:Strings.Button_EnrollTrainee}"
-                Command="{Binding EnrollTraineeCommand}"/>
+                Content="{x:Static res:Strings.Button_AddInstitution}"
+                Command="{Binding AddInstitutionCommand}"/>
         </StackPanel>
 
         <UserControl
             Grid.Row="1"
-            Content="{Binding EnrollNewTraineeViewModel}"
-            Visibility="{Binding IsEnrollingTrainee, Converter={StaticResource BooleanToVisibilityConverter}}"/>
+            Content="{Binding AddNewInstitutionViewModel}"
+            Visibility="{Binding IsAddingInstitution, Converter={StaticResource BooleanToVisibilityConverter}}"/>
 
         <TabControl
             Grid.Row="2">
             <TabItem
-                Header="{x:Static res:Strings.CoursesTab_Overview}"
+                Header="{x:Static res:Strings.InstitutionsTab_Overview}"
                 IsSelected="{Binding IsOverviewTabSelected, Mode=OneWayToSource}">
                 <UserControl
-            Content="{Binding CourseOverviewViewModel, Mode=TwoWay}"/>
+            Content="{Binding InstitutionOverviewViewModel, Mode=TwoWay}"/>
             </TabItem>
 
             <TabItem
-                Header="{x:Static res:Strings.CoursesTab_Trainees}"
-                IsSelected="{Binding IsTraineesTabSelected, Mode=OneWayToSource}">
+                Header="{x:Static res:Strings.InstitutionsTab_Courses}"
+                IsSelected="{Binding IsCoursesTabSelected, Mode=OneWayToSource}">
                 <Grid>
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="2*" />
@@ -53,8 +53,7 @@
 
                     <UserControl
                         Grid.Column="0"
-                        Content="{Binding CourseTraineesViewModel}"/>
-
+                        Content="{Binding InstitutionCoursesViewModel}"/>
                 </Grid>
             </TabItem>
         </TabControl>
