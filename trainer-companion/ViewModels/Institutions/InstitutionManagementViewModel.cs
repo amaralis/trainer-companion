@@ -4,49 +4,48 @@ using trainer_companion.Commands;
 using trainer_companion.Interfaces;
 using trainer_companion.MVVM;
 using trainer_companion.ViewModels.Courses;
-using trainer_companion.ViewModels.Trainees;
 
 namespace trainer_companion.ViewModels.Institutions
 {
     internal class InstitutionManagementViewModel : ObservableObjectBase, IAsyncChildrenInitializable
     {
         private CourseOverviewViewModel? _courseOverviewViewModel;
-        private EnrollNewTraineeViewModel? _enrollNewTraineeViewModel;
-        private CourseTraineesViewModel _courseTraineesViewModel;
-        private bool _isTraineesTabSelected;
+        private AddNewCourseViewModel? _addNewCourseViewModel;
+        private InstitutionCoursesViewModel _institutionCoursesViewModel;
+        private bool _isCoursesTabSelected;
         private bool _isOverviewTabSelected;
         private int _courseId;
-        private bool _isEnrollingTrainee;
+        private bool _isAddingCourse;
         public ICommand ViewAllCoursesCommand { get; private set; }
-        public ICommand EnrollTraineeCommand { get; private set; }
+        public ICommand AddCourseCommand { get; private set; }
         public Action ViewAllCoursesClicked { get; set; }
 
-        public CourseTraineesViewModel CourseTraineesViewModel
+        public InstitutionCoursesViewModel InstitutionCoursesViewModel
         {
-            get { return _courseTraineesViewModel; }
+            get { return _institutionCoursesViewModel; }
             set
             {
-                _courseTraineesViewModel = value;
+                _institutionCoursesViewModel = value;
                 OnPropertyChanged();
             }
         }
 
-        public EnrollNewTraineeViewModel EnrollNewTraineeViewModel
+        public AddNewCourseViewModel AddNewCourseViewModel
         {
-            get { return _enrollNewTraineeViewModel!; }
+            get { return _addNewCourseViewModel!; }
             set
             {
-                _enrollNewTraineeViewModel = value;
+                _addNewCourseViewModel = value;
                 OnPropertyChanged();
             }
         }
 
-        public bool IsEnrollingTrainee
+        public bool IsAddingCourse
         {
-            get { return _isEnrollingTrainee; }
+            get { return _isAddingCourse; }
             set
             {
-                _isEnrollingTrainee = value;
+                _isAddingCourse = value;
                 OnPropertyChanged();
             }
         }
@@ -71,15 +70,15 @@ namespace trainer_companion.ViewModels.Institutions
         /// <summary>
         /// This is referenced on the WPF side.
         /// </summary>
-        public bool IsTraineesTabSelected
+        public bool IsCoursesTabSelected
         {
-            get { return _isTraineesTabSelected; }
+            get { return _isCoursesTabSelected; }
             set
             {
-                _isTraineesTabSelected = value;
+                _isCoursesTabSelected = value;
                 if (value)
                 {
-                    OnTraineesTabSelected();
+                    OnCoursesTabSelected();
                 }
             }
         }
@@ -98,18 +97,18 @@ namespace trainer_companion.ViewModels.Institutions
         {
             _courseId = courseId;
 
-            CourseTraineesViewModel = new(courseId);
-            _ = CourseTraineesViewModel.InitializeAsync();
+            InstitutionCoursesViewModel = new(courseId);
+            _ = InstitutionCoursesViewModel.InitializeAsync();
 
             CourseOverviewViewModel = new CourseOverviewViewModel(courseId);
             _ = CourseOverviewViewModel.InitializeAsync();
 
-            EnrollNewTraineeViewModel = new(courseId);
-            EnrollNewTraineeViewModel.NewTraineeEnrolled += OnNewTraineeEnrolled;
-            EnrollNewTraineeViewModel.CancelEnrollTrainee += OnCancelEnrollTrainee;
+            AddNewCourseViewModel = new(courseId);
+            AddNewCourseViewModel.NewCourseAdded += OnNewCourseAdded;
+            AddNewCourseViewModel.CancelAddCourse += OnCancelAddCourse;
 
             ViewAllCoursesCommand = new BtnClickNoArgsRelayCommand(OnViewAllCoursesClicked);
-            EnrollTraineeCommand = new BtnClickNoArgsRelayCommand(OnEnrollTraineeClicked);
+            AddCourseCommand = new BtnClickNoArgsRelayCommand(OnAddCourseClicked);
         }
 
         public async Task InitializeChildrenAsync()
@@ -122,9 +121,9 @@ namespace trainer_companion.ViewModels.Institutions
             ViewAllCoursesClicked?.Invoke();
         }
 
-        public async void OnTraineesTabSelected()
+        public async void OnCoursesTabSelected()
         {
-            await CourseTraineesViewModel.UpdateAsync();
+            await InstitutionCoursesViewModel.UpdateAsync();
         }
 
         public async void OnOverviewTabSelected()
@@ -132,31 +131,31 @@ namespace trainer_companion.ViewModels.Institutions
             await CourseOverviewViewModel.UpdateAsync();
         }
 
-        private void OnEnrollTraineeClicked()
+        private void OnAddCourseClicked()
         {
-            EnrollNewTraineeViewModel = new(_courseId);
-            EnrollNewTraineeViewModel.NewTraineeEnrolled += OnNewTraineeEnrolled;
-            EnrollNewTraineeViewModel.CancelEnrollTrainee += OnCancelEnrollTrainee;
-            IsEnrollingTrainee = true;
+            AddNewCourseViewModel = new(_courseId);
+            AddNewCourseViewModel.NewCourseAdded += OnNewCourseAdded;
+            AddNewCourseViewModel.CancelAddCourse += OnCancelAddCourse;
+            IsAddingCourse = true;
         }
 
-        private async void OnNewTraineeEnrolled()
+        private async void OnNewCourseAdded()
         {
             try
             {
-                await CourseTraineesViewModel.UpdateAsync();
+                await InstitutionCoursesViewModel.UpdateAsync();
                 await CourseOverviewViewModel.UpdateAsync();
-                IsEnrollingTrainee = false;
+                IsAddingCourse = false;
             }
             catch (Exception ex)
             {
-                Trace.WriteLine($"Error updating trainees or course overview data after enrollment for course with id {_courseId}:\n{ex}");
+                Trace.WriteLine($"Error updating courses or course overview data after addition for course with id {_courseId}:\n{ex}");
             }
         }
 
-        private void OnCancelEnrollTrainee()
+        private void OnCancelAddCourse()
         {
-            IsEnrollingTrainee = false;
+            IsAddingCourse = false;
         }
     }
 }

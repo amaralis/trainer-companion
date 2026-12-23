@@ -1,7 +1,7 @@
 ﻿using System.Collections.ObjectModel;
 using System.Diagnostics;
+using trainer_companion.dto;
 using trainer_companion.Interfaces;
-using trainer_companion.Models;
 using trainer_companion.MVVM;
 using trainer_companion.Repositories.Institutions;
 
@@ -10,18 +10,22 @@ namespace trainer_companion.ViewModels.Institutions
     internal class AllInstitutionsViewModel : ObservableObjectBase, IAsyncInitializable
     {
         private InstitutionRepository _institutionRepository = new InstitutionRepository();
-        public ObservableCollection<Institution> Institutions { get; } = new();
-        public EventHandler<Institution>? SelectedInstitutionChanged;
-        private Institution? _selectedInstitution;
+        private InstitutionListItemData? _selectedInstitution;
+        private int? _selectedInstitutionId;
+        public ObservableCollection<InstitutionListItemData> Institutions { get; } = new();
+        public Action<int>? NewInstitutionSelected { get; set; }
 
-        public Institution SelectedInstitution
+        public InstitutionListItemData SelectedInstitution
         {
             get { return _selectedInstitution!; }
             set
             {
                 _selectedInstitution = value;
-                SelectedInstitutionChanged?.Invoke(this, value);
-                OnPropertyChanged();
+                if (value is InstitutionListItemData clid)
+                {
+                    NewInstitutionSelected?.Invoke(clid.Id);
+
+                }
             }
         }
 
@@ -32,33 +36,21 @@ namespace trainer_companion.ViewModels.Institutions
 
             try
             {
-                var institutions = await _institutionRepository.GetAllAsync();
+                List<InstitutionListItemData> institutions = await _institutionRepository.GetListItemDataAsync();
 
-                foreach (Institution i in institutions)
+                foreach (InstitutionListItemData ilid in institutions)
                 {
-                    Institutions.Add(i);
+                    Institutions.Add(ilid);
                 }
-
-                if (Institutions.Count > 0)
-                {
-                    SelectedInstitution = Institutions[0];
-                }
-
             }
             catch (Exception ex)
             {
-                Trace.WriteLine($"Error occurred while fetching institutions: {ex}");
+                Trace.WriteLine($"Error occurred while fetching institutions:\n{ex}");
             }
             finally
             {
                 IsLoading = false;
             }
-        }
-
-        public void SelectInstitutionById(int id)
-        {
-            var institution = Institutions.Single(i => i.Id == id);
-            SelectedInstitution = institution;
         }
     }
 }

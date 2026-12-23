@@ -63,9 +63,9 @@ namespace trainer_companion.ViewModels.Workspaces
             {
                 await acvm.InitializeAsync();
             }
-            else if (CurrentPane is CourseManagementViewModel csvm)
+            else if (CurrentPane is CourseManagementViewModel cmvm)
             {
-                await csvm.InitializeChildrenAsync();
+                await cmvm.InitializeChildrenAsync();
             }
         }
 

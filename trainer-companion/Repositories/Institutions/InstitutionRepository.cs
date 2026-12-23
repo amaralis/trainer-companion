@@ -1,5 +1,6 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using trainer_companion.Database;
+using trainer_companion.dto;
 using trainer_companion.Models;
 
 namespace trainer_companion.Repositories.Institutions
@@ -29,6 +30,20 @@ namespace trainer_companion.Repositories.Institutions
                 .SingleAsync(i => i.Id == institutionId);
             
             return institution.Courses;
+        }
+
+        public async Task<List<InstitutionListItemData>> GetListItemDataAsync()
+        {
+            using var context = new AppDbContext(); // Dispose of the context is handled by the 'using' statement, which ensures that resources are released when the block is exited.
+
+            return await context.Institutions
+                .Select(i => new InstitutionListItemData
+                {
+                    Id = i.Id,
+                    Name = i.Name,
+                    Email = i.Email,
+                })
+                .ToListAsync();
         }
     }
 }
