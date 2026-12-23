@@ -24,14 +24,14 @@
                 Content="{x:Static res:Strings.Button_ViewAllInstitutions}"
                 Command="{Binding ViewAllInstitutionsCommand}"/>
             <Button
-                Content="{x:Static res:Strings.Button_AddInstitution}"
-                Command="{Binding AddInstitutionCommand}"/>
+                Content="{x:Static res:Strings.Button_AddCourse}"
+                Command="{Binding AddCourseCommand}"/>
         </StackPanel>
 
         <UserControl
             Grid.Row="1"
-            Content="{Binding AddNewInstitutionViewModel}"
-            Visibility="{Binding IsAddingInstitution, Converter={StaticResource BooleanToVisibilityConverter}}"/>
+            Content="{Binding AddNewCourseViewModel}"
+            Visibility="{Binding IsAddingCourse, Converter={StaticResource BooleanToVisibilityConverter}}"/>
 
         <TabControl
             Grid.Row="2">

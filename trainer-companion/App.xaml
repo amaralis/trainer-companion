@@ -90,6 +90,12 @@
             <DataTemplate DataType="{x:Type vmcourses:CourseOverviewViewModel}">
                 <vcourses:CourseOverviewView />
             </DataTemplate>
+            <DataTemplate DataType="{x:Type vminstitutions:InstitutionOverviewViewModel}">
+                <vinstitutions:InstitutionOverviewView />
+            </DataTemplate>
+            <DataTemplate DataType="{x:Type vminstitutions:InstitutionCoursesViewModel}">
+                <vinstitutions:InstitutionCoursesView />
+            </DataTemplate>
             <DataTemplate DataType="{x:Type vmtrainees:TraineeManagementViewModel}">
                 <vtrainees:TraineeManagementView />
             </DataTemplate>

@@ -258,6 +258,9 @@
   <data name="TraineeCoursesDataGrid_Header_Name" xml:space="preserve">
     <value>Course</value>
   </data>
+  <data name="InstitutionCoursesDataGrid_Header_Name" xml:space="preserve">
+    <value>Course</value>
+  </data>
   <data name="TraineeCoursesDataGrid_Header_Type" xml:space="preserve">
     <value>Type</value>
   </data>
@@ -278,5 +281,11 @@
   </data>
   <data name="Button_ViewAllTrainees" xml:space="preserve">
     <value>View All Trainees</value>
+  </data>
+  <data name="InstitutionCoursesDataGrid_Header_Type" xml:space="preserve">
+    <value>Type</value>
+  </data>
+  <data name="InstitutionCoursesDataGrid_Header_TraineeCount" xml:space="preserve">
+    <value>Trainees</value>
   </data>
 </root>

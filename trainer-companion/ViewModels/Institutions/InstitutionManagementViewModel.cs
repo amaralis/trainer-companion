@@ -9,14 +9,14 @@ namespace trainer_companion.ViewModels.Institutions
     internal class InstitutionManagementViewModel : ObservableObjectBase, IAsyncChildrenInitializable
     {
         private InstitutionOverviewViewModel? _institutionOverviewViewModel;
-        private AddNewInstitutionViewModel? _addNewInstitutionViewModel;
+        private AddNewCourseViewModel? _addNewCourseViewModel;
         private InstitutionCoursesViewModel _institutionCoursesViewModel;
         private bool _isCoursesTabSelected;
         private bool _isOverviewTabSelected;
         private int _institutionId;
-        private bool _isAddingInstitution;
+        private bool _isAddingCourse;
         public ICommand ViewAllInstitutionsCommand { get; private set; }
-        public ICommand AddInstitutionCommand { get; private set; }
+        public ICommand AddCourseCommand { get; private set; }
         public Action ViewAllInstitutionsClicked { get; set; }
 
         public InstitutionCoursesViewModel InstitutionCoursesViewModel
@@ -29,22 +29,22 @@ namespace trainer_companion.ViewModels.Institutions
             }
         }
 
-        public AddNewInstitutionViewModel AddNewInstitutionViewModel
+        public AddNewCourseViewModel AddNewCourseViewModel
         {
-            get { return _addNewInstitutionViewModel!; }
+            get { return _addNewCourseViewModel!; }
             set
             {
-                _addNewInstitutionViewModel = value;
+                _addNewCourseViewModel = value;
                 OnPropertyChanged();
             }
         }
 
-        public bool IsAddingInstitution
+        public bool IsAddingCourse
         {
-            get { return _isAddingInstitution; }
+            get { return _isAddingCourse; }
             set
             {
-                _isAddingInstitution = value;
+                _isAddingCourse = value;
                 OnPropertyChanged();
             }
         }
@@ -102,12 +102,12 @@ namespace trainer_companion.ViewModels.Institutions
 			InstitutionOverviewViewModel = new InstitutionOverviewViewModel(institutionId);
             _ = InstitutionOverviewViewModel.InitializeAsync();
 
-            AddNewInstitutionViewModel = new(institutionId);
-            AddNewInstitutionViewModel.NewCourseAdded += OnNewInstitutionAdded;
-            AddNewInstitutionViewModel.CancelAddCourse += OnCancelAddInstitution;
+            AddNewCourseViewModel = new(institutionId);
+            AddNewCourseViewModel.NewCourseAdded += OnNewCourseAdded;
+            AddNewCourseViewModel.CancelAddCourse += OnCancelAddCourse;
 
             ViewAllInstitutionsCommand = new BtnClickNoArgsRelayCommand(OnViewAllInstitutionsClicked);
-            AddInstitutionCommand = new BtnClickNoArgsRelayCommand(OnAddInstitutionClicked);
+            AddCourseCommand = new BtnClickNoArgsRelayCommand(OnAddCourseClicked);
         }
 
         public async Task InitializeChildrenAsync()
@@ -130,21 +130,21 @@ namespace trainer_companion.ViewModels.Institutions
             await InstitutionOverviewViewModel.UpdateAsync();
         }
 
-        private void OnAddInstitutionClicked()
+        private void OnAddCourseClicked()
         {
-            AddNewInstitutionViewModel = new(_institutionId);
-            AddNewInstitutionViewModel.NewCourseAdded += OnNewInstitutionAdded;
-            AddNewInstitutionViewModel.CancelAddCourse += OnCancelAddInstitution;
-            IsAddingInstitution = true;
+            AddNewCourseViewModel = new(_institutionId);
+            AddNewCourseViewModel.NewCourseAdded += OnNewCourseAdded;
+            AddNewCourseViewModel.CancelAddCourse += OnCancelAddCourse;
+            IsAddingCourse = true;
         }
 
-        private async void OnNewInstitutionAdded()
+        private async void OnNewCourseAdded()
         {
             try
             {
                 await InstitutionCoursesViewModel.UpdateAsync();
                 await InstitutionOverviewViewModel.UpdateAsync();
-                IsAddingInstitution = false;
+                IsAddingCourse = false;
             }
             catch (Exception ex)
             {
@@ -152,9 +152,9 @@ namespace trainer_companion.ViewModels.Institutions
             }
         }
 
-        private void OnCancelAddInstitution()
+        private void OnCancelAddCourse()
         {
-            IsAddingInstitution = false;
+            IsAddingCourse = false;
         }
     }
 }

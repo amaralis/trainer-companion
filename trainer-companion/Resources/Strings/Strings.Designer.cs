@@ -457,6 +457,33 @@ namespace trainer_companion.Resources.Strings {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Course.
+        /// </summary>
+        public static string InstitutionCoursesDataGrid_Header_Name {
+            get {
+                return ResourceManager.GetString("InstitutionCoursesDataGrid_Header_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Trainees.
+        /// </summary>
+        public static string InstitutionCoursesDataGrid_Header_TraineeCount {
+            get {
+                return ResourceManager.GetString("InstitutionCoursesDataGrid_Header_TraineeCount", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Type.
+        /// </summary>
+        public static string InstitutionCoursesDataGrid_Header_Type {
+            get {
+                return ResourceManager.GetString("InstitutionCoursesDataGrid_Header_Type", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Courses.
         /// </summary>
         public static string InstitutionsTab_Courses {
