@@ -46,5 +46,18 @@ namespace trainer_companion.Repositories.Institutions
                 })
                 .ToListAsync();
         }
+
+        public async Task<InstitutionOverviewData> GetOverviewDataAsync(int iId)
+        {
+            using var context = new AppDbContext(); // Dispose of the context is handled by the 'using' statement, which ensures that resources are released when the block is exited.
+            return await context.Institutions
+                .Where(i => i.Id == iId)
+                .Select(i => new InstitutionOverviewData
+                {
+                    Institution = i,
+                    CourseCount = i.Courses.Count
+                })
+                .SingleAsync();
+        }
     }
 }
