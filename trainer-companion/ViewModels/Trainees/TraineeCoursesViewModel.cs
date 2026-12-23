@@ -2,11 +2,10 @@
 using System.Diagnostics;
 using trainer_companion.dto;
 using trainer_companion.Interfaces;
-using trainer_companion.Models;
 using trainer_companion.MVVM;
 using trainer_companion.Repositories.Courses;
 
-namespace trainer_companion.ViewModels.Courses
+namespace trainer_companion.ViewModels.Trainees
 {
     internal class TraineeCoursesViewModel : ObservableObjectBase, IAsyncInitializable
     {

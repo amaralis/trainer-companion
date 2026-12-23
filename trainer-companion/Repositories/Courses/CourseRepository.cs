@@ -46,11 +46,21 @@ namespace trainer_companion.Repositories.Courses
                 .ToListAsync();
         }
         
-        /// <summary>
-        /// Returns an object where Course is the requested <see cref="Course" /> and TraineeCount is the number of <see cref="Trainee"/>s enrolled.
-        /// </summary>
-        /// <param name="cId"></param>
-        /// <returns></returns>
+        public async Task<List<InstitutionCoursesListItemData>> GetByInstitutionIdAsync(int institutionId)
+        {
+            using var context = new AppDbContext();
+
+            return await context.Courses
+                .Where(c => c.Institution.Id == institutionId)
+                .Select(c => new InstitutionCoursesListItemData
+                {
+                    CourseName = c.Name,
+                    CourseType = c.TypeDisplayName,
+                    CourseTraineeCount = c.Trainees.Count
+                })
+                .ToListAsync();
+        }
+        
         public async Task<CourseOverviewData> GetOverviewDataAsync(int cId)
         {
             using var context = new AppDbContext(); // Dispose of the context is handled by the 'using' statement, which ensures that resources are released when the block is exited.

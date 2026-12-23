@@ -9,24 +9,49 @@
     d:DataContext="{d:DesignInstance Type=vm:AllInstitutionsViewModel}"
     d:DesignHeight="450" d:DesignWidth="800">
     <Grid>
-        <Grid.RowDefinitions>
-            <RowDefinition Height="auto" />
-            <RowDefinition Height="*" />
-        </Grid.RowDefinitions>
-        <StackPanel
-            Grid.Row="0">
-            <TextBlock Text="Institutions"/>
-            <Border 
-                Visibility="{Binding IsLoading, Converter={StaticResource BooleanToVisibilityConverter}}">
+        <StackPanel>
+            <Border Visibility="{Binding IsLoading, Converter={StaticResource BooleanToVisibilityConverter}}">
                 <TextBlock Text="Loading..." />
             </Border>
         </StackPanel>
-
-        <ListBox
-            Grid.Row="1"
+        <DataGrid
+            x:Name="InstitutionsDataGrid"
+            CellStyle="{StaticResource GridCellStyle}"
+            AutoGenerateColumns="false"
+            CanUserAddRows="false"
+            IsReadOnly="True"
+            SelectionUnit="FullRow"
+            SelectionMode="Single"
+            HorizontalAlignment="Left"
+            GridLinesVisibility="Horizontal"
+            Loaded="OnDataGridLoaded"
             ItemsSource="{Binding Institutions}"
-            DisplayMemberPath="Name"
-            SelectedItem="{Binding SelectedInstitution, Mode=TwoWay}"
-            />
+            SelectedItem="{Binding SelectedInstitution, Mode=OneWayToSource}">
+            <DataGrid.Resources>
+                <Style TargetType="TextBlock"
+                    x:Key="CellTextStyle">
+                    <Setter Property="Margin"
+                        Value="10,10" />
+                </Style>
+            </DataGrid.Resources>
+
+            <DataGrid.Columns>
+                <DataGridTextColumn
+                    Header="{x:Static res:Strings.AllInstitutionsDataGrid_Header_Name}"
+                    Binding="{Binding Name}"
+                    ElementStyle="{StaticResource CellTextStyle}">
+                </DataGridTextColumn>
+                <DataGridTextColumn
+                    Header="{x:Static res:Strings.AllInstitutionsDataGrid_Header_Email}"
+                    Binding="{Binding Email}"
+                    ElementStyle="{StaticResource CellTextStyle}">
+                </DataGridTextColumn>
+                <DataGridTextColumn
+                    Header="{x:Static res:Strings.AllInstitutionsDataGrid_Header_CourseCount}"
+                    Binding="{Binding CourseCount}"
+                    ElementStyle="{StaticResource CellTextStyle}">
+                </DataGridTextColumn>
+            </DataGrid.Columns>
+        </DataGrid>
     </Grid>
 </ContentControl>

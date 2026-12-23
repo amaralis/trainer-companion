@@ -42,6 +42,7 @@ namespace trainer_companion.Repositories.Institutions
                     Id = i.Id,
                     Name = i.Name,
                     Email = i.Email,
+                    CourseCount = i.Courses.Count
                 })
                 .ToListAsync();
         }

@@ -97,6 +97,33 @@ namespace trainer_companion.Resources.Strings {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Courses.
+        /// </summary>
+        public static string AllInstitutionsDataGrid_Header_CourseCount {
+            get {
+                return ResourceManager.GetString("AllInstitutionsDataGrid_Header_CourseCount", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Email.
+        /// </summary>
+        public static string AllInstitutionsDataGrid_Header_Email {
+            get {
+                return ResourceManager.GetString("AllInstitutionsDataGrid_Header_Email", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Name.
+        /// </summary>
+        public static string AllInstitutionsDataGrid_Header_Name {
+            get {
+                return ResourceManager.GetString("AllInstitutionsDataGrid_Header_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Email.
         /// </summary>
         public static string AllTraineesDataGrid_Header_Email {
@@ -399,6 +426,15 @@ namespace trainer_companion.Resources.Strings {
         public static string InputPrompt_Type {
             get {
                 return ResourceManager.GetString("InputPrompt_Type", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} courses in this institution..
+        /// </summary>
+        public static string InstitutionCourseCount {
+            get {
+                return ResourceManager.GetString("InstitutionCourseCount", resourceCulture);
             }
         }
         
