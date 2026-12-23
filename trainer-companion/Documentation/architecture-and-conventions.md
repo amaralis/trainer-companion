@@ -48,9 +48,7 @@ Established examples:
 
 - **Courses**: `AllCoursesViewModel` or `CourseManagementViewModel`; management includes Overview and Trainees, with other course-specific tabs anticipated.
 - **Trainees**: `AllTraineesViewModel` or `TraineeManagementViewModel`; management has Overview, enrolled Courses and Notes.
-- **Institutions**: being refactored to the same list/management pattern. Intended management tabs include Overview and Courses, with possible other related tabs when requirements justify them. Do not assume every proposed tab has been implemented.
-
-An institution is higher in the relationship hierarchy, but it is **not** exempt from the shared user-interaction pattern.
+- **Institutions**: `AllInstitutionsViewModel` or `InstitutionManagementViewModel`; management has Overview, enrolled Courses and Notes.
 
 ## 4. ViewModel ownership and lifecycle
 
