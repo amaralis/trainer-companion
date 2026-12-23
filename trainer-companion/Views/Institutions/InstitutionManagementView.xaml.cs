@@ -2,9 +2,9 @@
 
 namespace trainer_companion.Views.Institutions
 {
-    public partial class InstitutionDetailsView : ContentControl
+    public partial class InstitutionManagementView : ContentControl
     {
-        public InstitutionDetailsView()
+        public InstitutionManagementView()
         {
             InitializeComponent();
         }

@@ -75,15 +75,6 @@
             <DataTemplate DataType="{x:Type vmnotes:CreateNoteViewModel}">
                 <vnotes:CreateNoteView />
             </DataTemplate>
-            <DataTemplate DataType="{x:Type vmcourses:CourseCardViewModel}">
-                <vcourses:CourseCardView />
-            </DataTemplate>
-            <DataTemplate DataType="{x:Type vmcourses:CourseSummaryViewModel}">
-                <vcourses:CourseSummaryView />
-            </DataTemplate>
-            <DataTemplate DataType="{x:Type vminstitutions:InstitutionDetailsViewModel}">
-                <vinstitutions:InstitutionDetailsView />
-            </DataTemplate>
             <DataTemplate DataType="{x:Type vmcourses:EditCourseViewModel}">
                 <vcourses:EditCourseView />
             </DataTemplate>

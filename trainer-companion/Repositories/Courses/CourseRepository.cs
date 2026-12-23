@@ -63,21 +63,6 @@ namespace trainer_companion.Repositories.Courses
                 })
                 .SingleAsync();
         }
-        
-        public async Task<CourseSummaryData> GetSummaryDataAsync(int cId)
-        {
-            using var context = new AppDbContext(); // Dispose of the context is handled by the 'using' statement, which ensures that resources are released when the block is exited.
-            return await context.Courses
-                .Where(c => c.Id == cId)
-                .Select(c => new CourseSummaryData
-                {
-                    Id = c.Id,
-                    Name = c.Name,
-                    TraineeCount = c.Trainees.Count,
-                    Type = c.TypeDisplayName
-                })
-                .SingleAsync();
-        }
 
         public async Task<Course> SaveAsync(Course course)
         {

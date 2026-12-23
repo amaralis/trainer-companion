@@ -11,29 +11,7 @@
     d:DataContext="{d:DesignInstance Type=vmworkspace:WorkspaceInstitutionsViewModel}"
     d:DesignHeight="450" d:DesignWidth="800">
     <Grid>
-        <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="*" />
-            <ColumnDefinition Width="*" />
-        </Grid.ColumnDefinitions>
         <ContentControl
-            Grid.Column="0"
-            Name="AllInstitutionsControl"
-            Content="{Binding AllInstitutionsViewModel}" />
-        
-        <DockPanel
-            Grid.Column="1"
-            LastChildFill="True" >
-            <Button
-                DockPanel.Dock="Top"
-                HorizontalAlignment="Right"
-                Content="{x:Static res:Strings.Button_CreateInstitution}"
-                Command="{Binding ShowCreateInstitutionPaneCommand}" />
-
-
-            <ContentControl
-                Grid.Column="1"
-                Name="CurrentPaneControl"
-                Content="{Binding CurrentPane}" />
-        </DockPanel>
+            Content="{Binding CurrentPane}" />
     </Grid>
 </ContentControl>
