@@ -2,7 +2,6 @@
 using trainer_companion.Commands;
 using trainer_companion.Interfaces;
 using trainer_companion.MVVM;
-using trainer_companion.Repositories.Notes;
 using trainer_companion.ViewModels.Courses;
 using trainer_companion.ViewModels.Notes;
 
@@ -175,7 +174,7 @@ namespace trainer_companion.ViewModels.Trainees
 
         private void OnNewNoteAdded()
         {
-            TraineeNotesViewModel.UpdateAsync();
+            _ = TraineeNotesViewModel.UpdateAsync();
             IsAddingNewNote = false;
         }
 

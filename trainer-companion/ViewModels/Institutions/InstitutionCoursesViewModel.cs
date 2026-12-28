@@ -33,12 +33,12 @@ namespace trainer_companion.ViewModels.Institutions
 
         public async Task GetCoursesByInstitutionIdAsync(int institutionId)
         {
-            Courses.Clear();
             IsLoading = true;
 
             try
             {
                 List<InstitutionCoursesListItemData> courses = await _courseRepository.GetByInstitutionIdAsync(institutionId);
+                Courses.Clear();
 
                 foreach (InstitutionCoursesListItemData iclid in courses)
                 {
@@ -57,12 +57,12 @@ namespace trainer_companion.ViewModels.Institutions
 
         public async Task UpdateAsync()
         {
-            Courses.Clear();
             IsLoading = true;
 
             try
             {
                 List<InstitutionCoursesListItemData> courses = await _courseRepository.GetByInstitutionIdAsync(_institutionId);
+                Courses.Clear();
 
                 foreach (InstitutionCoursesListItemData iclid in courses)
                 {

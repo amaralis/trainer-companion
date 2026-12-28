@@ -26,12 +26,12 @@ namespace trainer_companion.ViewModels.Trainees
 
         public async Task GetTraineesByCourseIdAsync(int courseId)
         {
-            Trainees.Clear();
             IsLoading = true;
 
             try
             {
                 List<Trainee> trainees = await _traineeRepository.GetByCourseIdAsync(courseId);
+                Trainees.Clear();
 
                 foreach (Trainee t in trainees)
                 {
@@ -50,12 +50,12 @@ namespace trainer_companion.ViewModels.Trainees
 
         public async Task UpdateAsync()
         {
-            Trainees.Clear();
             IsLoading = true;
 
             try
             {
                 List<Trainee> trainees = await _traineeRepository.GetByCourseIdAsync(_courseId);
+                Trainees.Clear();
 
                 foreach (Trainee t in trainees)
                 {
