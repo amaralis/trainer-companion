@@ -15,9 +15,9 @@ namespace trainer_companion.Repositories.Notes
 
         public async Task<List<Note>> GetByTraineeIdAsync(int traineeId)
         {
-            #if DEBUG
+#if DEBUG
             await Task.Delay(3000);
-            #endif
+#endif
 
             using var context = new AppDbContext();
             return await context.Notes
