@@ -31,12 +31,12 @@ namespace trainer_companion.ViewModels.Institutions
 
         public async Task InitializeAsync()
         {
-            Institutions.Clear();
             IsLoading = true;
 
             try
             {
                 List<InstitutionListItemData> institutions = await _institutionRepository.GetListItemDataAsync();
+                Institutions.Clear();
 
                 foreach (InstitutionListItemData ilid in institutions)
                 {

@@ -46,12 +46,12 @@ namespace trainer_companion.ViewModels.Trainees
 
         public async Task InitializeAsync()
         {
-            Trainees.Clear();
             IsLoading = true;
 
             try
             {
                 var trainees = await _traineeRepository.GetAllTraineesAsync();
+                Trainees.Clear();
 
                 foreach (Trainee t in trainees)
                 {

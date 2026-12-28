@@ -31,12 +31,12 @@ namespace trainer_companion.ViewModels.Courses
 
         public async Task InitializeAsync()
         {
-            Courses.Clear();
             IsLoading = true;
 
             try
             {
                 List<CourseListItemData> courses = await _courseRepository.GetListItemDataAsync();
+                Courses.Clear();
 
                 foreach (CourseListItemData clid in courses)
                 {
