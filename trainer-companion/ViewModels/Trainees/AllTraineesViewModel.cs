@@ -46,10 +46,9 @@ namespace trainer_companion.ViewModels.Trainees
 
         public async Task InitializeAsync()
         {
-            IsLoading = true;
-
             try
             {
+                IsLoading = true;
                 var trainees = await _traineeRepository.GetAllTraineesAsync();
                 Trainees.Clear();
 

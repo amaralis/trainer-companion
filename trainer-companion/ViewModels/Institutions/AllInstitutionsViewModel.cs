@@ -31,10 +31,9 @@ namespace trainer_companion.ViewModels.Institutions
 
         public async Task InitializeAsync()
         {
-            IsLoading = true;
-
             try
             {
+                IsLoading = true;
                 List<InstitutionListItemData> institutions = await _institutionRepository.GetListItemDataAsync();
                 Institutions.Clear();
 

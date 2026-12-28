@@ -9,7 +9,7 @@ namespace trainer_companion.ViewModels.Courses
 {
     internal class CourseManagementViewModel : ObservableObjectBase, IAsyncChildrenInitializable
     {
-		private CourseOverviewViewModel? _courseOverviewViewModel;
+		private CourseOverviewViewModel _courseOverviewViewModel;
         private EnrollNewTraineeViewModel? _enrollNewTraineeViewModel;
         private CourseTraineesViewModel _courseTraineesViewModel;
         private bool _isTraineesTabSelected;
@@ -18,7 +18,7 @@ namespace trainer_companion.ViewModels.Courses
         private bool _isEnrollingTrainee;
         public ICommand ViewAllCoursesCommand { get; private set; }
         public ICommand EnrollTraineeCommand { get; private set; }
-        public Action ViewAllCoursesClicked { get; set; }
+        public Action? ViewAllCoursesClicked { get; set; }
 
         public CourseTraineesViewModel CourseTraineesViewModel
         {
@@ -85,7 +85,7 @@ namespace trainer_companion.ViewModels.Courses
 
         public CourseOverviewViewModel CourseOverviewViewModel
 		{
-			get { return _courseOverviewViewModel!; }
+			get { return _courseOverviewViewModel; }
 			set
             {
                 _courseOverviewViewModel = value;
@@ -97,10 +97,10 @@ namespace trainer_companion.ViewModels.Courses
 		{
             _courseId = courseId;
 
-            CourseTraineesViewModel = new(courseId);
+            _courseTraineesViewModel = new(courseId);
             _ = CourseTraineesViewModel.InitializeAsync();
 
-			CourseOverviewViewModel = new CourseOverviewViewModel(courseId);
+			_courseOverviewViewModel = new CourseOverviewViewModel(courseId);
             _ = CourseOverviewViewModel.InitializeAsync();
 
             EnrollNewTraineeViewModel = new(courseId);

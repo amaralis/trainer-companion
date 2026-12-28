@@ -8,11 +8,11 @@ namespace trainer_companion.ViewModels.Trainees
     internal class TraineeOverviewViewModel : ObservableObjectBase
     {
         private readonly TraineeRepository _traineeRepository = new();
-        private Trainee _trainee;
+        private Trainee? _trainee;
         private int _traineeId;
         public Trainee Trainee
         {
-            get { return _trainee; }
+            get { return _trainee!; }
             set
             {
                 _trainee = value;
@@ -33,34 +33,37 @@ namespace trainer_companion.ViewModels.Trainees
 
         public async Task InitializeAsync()
         {
-            IsLoading = true;
-
             try
             {
+                IsLoading = true;
                 Trainee = await _traineeRepository.GetById(_traineeId);
             }
             catch (Exception ex)
             {
                 Trace.WriteLine($"Error occurred while fetching trainee with id {_traineeId}:\n{ex}");
             }
+            finally
+            {
+                IsLoading = false;
+            }
 
-            IsLoading = false;
         }
 
         public async Task UpdateAsync()
         {
-            IsLoading = true;
-
             try
             {
+                IsLoading = true;
                 Trainee = await _traineeRepository.GetById(_traineeId);
             }
             catch (Exception ex)
             {
                 Trace.WriteLine($"Error occurred while fetching trainee with id {_traineeId}:\n{ex}");
             }
-
-            IsLoading = false;
+            finally
+            {
+                IsLoading = false;
+            }
         }
     }
 }

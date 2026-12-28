@@ -83,10 +83,9 @@ namespace trainer_companion.ViewModels.Courses
 
         private async Task UpdateCourseAsync()
         {
-            CourseRepository cr = new CourseRepository();
-
             try
             {
+                CourseRepository cr = new CourseRepository();
                 Course updatedCourse = await cr.UpdateAsync(Course.Id, NewName, NewType);
                 OnCourseUpdated(this, updatedCourse);
             }

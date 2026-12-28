@@ -15,8 +15,8 @@ namespace trainer_companion.ViewModels.Courses
         private string _email = string.Empty;
         public ICommand EnrollTraineeCommand { get; }
         public ICommand CancelEnrollTraineeCommand { get; }
-        public Action NewTraineeEnrolled;
-        public Action CancelEnrollTrainee;
+        public Action? NewTraineeEnrolled;
+        public Action? CancelEnrollTrainee;
 
         public string Name
         {
@@ -47,10 +47,9 @@ namespace trainer_companion.ViewModels.Courses
 
         public async Task OnEnrollTrainee()
         {
-            var trainee = new Trainee { Name = Name, Email = Email };
-
             try
             {
+                var trainee = new Trainee { Name = Name, Email = Email };
                 await _courseRepository.EnrollNewTraineeAsync(trainee, _courseId);
                 NewTraineeEnrolled?.Invoke();
                 Name = string.Empty;

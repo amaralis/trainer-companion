@@ -17,7 +17,7 @@ namespace trainer_companion.ViewModels.Institutions
         private bool _isAddingCourse;
         public ICommand ViewAllInstitutionsCommand { get; private set; }
         public ICommand AddCourseCommand { get; private set; }
-        public Action ViewAllInstitutionsClicked { get; set; }
+        public Action? ViewAllInstitutionsClicked { get; set; }
 
         public InstitutionCoursesViewModel InstitutionCoursesViewModel
         {
@@ -96,10 +96,10 @@ namespace trainer_companion.ViewModels.Institutions
 		{
             _institutionId = institutionId;
 
-            InstitutionCoursesViewModel = new(institutionId);
+            _institutionCoursesViewModel = new(institutionId);
             _ = InstitutionCoursesViewModel.InitializeAsync();
 
-			InstitutionOverviewViewModel = new InstitutionOverviewViewModel(institutionId);
+			_institutionOverviewViewModel = new InstitutionOverviewViewModel(institutionId);
             _ = InstitutionOverviewViewModel.InitializeAsync();
 
             AddNewCourseViewModel = new(institutionId);

@@ -11,11 +11,11 @@ namespace trainer_companion.ViewModels.Institutions
     {
         private readonly CourseRepository _courseRepository = new();
         private int _institutionId;
-        private string _courseName;
+        private string? _courseName;
         public ICommand AddCourseCommand { get; }
         public ICommand CancelAddCourseCommand { get; }
-        public Action NewCourseAdded;
-        public Action CancelAddCourse;
+        public Action? NewCourseAdded;
+        public Action? CancelAddCourse;
         private Course.Types _courseType;
 
         public Course.Types CourseType
@@ -26,7 +26,7 @@ namespace trainer_companion.ViewModels.Institutions
 
         public string CourseName
         {
-            get { return _courseName; }
+            get { return _courseName!; }
             set { _courseName = value; }
         }
 
@@ -39,11 +39,10 @@ namespace trainer_companion.ViewModels.Institutions
 
         public async Task OnAddCourse()
         {
-            IsLoading = true;
-            var course = new Course { InstitutionId = _institutionId, Name = CourseName, Type = CourseType };
-
             try
             {
+                IsLoading = true;
+                var course = new Course { InstitutionId = _institutionId, Name = CourseName, Type = CourseType };
                 await _courseRepository.SaveAsync(course);
                 NewCourseAdded?.Invoke();
                 CourseName = string.Empty;

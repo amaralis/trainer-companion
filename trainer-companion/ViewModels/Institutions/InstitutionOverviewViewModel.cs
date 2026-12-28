@@ -9,12 +9,12 @@ namespace trainer_companion.ViewModels.Institutions
     internal class InstitutionOverviewViewModel : ObservableObjectBase
     {
         private readonly InstitutionRepository _institutionRepository = new();
-        private InstitutionOverviewData _institutionOverviewData;
+        private InstitutionOverviewData? _institutionOverviewData;
         private int _institutionId;
-        private string _courseCountDisplay;
+        private string? _courseCountDisplay;
         public string CourseCountDisplay
         {
-            get { return _courseCountDisplay; }
+            get { return _courseCountDisplay!; }
             set
             {
                 _courseCountDisplay = string.Format(Strings.InstitutionCourseCount, value.ToString());
@@ -24,7 +24,7 @@ namespace trainer_companion.ViewModels.Institutions
 
         public InstitutionOverviewData InstitutionOverviewData
         {
-            get { return _institutionOverviewData; }
+            get { return _institutionOverviewData!; }
             set
             {
                 _institutionOverviewData = value;
@@ -46,10 +46,9 @@ namespace trainer_companion.ViewModels.Institutions
 
         public async Task InitializeAsync()
         {
-            IsLoading = true;
-
             try
             {
+                IsLoading = true;
                 InstitutionOverviewData iod = await _institutionRepository.GetOverviewDataAsync(_institutionId);
 
                 if (iod == null)
@@ -73,10 +72,9 @@ namespace trainer_companion.ViewModels.Institutions
 
         public async Task UpdateAsync()
         {
-            IsLoading = true;
-
             try
             {
+                IsLoading = true;
                 InstitutionOverviewData iod = await _institutionRepository.GetOverviewDataAsync(_institutionId);
 
                 if (iod == null)

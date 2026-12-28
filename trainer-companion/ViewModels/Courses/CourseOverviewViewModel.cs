@@ -9,12 +9,12 @@ namespace trainer_companion.ViewModels.Courses
     internal class CourseOverviewViewModel : ObservableObjectBase
     {
         private readonly CourseRepository _courseRepository = new();
-        private CourseOverviewData _courseOverviewData;
+        private CourseOverviewData? _courseOverviewData;
         private int _courseId;
-        private string _traineeCountDisplay;
+        private string? _traineeCountDisplay;
         public string TraineeCountDisplay
         {
-            get { return _traineeCountDisplay; }
+            get { return _traineeCountDisplay!; }
             set
             {
                 _traineeCountDisplay = string.Format(Strings.CourseTraineeCount, value.ToString());
@@ -24,7 +24,7 @@ namespace trainer_companion.ViewModels.Courses
 
         public CourseOverviewData CourseOverviewData
         {
-            get { return _courseOverviewData; }
+            get { return _courseOverviewData!; }
             set
             {
                 _courseOverviewData = value;
@@ -46,10 +46,9 @@ namespace trainer_companion.ViewModels.Courses
 
         public async Task InitializeAsync()
         {
-            IsLoading = true;
-
             try
             {
+                IsLoading = true;
                 CourseOverviewData cod = await _courseRepository.GetOverviewDataAsync(_courseId);
 
                 if (cod == null)
@@ -65,16 +64,17 @@ namespace trainer_companion.ViewModels.Courses
             {
                 Trace.WriteLine($"Error occurred while fetching course with id {_courseId}: {ex}");
             }
-
-            IsLoading = false;
+            finally
+            {
+                IsLoading = false;
+            }
         }
 
         public async Task UpdateAsync()
         {
-            IsLoading = true;
-
             try
             {
+                IsLoading = true;
                 CourseOverviewData cod = await _courseRepository.GetOverviewDataAsync(_courseId);
 
                 if (cod == null)
@@ -90,8 +90,10 @@ namespace trainer_companion.ViewModels.Courses
             {
                 Trace.WriteLine($"Error occurred while fetching course with id {_courseId}:\n{ex}");
             }
-
-            IsLoading = false;
+            finally
+            {
+                IsLoading = false;
+            }
         }
     }
 }

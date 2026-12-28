@@ -20,10 +20,9 @@ namespace trainer_companion.ViewModels.Notes
 
         public async Task InitializeAsync()
         {
-            IsLoading = true;
-            
             try
             {
+                IsLoading = true;
                 List<Note> notes = await _noteRepository.GetByTraineeIdAsync(_traineeId);
                 Notes.Clear();
 
@@ -36,16 +35,18 @@ namespace trainer_companion.ViewModels.Notes
             {
                 Trace.WriteLine($"Error fetching notes for trainee with id {_traineeId}:\n{ex}");
             }
-            
-            IsLoading = false;
+            finally
+            {
+                IsLoading = false;
+            }
         }
         
         public async Task UpdateAsync()
         {
-            IsLoading = true;
             
             try
             {
+                IsLoading = true;
                 List<Note> notes = await _noteRepository.GetByTraineeIdAsync(_traineeId);
                 Notes.Clear();
 
@@ -58,8 +59,10 @@ namespace trainer_companion.ViewModels.Notes
             {
                 Trace.WriteLine($"Error fetching notes for trainee with id {_traineeId}:\n{ex}");
             }
-         
-            IsLoading = false;
+            finally
+            {
+                IsLoading = false;
+            }         
         }
     }
 }

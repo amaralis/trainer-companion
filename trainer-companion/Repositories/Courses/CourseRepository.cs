@@ -9,6 +9,9 @@ namespace trainer_companion.Repositories.Courses
     {
         public async Task<List<CourseListItemData>> GetListItemDataAsync()
         {
+#if DEBUG
+            await Task.Delay(3000);
+#endif
             using var context = new AppDbContext(); // Dispose of the context is handled by the 'using' statement, which ensures that resources are released when the block is exited.
 
             return await context.Courses
@@ -16,7 +19,7 @@ namespace trainer_companion.Repositories.Courses
                 {
                     Id = c.Id,
                     Name = c.Name,
-                    InstitutionName = c.Institution.Name,
+                    InstitutionName = c.Institution!.Name,
                     InstitutionEmail = c.Institution.Email,
                     TraineeCount = c.Trainees.Count
                 })

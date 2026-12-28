@@ -33,10 +33,9 @@ namespace trainer_companion.ViewModels.Trainees
 
         public async Task GetCoursesByTraineeIdAsync(int traineeId)
         {
-            IsLoading = true;
-
             try
             {
+                IsLoading = true;
                 List<TraineeCoursesListItemData> courses = await _courseRepository.GetByTraineeIdAsync(traineeId);
                 Courses.Clear();
 
@@ -57,10 +56,10 @@ namespace trainer_companion.ViewModels.Trainees
 
         public async Task UpdateAsync()
         {
-            IsLoading = true;
 
             try
             {
+                IsLoading = true;
                 List<TraineeCoursesListItemData> courses = await _courseRepository.GetByTraineeIdAsync(_traineeId);
                 Courses.Clear();
 
@@ -73,8 +72,11 @@ namespace trainer_companion.ViewModels.Trainees
             {
                 Trace.WriteLine($"Error occurred while fetching courses for trainee with id {_traineeId}:\n{ex}");
             }
+            finally
+            {
+                IsLoading = false;
+            }
 
-            IsLoading = false;
         }
     }
 }
