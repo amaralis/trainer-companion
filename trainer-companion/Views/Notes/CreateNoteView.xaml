@@ -11,10 +11,14 @@
     d:DesignHeight="450" d:DesignWidth="800">
     <Grid>
         <StackPanel>
-            <TextBlock Text="{Binding Title, Mode=OneWay}" />
-            <TextBox Text="{Binding NoteContent, Mode=OneWayToSource}" />
-            
-            <Button Content="{x:Static res:Strings.Button_CreateNote}" Command="{Binding AddNoteCommand}" />
+            <TextBox Text="{Binding NoteContent, Mode=TwoWay}" />
+
+            <StackPanel
+                Orientation="Horizontal"
+                HorizontalAlignment="Right">
+                <Button Content="{x:Static res:Strings.Button_AddNewNote}" Command="{Binding AddNewNoteCommand}" />
+                <Button Content="{x:Static res:Strings.Button_Cancel}" Command="{Binding CancelAddNewNoteCommand}" />
+            </StackPanel>
         </StackPanel>
     </Grid>
 </ContentControl>

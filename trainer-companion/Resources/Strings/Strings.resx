@@ -123,7 +123,7 @@
   <data name="Button_EnrollTrainee" xml:space="preserve">
     <value>Enroll New Trainee</value>
   </data>
-  <data name="Button_CreateNote" xml:space="preserve">
+  <data name="Button_AddNewNote" xml:space="preserve">
     <value>Add Note</value>
   </data>
   <data name="Errors_Database_FailedApplyMigrations_Caption" xml:space="preserve">

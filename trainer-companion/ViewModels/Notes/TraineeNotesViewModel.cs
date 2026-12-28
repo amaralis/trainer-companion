@@ -25,6 +25,7 @@ namespace trainer_companion.ViewModels.Notes
             try
             {
                 List<Note> notes = await _noteRepository.GetByTraineeIdAsync(_traineeId);
+                Notes.Clear();
 
                 foreach (Note n in notes)
                 {
@@ -41,12 +42,12 @@ namespace trainer_companion.ViewModels.Notes
         
         public async Task UpdateAsync()
         {
-            Notes.Clear();
             IsLoading = true;
             
             try
             {
                 List<Note> notes = await _noteRepository.GetByTraineeIdAsync(_traineeId);
+                Notes.Clear();
 
                 foreach (Note n in notes)
                 {

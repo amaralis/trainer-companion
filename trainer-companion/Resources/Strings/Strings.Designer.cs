@@ -160,6 +160,15 @@ namespace trainer_companion.Resources.Strings {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Add Note.
+        /// </summary>
+        public static string Button_AddNewNote {
+            get {
+                return ResourceManager.GetString("Button_AddNewNote", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Cancel.
         /// </summary>
         public static string Button_Cancel {
@@ -183,15 +192,6 @@ namespace trainer_companion.Resources.Strings {
         public static string Button_CreateInstitution {
             get {
                 return ResourceManager.GetString("Button_CreateInstitution", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Add Note.
-        /// </summary>
-        public static string Button_CreateNote {
-            get {
-                return ResourceManager.GetString("Button_CreateNote", resourceCulture);
             }
         }
         
